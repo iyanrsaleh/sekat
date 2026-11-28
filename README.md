@@ -1,8 +1,35 @@
 # Sekat Framework
 
-Keluarga proyek Sekat — dua backend dan empat varian UI, masing-masing **repo/proyek
-terpisah sendiri**, bukan monorepo. Yang dibagi antar-proyek cuma konvensi dan, untuk varian
-UI, salinan bagian kernel yang memang portable — tidak pernah import lintas-repo.
+Keluarga proyek Sekat — dua backend, empat varian UI, runtime, dan CLI, masing-masing
+**repo/proyek terpisah sendiri**, bukan monorepo. Yang dibagi antar-proyek cuma konvensi
+dan, untuk varian UI, salinan bagian kernel yang memang portable — tidak pernah import
+lintas-repo. Aturan lintas-proyek: [`AGENTS.md`](AGENTS.md).
+
+## Runtime & CLI
+
+| Proyek | Lokasi | Peran |
+|---|---|---|
+| **Sekat8** | `Sekat8/` | Runtime JavaScript (server + desktop). Perintah global: `sekat8`. |
+| **CLI** | `CLI/` | Pemasang & pembuat proyek. Perintah global: `sekat`. Rincian: [`CLI/README.md`](CLI/README.md). |
+| **Landing** | `Landing/` | Halaman landing (aset lokal; tidak selalu ikut remote). |
+
+`sekat` dan `sekat8` adalah **dua program berbeda** — jangan tertukar.
+
+### Pasang CLI dari GitHub Releases
+
+**Windows**
+
+```powershell
+powershell -ExecutionPolicy Bypass -Command "irm https://github.com/iyanrsaleh/sekat/releases/latest/download/install.ps1 | iex"
+```
+
+**Linux**
+
+```bash
+curl -fsSL https://github.com/iyanrsaleh/sekat/releases/latest/download/install.sh | sh
+```
+
+Lalu di folder kosong: `sekat init` (panah + Enter), `sekat info`, `sekat delete`.
 
 ## Backend
 
@@ -22,7 +49,7 @@ UI, salinan bagian kernel yang memang portable — tidak pernah import lintas-re
 
 > Catatan penamaan: **Node.js** (`Backend/Node/`) dan **Node.js SSR** (`nodejs/`) adalah dua
 > proyek berbeda — satu backend API (padanan PHP), satu lagi varian UI (padanan JavaScript).
-> Jangan tertukar karena nama folder mirip.
+> Juga: **`sekat`** (CLI di `CLI/`) ≠ **`sekat8`** (runtime di `Sekat8/`).
 
 ## Filosofi yang sama di semua proyek
 
@@ -53,5 +80,8 @@ Keenamnya sudah berdiri sendiri dan terverifikasi sejauh lingkungan ini memungki
   (tidak ada display).
 - **React Native** — logic (router, resource cache) diuji terisolasi di Node biasa; belum
   dites di emulator/device sungguhan.
+- **Sekat8** — runtime; lihat `Sekat8/README.md`.
+- **CLI `sekat`** — rilis Windows + Linux di
+  [GitHub Releases](https://github.com/iyanrsaleh/sekat/releases/latest) (v1.3.0+).
 
 Detail lengkap tiap proyek ada di `README.md` masing-masing folder.
