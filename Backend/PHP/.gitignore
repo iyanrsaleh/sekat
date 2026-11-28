@@ -1,0 +1,30 @@
+# Runtime storage (diisi aplikasi saat berjalan)
+vendor/storage/logs/
+vendor/storage/mail/
+vendor/storage/cache/
+vendor/storage/uploads/
+vendor/storage/queue/
+
+# Environment & secrets
+.env
+.env.*
+.env1
+!.env.example
+
+# Composer dependencies
+deps/*
+!deps/.htaccess
+
+# IDE / OS
+.idea/
+.vscode/
+.nxcode/
+.DS_Store
+Thumbs.db
+
+# Sumber program pemasang C++ (proprietary, tidak disertakan)
+cli/src/
+cli/CMakeLists.txt
+
+# Catatan pribadi
+PLAN.md

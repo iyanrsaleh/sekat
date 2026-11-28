@@ -1,0 +1,8 @@
+node_modules/
+.env
+vendor/storage/logs/*.log
+vendor/storage/cache/*
+vendor/storage/mail/*
+vendor/storage/queue/*
+vendor/storage/uploads/*
+!vendor/storage/*/.gitkeep

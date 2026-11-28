@@ -1,0 +1,66 @@
+/** Kategori framework di Nxadom/framework (menu nxdom list). */
+export const FRAMEWORK_TARGETS = [
+  {
+    id: "backend",
+    label: "Backend",
+    path: "backend",
+    url: "https://github.com/Nxadom/framework/tree/main/backend",
+    kind: "backend",
+  },
+  {
+    id: "modules",
+    label: "Modules",
+    path: "modules",
+    url: "https://github.com/Nxadom/framework/tree/main/modules",
+    kind: "modules",
+  },
+  {
+    id: "desktop",
+    label: "Desktop",
+    path: "eletron",
+    url: "https://github.com/Nxadom/framework/tree/main/eletron",
+    kind: "desktop",
+  },
+  {
+    id: "mobile",
+    label: "Mobile",
+    path: "react",
+    url: "https://github.com/Nxadom/framework/tree/main/react",
+    kind: "mobile",
+  },
+  {
+    id: "node",
+    label: "Web(express/node)",
+    path: "node",
+    url: "https://github.com/Nxadom/framework/tree/main/node",
+    kind: "web",
+  },
+  {
+    id: "web",
+    label: "Web (statik)",
+    path: "web",
+    url: "https://github.com/Nxadom/framework/tree/main/web",
+    kind: "webstatic",
+  },
+  {
+    id: "component",
+    label: "Component",
+    path: "component",
+    url: null,
+    kind: "component",
+  },
+  {
+    id: "assistant",
+    label: "Agent",
+    path: "assistant",
+    url: null,
+    kind: "assistant",
+  },
+  {
+    id: "server",
+    label: "Server",
+    path: "server",
+    url: null,
+    kind: "server",
+  },
+];

@@ -1,0 +1,21 @@
+{
+  "name": "sekat-backend-node",
+  "version": "1.0.0",
+  "description": "Sekat — Node.js sebagai Backend API, padanan Backend/PHP",
+  "type": "module",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "migrate": "node vendor/bin/migrate.js",
+    "seed": "node vendor/bin/seed.js",
+    "purge": "node vendor/bin/purge.js",
+    "test": "node vendor/bin/test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  }
+}

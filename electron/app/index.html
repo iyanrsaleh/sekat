@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sekat UI — Demo</title>
+  <meta name="description" content="Demo framework UI berbasis HTML, CSS, dan JavaScript vanilla." />
+  <meta name="theme-color" content="#2563eb" />
+  <!-- Sekat JS tidak mengirim CSS apa pun — Bulma di sini pilihan proyek ini sendiri,
+       cuma salah satu dari sekian framework CSS yang bisa dipakai (lihat README.md). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <!-- Import map (fitur native Chromium, bukan build step/bundler) — biar
+       halaman/docs bisa "import ... from 'sekat'" alih-alih path relatif
+       panjang ke src/index.js. Harus ADA SEBELUM <script type="module"> di
+       bawah. Chromium versi Electron ini sudah pasti mendukung import map
+       (jauh lebih baru dari syarat minimum Chrome 89). -->
+  <script type="importmap">
+    {
+      "imports": {
+        "sekat": "./src/index.js",
+        "sekat/pages": "./public/pages/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <div id="app">
+    <nav class="navbar is-light" role="navigation" aria-label="Navigasi utama">
+      <div class="navbar-brand">
+        <span class="navbar-item"><strong>◈ Sekat UI</strong></span>
+      </div>
+      <div class="navbar-menu is-active">
+        <div class="navbar-start">
+          <a class="navbar-item" href="#/" data-link>Beranda</a>
+          <a class="navbar-item" href="#/docs" data-link>Docs</a>
+          <a class="navbar-item" href="#/form" data-link>Form</a>
+          <a class="navbar-item" href="#/dialog" data-link>Dialog</a>
+          <a class="navbar-item" href="#/navigation" data-link>Navigasi</a>
+          <a class="navbar-item" href="#/news" data-link>News</a>
+          <a class="navbar-item" href="#/task/42" data-link>Task #42</a>
+        </div>
+        <div class="navbar-end">
+          <div class="navbar-item buttons">
+            <button type="button" class="button" id="theme-toggle" aria-label="Ganti tema">◐</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div data-sekat-view id="main-content" role="main" tabindex="-1"></div>
+
+    <footer class="footer">
+      <div class="content has-text-centered is-size-7 has-text-grey" id="app-version">Sekat UI — HTML · CSS · JS</div>
+    </footer>
+  </div>
+
+  <script type="module" src="./public/main.js"></script>
+</body>
+</html>

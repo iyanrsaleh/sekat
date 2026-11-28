@@ -1,0 +1,14 @@
+# Fallback SPA untuk mode router "history": URL asli (bukan /#/...) bisa
+# di-refresh/dibuka langsung tanpa 404. Butuh AllowOverride All (sudah aktif
+# di Apache Nxserver default, DocumentRoot C:\Nxserver\www).
+RewriteEngine On
+RewriteBase /sekatjs/
+
+# File/folder yang memang ada (JS, CSS, gambar, dst.) dilayani apa adanya.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Sisanya (rute SPA seperti /news/judul-berita, /form, /task/42) dikembalikan
+# ke index.html — JS yang menentukan apa yang dirender berdasarkan path-nya.
+RewriteRule ^ index.html [L]

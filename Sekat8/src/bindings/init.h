@@ -1,0 +1,474 @@
+#pragma once
+// sekat8/src/bindings/init.h
+// `sekat8 init` — scaffolding wizard (like `npm init`).
+//
+// Interactive prompts: name, description, port. Generates in the current
+// directory:
+//   project.json   — package metadata
+//   server.js      — starter HTTP server on the chosen port
+//   public\index.html — starter page served by server.js
+//   public\about.html
+//   public\assets\css\style.css
+//   public\assets\js\app.js
+//   public\assets\fonts\
+//   public\assets\images\32x32.png — default SEKAT8 mark
+//   modules\                       — empty; names go in dependencies
+//     desktop.icon writes ./images/32x32.png; the file lives in public\assets\images
+
+#include <v8.h>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#include "manifest.h"
+#include "brand_icon.h"
+
+#include "../utils.h"
+
+namespace fs = std::filesystem;
+
+namespace sekat8 {
+namespace bindings {
+
+// ---------------------------------------------------------------------------
+// Prompt helper: returns trimmed input, or default when empty.
+// ---------------------------------------------------------------------------
+static std::string Prompt(const std::string& label, const std::string& def) {
+  std::cout << "  " << label;
+  if (!def.empty()) std::cout << " [" << def << "]";
+  std::cout << ": " << std::flush;
+
+  std::string line;
+  if (!std::getline(std::cin, line)) return def;
+  while (!line.empty() && (line.back() == '\r' || line.back() == ' '))
+    line.pop_back();
+  // trim leading whitespace
+  size_t start = line.find_first_not_of(" \t");
+  if (start == std::string::npos) return def;
+  line = line.substr(start);
+  return line.empty() ? def : line;
+}
+
+// ---------------------------------------------------------------------------
+// Simple JSON string escape
+// ---------------------------------------------------------------------------
+static std::string JsonEscape(const std::string& s) {
+  std::string out;
+  for (char c : s) {
+    switch (c) {
+      case '"':  out += "\\\""; break;
+      case '\\': out += "\\\\"; break;
+      case '\n': out += "\\n";  break;
+      case '\r': out += "\\r";  break;
+      case '\t': out += "\\t";  break;
+      default:   out += c;
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Write file, aborting init on failure
+// ---------------------------------------------------------------------------
+static bool WriteInitFile(const fs::path& path, const std::string& content) {
+  std::error_code ec;
+  fs::path parent = path.parent_path();
+  if (!parent.empty()) fs::create_directories(parent, ec);
+  std::ofstream out(path, std::ios::binary);
+  if (!out) {
+    std::cout << "  ERROR: cannot write " << path.string() << '\n';
+    return false;
+  }
+  out << content;
+  return out.good();
+}
+
+// ---------------------------------------------------------------------------
+// Run the init wizard
+// ---------------------------------------------------------------------------
+inline int RunInit() {
+  std::cout << "\nSEKAT8 project wizard\n";
+  std::cout << "Press Enter to accept the default.\n\n";
+
+  std::error_code ec;
+  fs::path cwd = fs::current_path(ec);
+  std::string dir_name = cwd.filename().string();
+  if (dir_name.empty()) dir_name = "my-app";
+
+  std::string name    = Prompt("name",        dir_name);
+  std::string desc    = Prompt("description", "A Sekat8 application");
+  std::string port_in = Prompt("port",        "3000");
+
+  int port = 3000;
+  {
+    // stoi is unavailable (exceptions disabled) — manual parse
+    const char* p = port_in.c_str();
+    while (*p == ' ') ++p;
+    if (*p) {
+      char* end = nullptr;
+      long v = std::strtol(p, &end, 10);
+      if (end && *end == '\0' && v > 0 && v <= 65535) port = (int)v;
+    }
+  }
+  if (port <= 0 || port > 65535) port = 3000;
+  std::string port_str = std::to_string(port);
+  std::string slug = name;
+  for (char& c : slug) {
+    if (c == ' ' || c == '/' || c == '\\' || c == ':' || c == '"' ||
+        c == '*' || c == '?' || c == '<' || c == '>' || c == '|')
+      c = '-';
+  }
+  if (slug.empty()) slug = "app";
+
+  // ------------------------------------------------------------------
+  // project.json
+  // ------------------------------------------------------------------
+  std::ostringstream pj;
+  pj << "{\n"
+     << "  \"name\": \""        << JsonEscape(name)    << "\",\n"
+     << "  \"version\": \"1.0.0\",\n"
+     << "  \"description\": \"" << JsonEscape(desc)    << "\",\n"
+     << "  \"main\": \"server.js\",\n"
+     << "  \"sekat8\": {\n"
+     << "    \"port\": "        << port_str             << ",\n"
+     << "    \"desktop\": {\n"
+     << "      \"icon\": \"./images/32x32.png\",\n"
+     << "      \"state\": \"normal\",\n"
+     << "      \"width\": 800,\n"
+     << "      \"height\": 560,\n"
+     << "      \"minWidth\": 640,\n"
+     << "      \"minHeight\": 400,\n"
+     << "      \"center\": true,\n"
+     << "      \"maximizable\": true,\n"
+     << "      \"resizable\": true,\n"
+     << "      \"titlebar\": true,\n"
+     << "      \"devtools\": false,\n"
+     << "      \"singleInstance\": true,\n"
+     << "      \"productName\": \"" << JsonEscape(name) << "\",\n"
+     << "      \"shortcutName\": \"" << JsonEscape(name) << "\",\n"
+     << "      \"artifactName\": \"" << JsonEscape(slug) << "-Setup-${version}.exe\"\n"
+     << "    }\n"
+     << "  },\n"
+     << "  \"dependencies\": {},\n"
+     << "  \"repository\": {\n"
+     << "    \"type\": \"git\",\n"
+     << "    \"url\": \"" << kSekat8DepsRepository << "\"\n"
+     << "  },\n"
+     << "  \"scripts\": {\n"
+     << "    \"start\": \"sekat8 start\",\n"
+     << "    \"dev\": \"sekat8 dev\",\n"
+     << "    \"stop\": \"sekat8 stop\"\n"
+     << "  }\n"
+     << "}\n";
+
+  if (!WriteInitFile(cwd / "project.json", pj.str())) return 1;
+
+  // ------------------------------------------------------------------
+  // server.js
+  // ------------------------------------------------------------------
+  std::ostringstream sj;
+  sj << "// " << name << " - generated by sekat8 init\n"
+     << "const http = require('http');\n"
+     << "\n"
+     << "// Port: env SEKAT8_PORT (set by `sekat8 start`) > PORT env > fallback\n"
+     << "// HTML, CSS, JS, images, and fonts in public/ are served by Sekat8.\n"
+     << "const PORT = Number(process.env.SEKAT8_PORT) || Number(process.env.PORT) || " << port_str << ";\n"
+     << "\n"
+     << "const server = http.createServer((req, res) => {\n"
+     << "  const clean = req.url.split('?')[0];\n"
+     << "  const page = req.method === 'GET' && !clean.startsWith('/api/');\n"
+     << "  if (!page && !clean.startsWith('/.well-known/')) console.log(req.method, req.url);\n"
+     << "\n"
+     << "  res.writeHead(404, { 'Content-Type': 'text/plain' });\n"
+     << "  res.end('404 Not Found: ' + clean);\n"
+     << "});\n"
+     << "\n"
+     << "server.listen(PORT, () => {\n"
+     << "  console.log('" << JsonEscape(name) << " running at http://localhost:' + PORT);\n"
+     << "});\n";
+
+  if (!WriteInitFile(cwd / "server.js", sj.str())) return 1;
+
+  // ------------------------------------------------------------------
+  // public/index.html
+  // ------------------------------------------------------------------
+  std::ostringstream hj;
+  hj << "<!DOCTYPE html>\n"
+     << "<html lang=\"en\">\n"
+     << "<head>\n"
+     << "  <meta charset=\"utf-8\">\n"
+     << "  <title>" << name << "</title>\n"
+     << "  <link rel=\"stylesheet\" href=\"/css/style.css\">\n"
+     << "  <link rel=\"icon\" href=\"/images/32x32.png\">\n"
+     << "  <style>\n"
+     << "    body { font-family: system-ui, sans-serif; max-width: 40rem;\n"
+     << "           margin: 4rem auto; padding: 0 1rem; }\n"
+     << "    h1 { color: #3b82f6; }\n"
+     << "    nav a { margin-right: 1rem; }\n"
+     << "  </style>\n"
+     << "</head>\n"
+     << "<body>\n"
+     << "  <nav><a href=\"/\">Home</a><a href=\"/about\">About</a></nav>\n"
+     << "  <h1>" << name << "</h1>\n"
+     << "  <p>" << desc << "</p>\n"
+     << "  <p>Served by <strong>SEKAT8</strong> on port " << port_str << ".</p>\n"
+     << "  <script src=\"/js/app.js\"></script>\n"
+     << "</body>\n"
+     << "</html>\n";
+
+  if (!WriteInitFile(cwd / "public" / "index.html", hj.str())) return 1;
+
+  // ------------------------------------------------------------------
+  // public/about.html — demo of smart file routing
+  // ------------------------------------------------------------------
+  std::ostringstream aj;
+  aj << "<!DOCTYPE html>\n"
+     << "<html lang=\"en\">\n"
+     << "<head>\n"
+     << "  <meta charset=\"utf-8\">\n"
+     << "  <title>About - " << name << "</title>\n"
+     << "  <link rel=\"stylesheet\" href=\"/css/style.css\">\n"
+     << "  <link rel=\"icon\" href=\"/images/32x32.png\">\n"
+     << "  <style>\n"
+     << "    body { font-family: system-ui, sans-serif; max-width: 40rem;\n"
+     << "           margin: 4rem auto; padding: 0 1rem; }\n"
+     << "    h1 { color: #3b82f6; }\n"
+     << "    nav a { margin-right: 1rem; }\n"
+     << "  </style>\n"
+     << "</head>\n"
+     << "<body>\n"
+     << "  <nav><a href=\"/\">Home</a><a href=\"/about\">About</a></nav>\n"
+     << "  <h1>About</h1>\n"
+     << "  <p>This page shows <strong>smart file routing</strong>:</p>\n"
+     << "  <ul>\n"
+     << "    <li><code>/about</code> &rarr; about.html</li>\n"
+     << "    <li><code>/about/data/u</code> &rarr; about.html as well\n"
+     << "        (the <code>data/u</code> segment is data; see the server log)</li>\n"
+     << "  </ul>\n"
+     << "  <p>The server can read URL segments from <code>req.url</code>.</p>\n"
+     << "  <p><a href=\"/\">&larr; Back to Home</a></p>\n"
+     << "  <script src=\"/js/app.js\"></script>\n"
+     << "</body>\n"
+     << "</html>\n";
+
+  if (!WriteInitFile(cwd / "public" / "about.html", aj.str())) return 1;
+
+  if (!WriteInitFile(cwd / "public" / "assets" / "css" / "style.css",
+                     "/* Styles for this project. */\n")) return 1;
+  if (!WriteInitFile(cwd / "public" / "assets" / "js" / "app.js",
+                     "// Scripts for this project.\n")) return 1;
+  fs::create_directories(cwd / "public" / "assets" / "fonts", ec);
+  fs::create_directories(cwd / "modules", ec);
+  {
+    std::string icon(reinterpret_cast<const char*>(kSekat8BrandIcon32), kSekat8BrandIcon32Size);
+    if (!WriteInitFile(cwd / "public" / "assets" / "images" / "32x32.png", icon)) return 1;
+  }
+
+  std::cout << "\nProject '" << name << "' created:\n";
+  std::cout << "  project.json\n";
+  std::cout << "  server.js\n";
+  std::cout << "  public\\index.html\n";
+  std::cout << "  public\\about.html\n";
+  std::cout << "  public\\assets\\css\\style.css\n";
+  std::cout << "  public\\assets\\js\\app.js\n";
+  std::cout << "  public\\assets\\fonts\\\n";
+  std::cout << "  public\\assets\\images\\32x32.png\n";
+  std::cout << "  modules\\\n";
+  std::cout << "\nRun it:\n";
+  std::cout << "  sekat8 dev     (development, auto-restart)\n";
+  std::cout << "  sekat8 start   (production)\n";
+  std::cout << "  sekat8 stop\n";
+  std::cout << "  sekat8 package (Windows setup + Linux tar.gz)\n\n";
+  return 0;
+}
+
+// ---------------------------------------------------------------------------
+// `sekat8 stop` — find the sekat8.exe process listening on the project's port
+// and terminate it.
+// ---------------------------------------------------------------------------
+#ifdef _WIN32
+#include <windows.h>
+#include <tlhelp32.h>
+#include <iphlpapi.h>
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#endif
+
+inline int RunStop(int argc, char* argv[]) {
+#ifdef _WIN32
+  std::error_code ec;
+  fs::path cwd = fs::current_path(ec);
+  fs::path manifest_path = cwd / "project.json";
+
+  int port = 0;
+  // --port=N override
+  for (int i = 2; i < argc; ++i) {
+    std::string a = argv[i];
+    if (a.rfind("--port=", 0) == 0) {
+      long v = std::strtol(a.c_str() + 7, nullptr, 10);
+      if (v > 0 && v <= 65535) port = (int)v;
+    }
+  }
+
+  if (port == 0) {
+    if (!fs::exists(manifest_path, ec)) {
+      std::cout << "Error: project.json not found in " << cwd.string() << '\n'
+                << "Run from the project directory, or use --port=N.\n";
+      return 1;
+    }
+    std::string manifest = ReadManifestFile(manifest_path);
+    JsonFindNumber(manifest, "port", port);
+  }
+
+  if (port <= 0) {
+    std::cout << "Error: no port found (project.json 'sekat8.port' or --port=N).\n";
+    return 1;
+  }
+
+  // 1. Find the listening PID via GetExtendedTcpTable
+  DWORD pid = 0;
+  DWORD size = 0;
+  GetExtendedTcpTable(nullptr, &size, FALSE, AF_INET,
+                      TCP_TABLE_OWNER_PID_LISTENER, 0);
+  std::vector<char> buf(size);
+  if (GetExtendedTcpTable(buf.data(), &size, FALSE, AF_INET,
+                          TCP_TABLE_OWNER_PID_LISTENER, 0) == NO_ERROR) {
+    auto* table = reinterpret_cast<MIB_TCPTABLE_OWNER_PID*>(buf.data());
+    for (DWORD i = 0; i < table->dwNumEntries; ++i) {
+      const auto& row = table->table[i];
+      if (ntohs((u_short)row.dwLocalPort) == (u_short)port) {
+        pid = row.dwOwningPid;
+        break;
+      }
+    }
+  }
+
+  if (pid == 0) {
+    std::cout << "No process is listening on port " << port << ".\n";
+    return 0;
+  }
+
+  // 2. Verify it is an sekat8.exe process
+  HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+  bool is_sekat8 = false;
+  if (snap != INVALID_HANDLE_VALUE) {
+    PROCESSENTRY32W pe;
+    pe.dwSize = sizeof(pe);
+    if (Process32FirstW(snap, &pe)) {
+      do {
+        if (pe.th32ProcessID == pid) {
+          std::wstring name(pe.szExeFile);
+          for (auto& c : name) c = (wchar_t)towlower(c);
+          is_sekat8 = (name == L"sekat8.exe");
+          break;
+        }
+      } while (Process32NextW(snap, &pe));
+    }
+    CloseHandle(snap);
+  }
+
+  if (!is_sekat8) {
+    std::cout << "Port " << port << " is used by PID " << pid
+              << " which is NOT sekat8.exe — refusing to kill.\n";
+    return 1;
+  }
+
+  // 3. Kill it
+  HANDLE h = OpenProcess(PROCESS_TERMINATE, FALSE, pid);
+  if (!h) {
+    std::cout << "Error: cannot open PID " << pid << " (access denied?).\n";
+    return 1;
+  }
+  if (TerminateProcess(h, 0)) {
+    std::cout << "Stopped sekat8 server (PID " << pid << ", port " << port << ").\n";
+    CloseHandle(h);
+    return 0;
+  }
+  std::cout << "Error: TerminateProcess failed for PID " << pid << ".\n";
+  CloseHandle(h);
+  return 1;
+#else
+  (void)argc; (void)argv;
+  std::cout << "sekat8 stop is only supported on Windows.\n";
+  return 1;
+#endif
+}
+
+// ---------------------------------------------------------------------------
+// Unsafe ports blocked by Chromium (ERR_UNSAFE_PORT). Warn + suggest.
+// ---------------------------------------------------------------------------
+static bool IsUnsafePort(int port) { return Sekat8IsUnsafePort(port); }
+
+// ---------------------------------------------------------------------------
+// `sekat8 start` — run the project in the current directory.
+// Reads project.json (main entry, default port) and executes it.
+// Args after `start` override: sekat8 start [script.js] [--port=N]
+// ---------------------------------------------------------------------------
+inline int RunStart(int argc, char* argv[]) {
+  std::error_code ec;
+  fs::path cwd = fs::current_path(ec);
+  fs::path manifest_path = cwd / "project.json";
+
+  if (!fs::exists(manifest_path, ec)) {
+    std::cout << "Error: project.json not found in " << cwd.string() << '\n'
+              << "Run `sekat8 init` first.\n";
+    return 1;
+  }
+
+  std::string manifest = ReadManifestFile(manifest_path);
+  std::string main_file = "server.js";
+  int default_port = 0;
+  JsonFindString(manifest, "main", main_file);
+  JsonFindNumber(manifest, "port", default_port);
+
+  // CLI overrides: first non-flag arg = script, --port=N
+  std::string script = main_file;
+  int port = default_port;
+  for (int i = 2; i < argc; ++i) {
+    std::string a = argv[i];
+    if (a.rfind("--port=", 0) == 0) {
+      long v = std::strtol(a.c_str() + 7, nullptr, 10);
+      if (v > 0 && v <= 65535) port = (int)v;
+    } else if (a.rfind("--", 0) != 0) {
+      script = a;
+    }
+  }
+
+  fs::path script_path = cwd / script;
+  if (!fs::exists(script_path, ec)) {
+    std::cout << "Error: '" << script << "' not found in project.\n";
+    return 1;
+  }
+
+  if (port > 0 && IsUnsafePort(port)) {
+    std::cout << "Warning: port " << port
+              << " is blocked by browsers (ERR_UNSAFE_PORT).\n"
+              << "Suggest changing 'sekat8.port' in project.json, or open the "
+              << "site via 127.0.0.1 with a different browser/port.\n";
+  }
+
+  // Expose the resolved port so server scripts can pick it up:
+  //   process.env.SEKAT8_PORT
+  if (port > 0) {
+    std::string port_str = std::to_string(port);
+#ifdef _WIN32
+    _putenv_s("SEKAT8_PORT", port_str.c_str());
+#else
+    setenv("SEKAT8_PORT", port_str.c_str(), 1);
+#endif
+  }
+
+  // Hand off to the normal script execution path.
+  static char script_buf[1024];
+  strncpy(script_buf, script_path.string().c_str(), sizeof(script_buf) - 1);
+  script_buf[sizeof(script_buf) - 1] = '\0';
+  argv[1] = script_buf;
+  return -1;  // signal main(): continue with normal V8 boot
+}
+
+}} // sekat8::bindings

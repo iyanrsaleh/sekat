@@ -1,0 +1,6 @@
+{
+  "name": "Sekat",
+  "version": "1.0.0",
+  "main": "native.js",
+  "private": true
+}

@@ -1,0 +1,14 @@
+{
+  "name": "sekat-ui-electron",
+  "version": "1.0.0",
+  "description": "Sekat UI — Desktop (Electron). Bungkus demo web sekatjs apa adanya di web/.",
+  "type": "module",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.0.0"
+  }
+}

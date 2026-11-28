@@ -1,0 +1,14 @@
+{
+  "name": "sekat-ui-ssr",
+  "version": "1.0.0",
+  "description": "Sekat UI — Server-Side Rendering (Node.js). Render ulang public/pages/*.js dari sekatjs di server, tanpa DOM.",
+  "type": "module",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
