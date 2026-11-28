@@ -24,4 +24,8 @@ Thumbs.db
 
 # CLI masih dalam pengujian, belum masuk daftar proyek
 CLI/
+
+# Local tooling history / scratch — not part of the project
+.nxcode/
+Leb/
 Landing/
