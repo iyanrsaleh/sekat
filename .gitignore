@@ -21,4 +21,7 @@ dist/
 # OS / editor
 Thumbs.db
 .DS_Store
+
+# CLI masih dalam pengujian, belum masuk daftar proyek
+CLI/
 Landing/
