@@ -29,6 +29,8 @@ CLI/
 .nxcode/
 Leb/
 
+# Sekat8 runtime — tidak ikut di-commit
+Sekat8/
+
 # Landing bukan bagian dari framework
-Landing/
 Landing/
