@@ -28,4 +28,7 @@ CLI/
 # Local tooling history / scratch — not part of the project
 .nxcode/
 Leb/
+
+# Landing bukan bagian dari framework
+Landing/
 Landing/
