@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>ChatGPT-style Chat</h2>
+
+  <div class="card" style="max-width:600px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <!-- User -->
+      <div style="display:flex;gap:12px;align-items:flex-start;justify-content:flex-end">
+        <div style="text-align:right">
+          <div style="background:var(--brand-background);color:#fff;padding:10px 14px;border-radius:12px 12px 4px 12px;font-size:14px;max-width:80%">
+            Write a haiku about coding
+          </div>
+        </div>
+        <span class="avatar small initials" style="background:var(--neutral-foreground-3)">U</span>
+      </div>
+      <!-- AI -->
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span class="avatar small" style="background:var(--status-success)">✦</span>
+        <div>
+          <div style="background:var(--neutral-background-2);padding:10px 14px;border-radius:4px 12px 12px 12px;font-size:14px;line-height:1.6">
+            <p style="margin:0 0 8px 0">Here's a haiku about coding:</p>
+            <p style="margin:0;font-style:italic;color:var(--text-secondary)">
+              Lines of code flow soft<br>
+              Bugs appear at midnight's glow<br>
+              Coffee saves the day
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Input area -->
+      <div style="display:flex;gap:8px;align-items:center;border-top:1px solid var(--border-color);padding-top:12px">
+        <input type="text" class="entry" placeholder="Message..." style="flex:1">
+        <button class="suggested-action icon-button">↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,498 @@
+/* ============================================================
+   INPUT / ENTRY — Yaru / Libadwaita style (GNOME 46)
+   https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/style-classes.html
+   ════════════════════════════════════════════════════════════
+   Cocok untuk Ubuntu 24.04 — Yaru GTK theme.
+   Konsisten dengan button.css (gradien, shadow, font).
+   ============================================================ */
+
+/* OPT-IN — style entry HANYA untuk elemen ber-class .entry/.nx-entry,
+   BUKAN elemen <input>/<textarea> telanjang. Selector elemen lama menimpa
+   input milik fitur sinkronisasi Discovery (Office/Source Control/Chat),
+   dan rule state tanpa qualifier (input:read-only, input:hover) bahkan
+   match checkbox/radio (spek CSS: checkbox dianggap :read-only) — sumber
+   bug switch Settings jadi abu-abu yang berulang (lihat checklist README).
+   Konten sinkron tidak pernah memakai class ini, jadi bebas interferensi
+   tanpa perlu rantai :not() apa pun. */
+.nx-workbench .entry,
+.nx-workbench .nx-entry {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: linear-gradient(to bottom, #ffffff, #fafaf9);
+  background-color: #ffffff;
+  color: var(--view-fg-color);
+  font-size: 14px;
+  font-family: var(--nx-font-sans);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 80ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.04),
+    inset 0 0 0 0 transparent;
+}
+.nx-workbench .entry::placeholder,
+.nx-workbench .nx-entry::placeholder {
+  color: #9a9996;
+  font-weight: 400;
+}
+
+/* ────────── Hover ────────── */
+.nx-workbench .entry:hover,
+.nx-workbench .nx-entry:hover {
+  border-color: #bebebe;
+  background: linear-gradient(to bottom, #ffffff, #fcfcfc);
+  background-color: #ffffff;
+}
+
+/* ────────── Focus ────────── */
+.nx-workbench .entry:focus,
+.nx-workbench .nx-entry:focus {
+  border-color: var(--ub-orange);
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px var(--ub-orange),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* ────────── Disabled ────────── */
+.nx-workbench .entry:disabled,
+.nx-workbench .nx-entry:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.5);
+  pointer-events: none;
+  box-shadow: none;
+  background: #f0efee;
+}
+
+/* ────────── Read-only ────────── */
+.nx-workbench .entry:read-only,
+.nx-workbench .nx-entry:read-only {
+  background: #f6f5f4;
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+
+/* ────────── Error / Warning state ────────── */
+.nx-workbench .entry.error,
+.nx-workbench .nx-entry.error {
+  border-color: var(--error-bg-color);
+}
+.nx-workbench .entry.error:focus,
+.nx-workbench .nx-entry.error:focus {
+  box-shadow:
+    inset 0 0 0 2px var(--error-bg-color),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+.nx-workbench .entry.warning,
+.nx-workbench .nx-entry.warning {
+  border-color: var(--warning-bg-color);
+}
+.nx-workbench .entry.warning:focus,
+.nx-workbench .nx-entry.warning:focus {
+  box-shadow:
+    inset 0 0 0 2px var(--warning-bg-color),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* ────────── Textarea khusus (tetap opt-in via .entry) ────────── */
+.nx-workbench textarea.entry,
+.nx-workbench textarea.nx-entry {
+  min-height: 60px;
+  padding: 8px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: var(--nx-font-sans);
+}
+.nx-workbench .entry.monospace,
+.nx-workbench .entry.code,
+.nx-workbench .nx-entry.monospace,
+.nx-workbench .nx-entry.code {
+  font-family: var(--nx-font-mono);
+  font-size: 13px;
+}
+
+/* ────────── Sizes ────────── */
+.nx-workbench .entry.small,
+.nx-workbench .nx-entry.small {
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.nx-workbench .entry.large,
+.nx-workbench .nx-entry.large {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 16px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Date / Time — sembunyikan ikon BAWAAN BROWSER
+   ──────────────────────────────────────────────────────────────────────
+   Field date/time/datetime-local/month/week menampilkan DUA ikon:
+
+     1. ikon bawaan browser (::-webkit-calendar-picker-indicator)
+     2. tombol ikon dari kernel (.input-group-button, NexaFloating)
+
+   Dua ikon berdampingan membingungkan — user tidak tahu mana yang
+   diklik (lihat screenshot/a2.png). Yang disembunyikan yang BAWAAN
+   BROWSER; tombol kernel dipertahankan supaya tampilannya seragam
+   dengan field lain yang juga punya tombol ikon.
+
+   Pemilih tanggal tetap bisa dibuka: klik di mana pun pada input
+   (`showPicker()` bawaan browser tetap aktif), termasuk lewat tombol
+   ikon kernel di sebelahnya.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench input[type="date"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="time"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="month"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="week"]::-webkit-calendar-picker-indicator {
+  /* Disembunyikan TANPA menutupi input.
+     Sempat dicoba `opacity:0 + width/height:100%` supaya klik di mana pun
+     membuka picker — TAPI itu menutupi seluruh input dan menghalangi
+     KETIK MANUAL (dd/mm/yyyy), yang merupakan cara input yang sah.
+     Cukup dihilangkan; pemicunya tombol ikon kernel di sebelahnya
+     (data-nx-picker-for → showPicker(), lihat floating/_events.js). */
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Color & Range — kontrol bawaan browser yang perlu penyesuaian
+   ──────────────────────────────────────────────────────────────────────
+   Kernel merender keduanya sebagai <input> dengan class `form-control`
+   (_mediaFields.js). Untuk teks itu benar, tapi untuk color/range
+   `form-control` justru salah: border + padding + tinggi teks tidak
+   berlaku pada kontrol ini.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Color — kotak swatch, bukan kotak teks. */
+.nx-workbench input[type="color"] {
+  width: 56px;
+  height: 32px;          /* setinggi .form-control, sejajar di grid */
+  padding: 2px;
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 6px;
+  background: var(--bgColor-default, var(--color-canvas-default, #fff));
+  cursor: pointer;
+  box-shadow: none;
+}
+.nx-workbench input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.nx-workbench input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+.nx-workbench input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+.nx-workbench input[type="color"]:focus-visible {
+  outline: 2px solid var(--nx-control-accent);
+  outline-offset: 2px;
+}
+
+/* Range — batalkan sisa `form-control` supaya gaya slider distro
+   (assets/components/slider.css) yang berlaku penuh. */
+.nx-workbench input[type="range"].form-control {
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  background: var(--border-color);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Toolbar Richtext (NexaText/Textsheet) — dropdown "Format"
+   ──────────────────────────────────────────────────────────────────────
+   `.nexa-editor-format-select` adalah <select> polos yang dibuat NexaText
+   (createFormatSelect). Gaya toolbar di kernel
+   (LibreOffice/Textsheet/index.css) hanya mengatur .nexa-editor-btn dan
+   .nexa-editor-separator — dropdown ini TIDAK punya aturan sama sekali,
+   jadi tampil sebagai kontrol bawaan browser di antara tombol yang sudah
+   bertema (lihat screenshot/a3.png).
+
+   Nilai di bawah menyamai .nexa-editor-btn (tinggi 28px, radius 4px)
+   supaya sebaris rapi dengan tombol di sebelahnya.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .nexa-editor-format-select {
+  height: 28px;
+  padding: 0 24px 0 8px;
+  margin: 0 2px;
+  font-size: 13px;
+  font-family: var(--nx-font-sans);
+  line-height: 1;
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 4px;
+  background-color: var(--bgColor-default, var(--color-canvas-default, #fff));
+  /* Panah sendiri — `appearance:none` menghilangkan panah bawaan browser
+     yang bentuknya berbeda-beda antar platform. */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2357606a' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+  transition: border-color 80ms cubic-bezier(0.33, 1, 0.68, 1),
+              background-color 80ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+.nx-workbench .nexa-editor-format-select:hover {
+  background-color: var(--bgColor-neutral-muted, rgba(0, 0, 0, 0.06));
+}
+.nx-workbench .nexa-editor-format-select:focus-visible {
+  outline: 2px solid var(--nx-control-accent);
+  outline-offset: 1px;
+  border-color: var(--nx-control-accent);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Ikon field — TIDAK ikut warna Settings
+   ──────────────────────────────────────────────────────────────────────
+   Ikon di dalam form (label field, tombol picker date/time, toggle
+   password) memakai warna netralnya sendiri — tidak mengikuti
+   Settings → Buttons.
+
+   Sempat dibuat mengikuti `--nx-control-accent`, lalu DIBATALKAN: ikon
+   yang ikut berubah warna membuat form ramai dan bersaing dengan isinya.
+   Yang WAJIB mengikuti Settings hanya tombol aksi (Batal & Simpan/Uji),
+   lihat button.css.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .form-group .form-label-icon,
+.nx-workbench .form-group-header .form-label-icon {
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+  /* Jarak ke teks label — SATU-SATUNYA sumber jarak sekarang.
+     Dulu menumpuk dari dua tempat: `margin-right: 6px` (index.css) DAN
+     spasi literal setelah `</i>` di markup kernel (~4px) → total ~10px,
+     terlalu renggang. Spasi literal sudah dibuang dari NexaFloating.js,
+     jadi nilai di sini benar-benar menentukan.
+     Ubah angka ini saja kalau perlu lebih rapat/renggang. */
+  margin-right: 4px;
+  /* Perataan tengah diurus flex di <label>.
+     `vertical-align: baseline` WAJIB ditulis eksplisit untuk MEMBATALKAN
+     `vertical-align: text-bottom` dari index.css — itulah yang membuat
+     ikon terdorong ke atas sementara teks label tetap di bawah.
+     Aturan ini lebih spesifik (3 class vs 1), tapi properti yang tidak
+     ditulis di sini tetap memakai nilai dari sana. */
+  vertical-align: baseline;
+  line-height: 1;
+  flex: 0 0 auto;
+  /* Kotak ikon dibuat sama tinggi dengan baris teks supaya titik
+     tengahnya benar-benar sejajar. */
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  /* KOREKSI OPTIS.
+     Diverifikasi lewat getComputedStyle: seluruh nilai CSS sudah benar
+     (parentDisplay flex, alignItems center, verticalAlign baseline,
+     lineHeight 16px). Sisa pergeseran datang dari METRIK GLYPH font
+     Fluent — ikonnya digambar dengan ruang kosong di bawah baseline,
+     sehingga pusat visualnya lebih tinggi dari pusat kotak em-nya.
+     Tidak ada properti perataan yang bisa memperbaiki ini; koreksinya
+     harus digeser manual. `transform` dipilih karena TIDAK memengaruhi
+     tata letak (berbeda dari margin/top). */
+  transform: translateY(2px);
+}
+.nx-workbench .input-group-button .btn > [class*="icon-ic_fluent_"] {
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Pesan validasi — inline di samping label, tidak mendorong tata letak
+   ──────────────────────────────────────────────────────────────────────
+   Kernel menaruh pesan di `<span class="error">` (di dalam
+   .form-group-header, sebaris dengan label) dan `<small class="error-
+   message">` untuk switch.
+
+   Sebelumnya pesan panjang ("… tidak boleh kosong (minimal 1 karakter)")
+   membuat label terdorong ke baris sendiri dan seluruh form bergeser saat
+   submit — makin parah kalau lebar App Window dikecilkan
+   (lihat screenshot/a4.png vs a3.png).
+
+   Dua hal yang menahannya:
+     1. pesan sudah dipersingkat di kernel (NexaValidation)
+     2. aturan di bawah menjaga pesan tetap SEBARIS dengan label dan
+        memangkas kalau tetap kepanjangan
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .form-group-header {
+  display: flex;
+  /* `center`, bukan `baseline`: pesan validasi 11px dan label 14px punya
+     baseline berbeda, sehingga baseline membuat keduanya terlihat miring
+     sebelah. */
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+/* Label — TERPUTUS dari state validasi.
+   Warnanya ditetapkan eksplisit sebagai jaring pengaman. Sejak
+   NexaValidation berhenti menambahkan class ke `.form-group` dan ke
+   input (`is-invalid`), sebenarnya tidak ada lagi yang bisa mewarisi
+   merah ke sini — tapi aturan ini dipertahankan supaya label tetap aman
+   kalau ada kode lain yang memasang class serupa di kemudian hari. */
+.nx-workbench .form-group-header label,
+.nx-workbench .form-group.error .form-group-header label,
+.nx-workbench .form-group.errored .form-group-header label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+  /* Ikon ada DI DALAM <label>. Dengan inline-flex + align-items:center,
+     ikon dan teks sejajar tengah TANPA perlu menebak `vertical-align`
+     (nilai tetap selalu meleset begitu ukuran font/ikon berubah).
+
+     CATATAN: pada flex container, `text-overflow: ellipsis` TIDAK berlaku
+     untuk teks telanjang (bukan elemen). Teks label di sini memang
+     telanjang — jadi kalau kepanjangan ia terpotong keras tanpa "…".
+     Itu diterima: label field pendek, dan pemangkasan utama sudah
+     ditangani `.form-group-header` yang membatasi lebarnya. */
+  display: inline-flex;
+  align-items: center;
+}
+/* Ikon label ikut netral, tidak terseret state error. */
+.nx-workbench .form-group.error .form-group-header .form-label-icon,
+.nx-workbench .form-group.errored .form-group-header .form-label-icon {
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+/* Tata letak pesan di header (sebaris dengan label, dipotong ellipsis).
+   UKURAN font-nya TIDAK di sini — lihat aturan terpadu di bawah yang
+   menyamakan ketiga kelas pesan sekaligus. */
+.nx-workbench .form-group-header .error {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+  color: var(--error-bg-color, #e01b24);
+}
+/* Pesan pada switch (di bawah kontrolnya). */
+.nx-workbench .error-message {
+  display: block;
+  line-height: 1.4;
+  color: var(--error-bg-color, #e01b24);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SATU UKURAN untuk SEMUA pesan validasi — 11px, tidak boleh lebih besar
+   ──────────────────────────────────────────────────────────────────────
+   Aturan sebelumnya ditulis per-selektor dan selalu ada yang lolos,
+   karena NexaValidation memakai DUA kelas pesan dengan elemen berbeda,
+   di tempat yang berbeda pula:
+
+     .error          <span> / <small>  → di .form-group-header
+     .error-message  <small> / <div>   → di bawah kontrol (switch, select2)
+
+   (`.error-item` SENGAJA tidak ikut: itu detail error RESPONS SERVER,
+   bukan pesan validasi field — konteks dan tempatnya berbeda.)
+
+   Elemennya juga campur: <small> punya `font-size: smaller` bawaan
+   browser (~13px), <span>/<div> mewarisi 14px dari induknya. Hasilnya
+   satu form menampilkan pesan dengan beberapa ukuran sekaligus
+   (lihat screenshot/a5.png).
+
+   Aturan di bawah menutup keduanya sekaligus, DI MANA PUN letaknya —
+   termasuk anchor yang dibuat saat runtime, bukan dari markup kernel.
+   Pesan validasi adalah keterangan tambahan; ia TIDAK BOLEH sebesar
+   label field (14px). Karena itu ukurannya dipaksa dari sini saja. */
+.nx-workbench .error,
+.nx-workbench .error-message,
+.nx-workbench small.error,
+.nx-workbench span.error,
+.nx-workbench div.error {
+  font-size: 11px !important;
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Input tersembunyi di dalam .input-group — jangan jadi flex-item
+   ──────────────────────────────────────────────────────────────────────
+   Tipe `currency` merender DUA elemen: <input type="text"> untuk tampilan
+   berformat (`Rp 1.500.000`) dan <input type="hidden"> pembawa nilai
+   angka murni yang dikirim ke backend.
+
+   `input[type=hidden]` bawaannya `display:none`, tapi sebagian reset CSS
+   menimpanya. Kalau itu terjadi di dalam `.input-group` yang flex, ia
+   ikut mengambil jatah ruang dan mendorong tombol ikon keluar — persis
+   bug yang dulu terjadi pada <select> tersembunyi milik Select2.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .input-group > input[type="hidden"] {
+  display: none;
+  flex: 0 0 0;
+  width: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOCUS — tanpa border & ring, supaya batas input tidak bergeser
+   ──────────────────────────────────────────────────────────────────────
+   `components/index.css` (hasil generate CLI) memasang pada :focus:
+       border-color: var(--focus-outlineColor)
+       box-shadow:   inset 0 0 0 1px var(--focus-outlineColor)
+   di EMPAT blok berbeda (baris ~36, ~144, ~156, ~167).
+
+   Ring `inset` itu digambar DI DALAM kotak input, tepat menimpa garis
+   batasnya. Akibatnya saat field difokus batas atasnya seolah menebal
+   dan bergeser — dan itu merusak titik temu antara batas input dengan
+   ikon+label di atasnya, yang penyejajarannya sudah diatur susah payah
+   (lihat catatan `translateY(2px)` di blok ikon).
+
+   Ditulis di sini, BUKAN diedit di index.css: file itu di-generate
+   ulang oleh `nxdom-cli` dan suntingan manual di sana akan hilang
+   (pola yang sama sudah tercatat di doc/KOREKSI-CLI-CSS.md).
+
+   Yang DIPERTAHANKAN: latar & warna teks tidak disentuh, jadi field
+   yang aktif tetap terlihat berbeda lewat kursor teks — tanpa mengubah
+   geometri kotaknya sedikit pun. */
+.nx-workbench .form-group .form-control:focus,
+.nx-workbench .form-group .form-select:focus,
+.nx-workbench .form-group .form-nexa-control:focus,
+.nx-workbench .form-group .form-control:focus-visible,
+.nx-workbench .form-group .form-select:focus-visible,
+.nx-workbench .form-group .form-nexa-control:focus-visible,
+.nx-workbench .form-group .form-control:focus:not(:focus-visible),
+.nx-workbench .form-group .form-select:focus:not(:focus-visible),
+.nx-workbench .form-group textarea:focus,
+.nx-workbench .form-group textarea:focus-visible,
+.nx-workbench .form-group .input-group .form-control:focus,
+.nx-workbench .input-group .form-control:focus,
+.nx-workbench .form-control:focus,
+.nx-workbench .form-select:focus,
+.nx-workbench .form-nexa-control:focus,
+.nx-workbench textarea:focus {
+  /* Fokus TIDAK mengubah warna border — border tetap pakai warna NORMAL
+     input (`--control-borderColor-rest`), supaya tidak terlihat sekat
+     antara input dengan tombol ikon / label di sebelahnya saat diklik.
+
+     Dulu di sini `border-color: revert` — itu KELIRU: `revert`
+     mengembalikan ke nilai USER-AGENT, bukan ke aturan normal input.
+     UA default border-color = `currentcolor` = warna teks (HITAM), jadi
+     saat field difokus bordernya berubah hitam dan titik temu input↔ikon
+     terlihat putus. Nilai eksplisit di bawah yang benar.
+
+     SPESIFISITAS: dua aturan di index.css (`.form-group .form-control:
+     focus` dan `.input-group .form-control:focus`) punya bobot (0,3,0) —
+     SERI dengan `.nx-workbench .form-control:focus`. Kalau seri,
+     yang menang adalah yang dimuat BELAKANGAN, dan urutan muat bukan
+     sesuatu yang boleh diandalkan. Karena itu selektor di sini memakai
+     `.form-group`/`.input-group` juga (0,4,0) supaya menang telak tanpa
+     bergantung urutan — dan tanpa perlu `!important`. */
+  border-color: var(--control-borderColor-rest, var(--color-border-default));
+  box-shadow: none;
+  outline: none;
+}
+
+/* Select2 juga: kotak yang terlihat adalah `.select2-selection`,
+   bukan <select> aslinya yang tersembunyi. */
+.nx-workbench .select2-container--focus .select2-selection,
+.nx-workbench .select2-container--open .select2-selection {
+  /* Sama seperti di atas: warna border fokus = warna normal, bukan
+     `revert` (yang jatuh ke currentcolor/HITAM) dan bukan accent. */
+  border-color: var(--control-borderColor-rest, var(--color-border-default));
+  box-shadow: none;
+  outline: none;
+}

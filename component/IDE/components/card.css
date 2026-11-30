@@ -1,0 +1,34 @@
+/* ============================================================
+   CARD — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════
+   Flat, solid background — NO gradients.
+   Border-radius: 8px (Fluent 2 layer radius).
+   Subtle border + optional elevation shadow.
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench .card {
+  background-color: var(--neutral-background-1, #ffffff);
+  border: 1px solid var(--neutral-stroke-2, #e0e0e0);
+  border-radius: var(--radius-lg, 8px);
+  padding: 16px;
+}
+
+.nx-workbench .card.activatable:hover {
+  background-color: var(--neutral-background-2, #fafafa);
+  cursor: pointer;
+}
+
+.nx-workbench .boxed-list {
+  border: 1px solid var(--neutral-stroke-2, #e0e0e0);
+  border-radius: var(--radius-lg, 8px);
+  background-color: var(--neutral-background-1, #ffffff);
+}
+.nx-workbench .boxed-list > * + * {
+  border-top: 1px solid var(--neutral-stroke-2, #e0e0e0);
+}
+.nx-workbench .boxed-list > *:first-child {
+  border-radius: var(--radius-lg, 8px) var(--radius-lg, 8px) 0 0;
+}
+.nx-workbench .boxed-list > *:last-child {
+  border-radius: 0 0 var(--radius-lg, 8px) var(--radius-lg, 8px);
+}

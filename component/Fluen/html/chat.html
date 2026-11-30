@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Chat</h2>
+
+  <div class="card" style="max-width:500px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <!-- User message -->
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="avatar small initials">U</span>
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:2px">You</div>
+          <div style="background:var(--neutral-background-3);padding:8px 12px;border-radius:8px;font-size:14px">How do I create a button in CSS?</div>
+        </div>
+      </div>
+      <!-- AI message -->
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="avatar small" style="background:var(--status-success)">AI</span>
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:2px">Assistant</div>
+          <div style="background:var(--neutral-background-2);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.5">
+            To create a button in CSS, you can use the <span class="nx-code">.button</span> class from the Fluen component library. Here's an example:<br><br>
+            <code style="background:var(--neutral-background-4);padding:2px 6px;border-radius:4px;font-size:13px">&lt;button class="button"&gt;Click me&lt;/button&gt;</code>
+          </div>
+        </div>
+      </div>
+      <!-- User follow-up -->
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="avatar small initials">U</span>
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:2px">You</div>
+          <div style="background:var(--neutral-background-3);padding:8px 12px;border-radius:8px;font-size:14px">Thanks! What about primary buttons?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* ============================================================
+   SELECT — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════
+   Flat, solid — NO gradients.
+   Border-radius: 4px (Fluent 2 control radius).
+   Focus: 2px solid accent ring.
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench select.select,
+.nx-workbench select.nx-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  min-height: 32px;
+  padding: 5px 32px 5px 10px;
+  border: 1px solid var(--neutral-stroke-1, #d1d1d1);
+  border-radius: var(--border-radius, 4px);
+  background-color: var(--neutral-background-1, #ffffff);
+  color: var(--text-primary, #242424);
+  font-size: 14px;
+  font-family: var(--nx-font-sans);
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+  box-shadow: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23616161' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+/* ────────── Hover ────────── */
+.nx-workbench select.select:hover,
+.nx-workbench select.nx-select:hover {
+  border-color: var(--neutral-foreground-2, #424242);
+}
+
+/* ────────── Focus ────────── */
+.nx-workbench select.select:focus,
+.nx-workbench select.nx-select:focus {
+  border-color: var(--brand-background, #0f5eba);
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: -1px;
+}
+
+/* ────────── Active ────────── */
+.nx-workbench select.select:active,
+.nx-workbench select.nx-select:active {
+  border-color: var(--neutral-foreground-1, #242424);
+}
+
+/* ────────── Disabled ────────── */
+.nx-workbench select.select:disabled,
+.nx-workbench select.nx-select:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+  background-color: var(--neutral-background-3, #f5f5f5);
+  border-color: var(--neutral-stroke-disabled, #e0e0e0);
+}
+
+/* ────────── Multiple select ────────── */
+.nx-workbench select.select[multiple],
+.nx-workbench select.nx-select[multiple] {
+  height: auto;
+  min-height: 80px;
+  background-image: none;
+  padding: 4px;
+}
+
+.nx-workbench select.select[multiple] option,
+.nx-workbench select.nx-select[multiple] option {
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.nx-workbench select.select[multiple] option:checked,
+.nx-workbench select.nx-select[multiple] option:checked {
+  background-color: var(--brand-background, #0f5eba);
+  color: var(--text-on-accent, #ffffff);
+}

@@ -1,0 +1,100 @@
+/* ============================================
+   Linked Styles — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- Linked List --- */
+.nx-linked-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background-color: var(--nx-stroke-divider);
+    border-radius: var(--nx-radius-md);
+    overflow: hidden;
+}
+
+/* --- Linked List Item --- */
+.nx-linked-list-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: var(--nx-bg-layer);
+    color: var(--nx-fg-on-neutral);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 80ms ease;
+    gap: 10px;
+}
+
+.nx-linked-list-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+.nx-linked-list-item:active {
+    background-color: var(--nx-bg-subtle-pressed);
+}
+
+/* --- Linked Navigation --- */
+.nx-linked-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--nx-bg-layer-alt);
+    border-radius: var(--nx-radius-sm);
+}
+
+.nx-linked-nav-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--nx-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral-secondary);
+    font-family: var(--nx-font-family);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 80ms ease, color 80ms ease;
+}
+
+.nx-linked-nav-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+    color: var(--nx-fg-on-neutral);
+}
+
+.nx-linked-nav-item.active {
+    background-color: var(--nx-bg-layer);
+    color: var(--nx-fg-on-neutral);
+    box-shadow: var(--nx-shadow-2);
+}
+
+/* --- Linked Breadcrumb --- */
+.nx-linked-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.nx-linked-breadcrumb-item {
+    color: var(--nx-fg-on-neutral-tertiary);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-radius: var(--nx-radius-xs);
+    transition: color 80ms ease, background 80ms ease;
+}
+
+.nx-linked-breadcrumb-item:hover {
+    color: var(--nx-accent);
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+.nx-linked-breadcrumb-separator {
+    color: var(--nx-fg-on-neutral-tertiary);
+    font-size: 10px;
+}
+
+.nx-linked-breadcrumb-item.current {
+    color: var(--nx-fg-on-neutral);
+    font-weight: 500;
+}

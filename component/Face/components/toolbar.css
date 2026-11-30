@@ -1,0 +1,136 @@
+/* ============================================
+   Toolbar — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- Toolbar Container --- */
+.nx-toolbar {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: var(--nx-bg-layer);
+    border-bottom: 1px solid var(--nx-stroke-divider);
+    gap: 2px;
+    min-height: 36px;
+    flex-wrap: wrap;
+}
+
+/* --- Toolbar Button --- */
+.nx-toolbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--nx-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral-secondary);
+    cursor: pointer;
+    transition: background 80ms ease, color 80ms ease;
+    padding: 0;
+}
+
+.nx-toolbar-btn:hover {
+    background-color: var(--nx-bg-subtle-hover);
+    color: var(--nx-fg-on-neutral);
+}
+
+.nx-toolbar-btn:active {
+    background-color: var(--nx-bg-subtle-pressed);
+}
+
+.nx-toolbar-btn.active {
+    background-color: var(--nx-accent-bg);
+    color: var(--nx-accent);
+}
+
+.nx-toolbar-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* --- Toolbar Button with Text --- */
+.nx-toolbar-btn.text {
+    width: auto;
+    padding: 0 8px;
+    gap: 6px;
+    font-family: var(--nx-font-family);
+    font-size: 12px;
+}
+
+/* --- Toolbar Separator --- */
+.nx-toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background-color: var(--nx-stroke-divider);
+    margin: 0 4px;
+}
+
+/* --- Toolbar Group --- */
+.nx-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* --- Toolbar Spacer --- */
+.nx-toolbar-spacer {
+    flex: 1;
+}
+
+/* --- Toolbar Label --- */
+.nx-toolbar-label {
+    font-size: 12px;
+    color: var(--nx-fg-on-neutral-secondary);
+    padding: 0 6px;
+    user-select: none;
+}
+
+/* --- Toolbar Dropdown --- */
+.nx-toolbar-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: var(--nx-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral-secondary);
+    font-family: var(--nx-font-family);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 80ms ease;
+}
+
+.nx-toolbar-dropdown:hover {
+    background-color: var(--nx-bg-subtle-hover);
+    color: var(--nx-fg-on-neutral);
+}
+
+/* --- Toolbar Search --- */
+.nx-toolbar-search {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: var(--nx-bg-solid);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-sm);
+    gap: 6px;
+    min-width: 160px;
+    transition: border-color 120ms ease;
+}
+
+.nx-toolbar-search:focus-within {
+    border-color: var(--nx-accent);
+}
+
+.nx-toolbar-search input {
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 12px;
+    outline: none;
+    flex: 1;
+    min-width: 0;
+}

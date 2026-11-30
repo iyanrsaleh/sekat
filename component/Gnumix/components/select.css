@@ -1,0 +1,578 @@
+/* ============================================================
+   SELECT — Yaru / Libadwaita style (GNOME 46)
+   https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/style-classes.html
+   ════════════════════════════════════════════════════════════
+   Cocok untuk Ubuntu 24.04 — Yaru GTK theme.
+   Konsisten dengan button.css & input.css.
+   ============================================================ */
+
+/* OPT-IN — style Yaru HANYA untuk <select> ber-class .select/.nx-select,
+   BUKAN elemen <select> telanjang, supaya select milik fitur sinkronisasi
+   Discovery (mis. <select class="scm-settings-input"> Source Control) tidak
+   pernah tersentuh — rantai :not() per-app tidak diperlukan lagi.
+   CATATAN: selector base versi lama sempat rusak jadi `select .nx-workbench`
+   (terbalik, tidak pernah match apa pun) — diperbaiki sekalian di sini. */
+.nx-workbench select.select,
+.nx-workbench select.nx-select {
+  min-height: 32px;
+  padding: 4px 28px 4px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235e5c64' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E")
+    no-repeat right 8px center,
+    linear-gradient(to bottom, #faf9f8, #f6f5f4);
+  background-color: #f6f5f4;
+  background-size: 12px, 100%;
+  color: var(--view-fg-color);
+  font-size: 14px;
+  font-family: var(--nx-font-sans);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 80ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.05);
+}
+
+/* ────────── Hover ────────── */
+.nx-workbench select.select:hover,
+.nx-workbench select.nx-select:hover {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235e5c64' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E")
+    no-repeat right 8px center,
+    linear-gradient(to bottom, #ffffff, #fafaf9);
+  background-color: #fafaf9;
+  background-size: 12px, 100%;
+  border-color: #bebebe;
+}
+
+/* ────────── Focus ────────── */
+.nx-workbench select.select:focus,
+.nx-workbench select.nx-select:focus {
+  border-color: var(--ub-orange);
+  box-shadow:
+    inset 0 0 0 1px var(--ub-orange),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ────────── Active / Open ────────── */
+.nx-workbench select.select:active,
+.nx-workbench select.nx-select:active {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235e5c64' d='M6 3.5L1.5 8h9z'/%3E%3C/svg%3E")
+    no-repeat right 8px center,
+    linear-gradient(to bottom, #e5e4e3, #e0dfde);
+  background-color: #e0dfde;
+  background-size: 12px, 100%;
+  border-color: #b0b0b0;
+}
+
+/* ────────── Disabled ────────── */
+.nx-workbench select.select:disabled,
+.nx-workbench select.nx-select:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.5);
+  pointer-events: none;
+  box-shadow: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239a9996' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E")
+    no-repeat right 8px center,
+    #f0efee;
+  background-size: 12px, 100%;
+}
+
+/* ────────── Multiple ────────── */
+.nx-workbench select.select[multiple],
+.nx-workbench select.nx-select[multiple] {
+  padding: 4px 8px;
+  background: linear-gradient(to bottom, #ffffff, #fafaf9);
+  background-color: #ffffff;
+  min-height: 80px;
+}
+.nx-workbench select.select[multiple] option,
+.nx-workbench select.nx-select[multiple] option {
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+.nx-workbench select.select[multiple] option:hover,
+.nx-workbench select.nx-select[multiple] option:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.nx-workbench select.select[multiple] option:checked,
+.nx-workbench select.nx-select[multiple] option:checked {
+  background: var(--ub-orange);
+  color: var(--accent-fg-color);
+}
+
+/* ────────── Sizes ────────── */
+.nx-workbench select.select.small,
+.nx-workbench select.nx-select.small {
+  min-height: 24px;
+  padding: 2px 24px 2px 6px;
+  font-size: 12px;
+  background-size: 10px, 100%;
+}
+.nx-workbench select.select.large,
+.nx-workbench select.nx-select.large {
+  min-height: 40px;
+  padding: 6px 32px 6px 12px;
+  font-size: 16px;
+  background-size: 14px, 100%;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Select2 sebagai FIELD FORM
+   ──────────────────────────────────────────────────────────────────────
+   Semua <select> di form NexaFloating otomatis diubah jadi Select2
+   (floating/_select2.js) — jadi yang dilihat user BUKAN <select> asli,
+   melainkan `.select2-selection`. Gaya dasar Select2 sudah global lewat
+   `assets/modules/select2/index.css` (di-@import nexa.css), tapi netral
+   dan tidak senada tema distro.
+
+   Nilai di bawah menyamai `.form-control` / `.form-select` di index.css
+   supaya tinggi, border, dan radius-nya sejajar dengan input lain.
+   ══════════════════════════════════════════════════════════════════════ */
+/* Tinggi kotak = tinggi .form-control (32px), supaya sejajar dengan input
+   lain dalam satu baris grid.
+
+   Perataan tengah memakai FLEX, bukan line-height. Alasan: gaya bawaan
+   Select2 memasang `height:28px; line-height:28px`, sedangkan aturan lain
+   memberi `line-height:20px + padding:5px` (= 30px) di dalam kotak 32px —
+   selisih 2px itu membuat teks naik dan terlihat tidak center (lihat
+   screenshot/a1.png). Flex membuat perataan tidak lagi bergantung pada
+   hitungan padding/line-height yang mudah tidak sinkron. */
+.nx-workbench .select2-container--default .select2-selection--single {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 6px;
+  background-color: var(--bgColor-default, var(--color-canvas-default, #fff));
+  box-shadow: var(--shadow-inset, var(--color-primer-shadow-inset));
+  transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+  transition-property: color, background-color, box-shadow, border-color;
+}
+.nx-workbench .select2-container--default .select2-selection--multiple {
+  min-height: 32px;
+  padding: 2px 4px;
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 6px;
+  background-color: var(--bgColor-default, var(--color-canvas-default, #fff));
+  box-shadow: var(--shadow-inset, var(--color-primer-shadow-inset));
+  transition: 80ms cubic-bezier(0.33, 1, 0.68, 1);
+  transition-property: color, background-color, box-shadow, border-color;
+}
+
+.nx-workbench .select2-container--default.select2-container--focus .select2-selection--single,
+.nx-workbench .select2-container--default.select2-container--open .select2-selection--single,
+.nx-workbench .select2-container--default.select2-container--focus .select2-selection--multiple {
+  border-color: var(--nx-control-accent, var(--focus-outlineColor, var(--color-accent-fg, #0969da)));
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--nx-control-accent, var(--focus-outlineColor, var(--color-accent-fg, #0969da)));
+}
+
+/* Teks di dalam kotak — flex-child yang mengisi ruang, tanpa line-height
+   yang perlu disamakan dengan tinggi kotak. */
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__rendered {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Kanan 48px = ruang untuk tombol × (18px) + panah (28px). */
+  padding: 0 48px 0 12px;
+  font-size: 14px;
+  /* `normal` disengaja: perataan tengah diurus flex di kotaknya, bukan
+     line-height. Nilai tetap (mis. 26px/28px) justru bikin teks meleset
+     kalau tinggi kotak berubah. */
+  line-height: normal;
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__placeholder {
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+/* Panah — ikut tinggi kotak (bukan angka tetap 30px yang meleset 2px
+   dari kotak 32px). `position:absolute` bawaan Select2 dipertahankan. */
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 100%;
+  top: 0;
+  right: 1px;
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Tombol × (allowClear) pada SINGLE.
+   Diposisikan ABSOLUT tepat di sebelah kiri panah — bukan `margin-right`
+   dengan angka tebakan, yang membuatnya mengambang di tengah kotak dan
+   posisinya bergeser mengikuti panjang teks (lihat screenshot/a3.png).
+   Kotaknya sendiri sudah `position: relative` lewat aturan Select2. */
+.nx-workbench .select2-container--default .select2-selection--single {
+  position: relative;
+}
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__clear {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 26px;            /* tepat sebelum panah (lebar panah 28px) */
+  display: flex;
+  align-items: center;    /* sejajar tengah secara vertikal */
+  justify-content: center;
+  width: 18px;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__clear:hover {
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+
+
+/* ── Multiple (tags) ──────────────────────────────────────────────────
+   Chip dan kotak ketiknya ikut tema, dan tingginya menyesuaikan isi. */
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+}
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  float: none;
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 12px;
+  background: var(--bgColor-neutral-muted, rgba(0, 0, 0, 0.06));
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  order: 2;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+/* Kotak ketik di dalam tags.
+   PENTING: `.select2-selection__rendered` di atas dibuat `display:flex`,
+   sedangkan Select2 memposisikan `.select2-search--inline` dengan
+   `float:left`. Flex membatalkan float — tanpa aturan di bawah, pembungkus
+   kotak ketik menyusut jadi 0 dan INPUTNYA HILANG (tidak bisa mengetik).
+   Karena itu pembungkusnya dijadikan flex-item yang tumbuh mengisi sisa
+   ruang. */
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-search--inline {
+  float: none;
+  flex: 1 1 60px;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+}
+.nx-workbench .select2-container--default .select2-search--inline .select2-search__field {
+  margin: 0;
+  padding: 2px 4px;
+  width: 100% !important;   /* Select2 menyetel width inline saat mengetik */
+  height: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__placeholder {
+  margin: 0;
+  float: none;
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+
+/* Tombol × (allowClear) pada MULTIPLE/tags.
+   Bawaan Select2 memakai `float:right; margin-top:5px` — di dalam
+   `.select2-selection__rendered` yang sudah flex, float itu membuatnya
+   menempel di kiri dan tidak sejajar tengah dengan chip
+   (lihat screenshot/a2.png). */
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__clear {
+  order: 99;              /* selalu di ujung kanan */
+  float: none;
+  margin: 0 0 0 auto;     /* dorong ke kanan */
+  padding: 0 4px;
+  align-self: center;     /* sejajar tengah dengan chip */
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--fgColor-muted, var(--color-fg-muted, #6b6b6b));
+}
+.nx-workbench .select2-container--default .select2-selection--multiple .select2-selection__clear:hover {
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+
+/* Dropdown — TANPA scope .nx-workbench.
+   Select2 memasang dropdown pada `dropdownParent`: modal / app-window
+   kalau ada, selain itu <body>. <form> SENGAJA tidak dipakai sebagai
+   induk (kotak pencarian di dalam <form> tidak bisa diketik, lihat
+   floating/_select2.js), sehingga di halaman biasa dropdown memang lahir
+   di <body> — DI LUAR .nx-workbench. Menargetkannya dengan scope tema
+   tidak akan pernah cocok. Prefix .select2-container--default sudah cukup
+   spesifik untuk tidak bocor ke komponen lain. */
+.select2-dropdown {
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 6px;
+  background: var(--bgColor-default, var(--color-canvas-default, #fff));
+  box-shadow: var(--shadow-floating-small, 0 6px 18px rgba(0, 0, 0, 0.12));
+}
+/* Scrollbar daftar hasil — samakan dengan `.nx-scroll` kernel.
+   `overflow-y:auto` + `max-height:200px` sudah bawaan Select2
+   (`assets/modules/select2/index.css`), jadi TIDAK diulang di sini —
+   yang kurang cuma gaya scrollbar-nya, dan itu tetap memakai variabel
+   `--nx-scroll-*` yang sama dengan `.nx-scroll` (SISTEM.md §10: jangan
+   bikin tema scrollbar sendiri).
+
+   Class `.nx-scroll` TIDAK bisa dipasang lewat markup: dropdown dibangun
+   Select2 sendiri di <body>, dan pemanggilnya tersebar di belasan modul
+   kernel (floating/_select2.js, wizard, wild, …). Menargetkan
+   selektor bawaannya jauh lebih murah daripada menyunting semuanya. */
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: var(--nx-scroll-track, #f1f1f1);
+}
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar-track {
+  background: var(--nx-scroll-track, #f1f1f1);
+  border-radius: 0;
+}
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar-thumb {
+  background: var(--nx-scroll-thumb, #888);
+  border-radius: 6px;
+}
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar-thumb:hover {
+  background: var(--nx-scroll-thumb-hover, #555);
+}
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar-thumb:active {
+  background: var(--nx-scroll-thumb-active, var(--nx-scroll-thumb, #888));
+}
+
+.select2-container--default .select2-results__option {
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--fgColor-default, var(--color-fg-default, #1d1d1d));
+}
+/* Baris tersorot (hover/keyboard).
+   Warna latar WAJIB punya nilai akhir yang pasti — dropdown lahir di
+   <body>, dan kalau seluruh rantai `var()` gagal, latarnya jadi
+   transparan sementara teksnya #fff → tulisan putih di atas putih,
+   tidak terbaca sama sekali. `#E95420` di ujung rantai mencegahnya. */
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted {
+  background-color: var(--nx-control-accent, var(--ub-orange, #E95420));
+  color: #fff;
+}
+/* Baris TERPILIH (bukan sedang disorot) — latar abu-abu tipis penanda
+   pilihan aktif. `:not(--highlighted)` WAJIB: tanpa itu aturan ini
+   menimpa `background-color` milik baris tersorot di atas (kekhususan
+   sama, tapi ditulis belakangan), sementara `color:#fff`-nya tetap
+   berlaku — hasilnya teks putih di atas abu-abu pucat, tidak terbaca
+   saat item yang sudah terpilih di-hover. */
+.select2-container--default
+  .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted) {
+  background-color: var(--bgColor-neutral-muted, rgba(0, 0, 0, 0.06));
+}
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  padding: 5px 8px;
+  border: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Select2 di dalam .input-group (field bertipe select2 dengan ikon)
+   ──────────────────────────────────────────────────────────────────────
+   `.input-group` bawaan memakai `display: table` (index.css baris 1183) —
+   pola lama untuk <input> + tombol. `.select2-container` bukan sel tabel,
+   jadi ia tidak ikut menyatu: muncul celah, sudut tidak nyambung, dan
+   tombol ikon terlihat terpisah dari kotaknya (screenshot/a5.png).
+
+   Aturan di bawah HANYA berlaku pada input-group yang benar-benar berisi
+   Select2 (`:has()`), jadi input-group biasa tidak terganggu.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .input-group:has(.select2-container) {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+.nx-workbench .input-group:has(.select2-container) .select2-container {
+  /* Basis 0 — Select2 juga menyetel width inline saat init. */
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Sudut: kotak Select2 membulat KIRI saja, tombol membulat KANAN saja —
+   supaya keduanya terbaca sebagai satu kesatuan. */
+.nx-workbench .input-group:has(.select2-container)
+  .select2-container--default .select2-selection--single {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+/* Pembungkus luar Select2 juga dipastikan tanpa radius kanan — kalau
+   masih ada, muncul lekukan tipis di titik temu dengan tombol dan
+   keduanya terlihat tidak menyatu. */
+.nx-workbench .input-group:has(.select2-container) .select2-container,
+.nx-workbench .input-group:has(.select2-container) .select2-container--default {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.nx-workbench .input-group:has(.select2-container) .input-group-button {
+  display: flex;
+  /* Tanpa ini, jarak antar-item flex bisa menyisakan celah 1px. */
+  margin-left: -1px;  /* WAJIB: tanpa ini pembungkus tombol ikut menyusut saat sisa ruang
+     sempit, dan tombolnya terpotong sampai ikonnya tak terlihat.
+
+     Penyebab utamanya `width: 1%` pada `.input-group-button` (index.css
+     baris ~1237) — trik tata letak TABEL yang di dalam flex justru
+     membuat pembungkus menyusut hampir habis. `width: auto` di bawah
+     membatalkannya. */
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+}
+.nx-workbench .input-group:has(.select2-container) .input-group-button .btn {
+  border-radius: 0 6px 6px 0;
+  /* Border kiri tombol = SATU-SATUNYA garis pemisah. Kotak Select2 sudah
+     `border-right: 0` di atas, jadi tidak ada garis dobel. */
+  border-left: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  height: auto;            /* ikut tinggi kotak Select2 */
+  align-self: stretch;
+  /* Lebar disamakan dengan tinggi kotak (32px) supaya tombolnya BUJUR
+     SANGKAR. Nilai bawaan `.btn` 32×32 jadi terlihat sempit di sini
+     karena tingginya ikut meregang mengikuti kotak (screenshot/a4.png). */
+  width: 34px;
+  min-width: 34px;
+  padding: 0;
+}
+/* Ikonnya ikut diperbesar sedikit supaya seimbang dengan kotaknya. */
+.nx-workbench .input-group:has(.select2-container)
+  .input-group-button .btn > [class*="icon-ic_fluent_"] {
+  font-size: 18px;
+}
+/* Fokus: garis fokus melingkupi keduanya, bukan hanya kotaknya —
+   TETAPI warnanya tetap border NORMAL (`--control-borderColor-rest`),
+   bukan accent, supaya tidak ada sekat antara select/select2 dengan
+   tombol ikon saat diklik (keputusan user 2026-08-06). */
+.nx-workbench .input-group:has(.select2-container):focus-within
+  .select2-container--default .select2-selection--single {
+  border-color: var(--control-borderColor-rest, var(--color-border-default));
+}
+.nx-workbench .input-group:has(.select2-container):focus-within
+  .input-group-button .btn {
+  border-color: var(--control-borderColor-rest, var(--color-border-default));
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Indikator panah — DISEMBUNYIKAN di semua jenis pilihan
+   ──────────────────────────────────────────────────────────────────────
+   Seragam dengan tipe date/time: pemicunya cukup tombol ikon di sebelah
+   kanan (input-group-button), tidak perlu segitiga tambahan. Dua ikon
+   berdampingan justru membingungkan — user tidak tahu mana yang diklik.
+
+   Dua sumber panah yang ditutup:
+     1. `.select2-selection__arrow`  → Select2 (single)
+     2. `background-image` SVG       → <select> polos (form-select)
+
+   Fungsinya TIDAK berubah: klik di mana pun pada kotak tetap membuka
+   pilihan; tombol ikon di sebelahnya juga.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__arrow {
+  display: none;
+}
+/* Ruang kanan tidak perlu lagi disisakan untuk panah — cukup untuk × */
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding-right: 28px;
+}
+.nx-workbench .select2-container--default .select2-selection--single .select2-selection__clear {
+  right: 6px;
+}
+
+/* <select> polos (form-select) — panah bawaan browser + SVG dari tema. */
+.nx-workbench select.form-select,
+.nx-workbench .input-group select.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+  padding-right: 12px;
+}
+/* Panah bawaan di Firefox/IE lama. */
+.nx-workbench select.form-select::-ms-expand {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   <select> POLOS di dalam .input-group (field `"select2": false`)
+   ──────────────────────────────────────────────────────────────────────
+   Aturan penyatuan di atas memakai `:has(.select2-container)` — hanya
+   berlaku kalau Select2 aktif. Untuk dropdown polos, elemennya tetap
+   `<select class="form-select">` biasa, jadi radius bawaannya utuh dan
+   tetap terlihat terpisah dari tombol ikon (lihat screenshot/a6.png).
+
+   Aturan berikut menyamakan perlakuannya.
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .input-group:has(> select.form-select):not(:has(.select2-container)) {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+/* JANGAN kena <select> yang sudah diambil alih Select2 — elemennya
+   disembunyikan (`display:none`) tapi TETAP anak `.input-group`. Kalau
+   diberi `flex`, ia ikut mengambil ruang dan mendorong container Select2
+   + tombol ikon keluar dari kolom (lihat screenshot/a2.png). */
+.nx-workbench .input-group:not(:has(.select2-container)) > select.form-select {
+  /* `flex: 1 1 0` (bukan `auto`) — generator memasang `style="width:100%"`
+     INLINE pada <select>. Dengan basis `auto`, lebar inline itu menang dan
+     mendorong tombol ikon keluar dari kotak. Basis 0 membuat lebar
+     dihitung dari sisa ruang flex, mengabaikan width inline. */
+  flex: 1 1 0;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+.nx-workbench .input-group:has(> select.form-select):not(:has(.select2-container)) .input-group-button {
+  display: flex;
+  margin-left: -1px;  /* WAJIB: tanpa ini pembungkus tombol ikut menyusut saat sisa ruang
+     sempit, dan tombolnya terpotong sampai ikonnya tak terlihat.
+
+     Penyebab utamanya `width: 1%` pada `.input-group-button` (index.css
+     baris ~1237) — trik tata letak TABEL yang di dalam flex justru
+     membuat pembungkus menyusut hampir habis. `width: auto` di bawah
+     membatalkannya. */
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+}
+.nx-workbench .input-group:has(> select.form-select):not(:has(.select2-container)) .input-group-button .btn {
+  border-radius: 0 6px 6px 0;
+  border-left: 1px solid var(--control-borderColor-rest, var(--color-border-default, #dcdcdc));
+  height: auto;
+  align-self: stretch;
+  width: 34px;
+  min-width: 34px;
+  padding: 0;
+}
+.nx-workbench .input-group:has(> select.form-select):not(:has(.select2-container)) .input-group-button .btn > [class*="icon-ic_fluent_"] {
+  font-size: 18px;
+}
+.nx-workbench .input-group:has(> select.form-select):not(:has(.select2-container)):focus-within > select.form-select,
+.nx-workbench .input-group:has(> select.form-select):not(:has(.select2-container)):focus-within .input-group-button .btn {
+  border-color: var(--control-borderColor-rest, var(--color-border-default));
+}

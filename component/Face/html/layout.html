@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Layout / Search / StatusBar</h2>
+
+  <h4>Search Input</h4>
+  <div style="max-width:400px;margin-bottom:16px">
+    <div class="search">
+      <span>🔍</span>
+      <input type="search" class="search-input" placeholder="Search files...">
+    </div>
+  </div>
+
+  <h4>Status Bar</h4>
+  <div class="statusbar" style="border:1px solid var(--border-color);border-radius:8px">
+    <div style="display:flex;gap:16px">
+      <span>📄 main.js</span>
+      <span>Ln 42, Col 12</span>
+    </div>
+    <div style="display:flex;gap:16px">
+      <span>UTF-8</span>
+      <span>JavaScript</span>
+      <span><span class="badge-dot success"></span> Connected</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

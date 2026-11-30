@@ -1,0 +1,58 @@
+/* ============================================================
+   AVATAR — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench .avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--brand-background, #0f5eba);
+  color: var(--text-on-accent, #ffffff);
+  font-family: var(--nx-font-sans);
+  font-weight: 600;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.nx-workbench .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sizes */
+.nx-workbench .avatar.xsmall { width: 24px; height: 24px; font-size: 10px; }
+.nx-workbench .avatar.small  { width: 28px; height: 28px; font-size: 11px; }
+.nx-workbench .avatar.medium { width: 32px; height: 32px; font-size: 13px; }
+.nx-workbench .avatar.large  { width: 40px; height: 40px; font-size: 16px; }
+.nx-workbench .avatar.xlarge { width: 56px; height: 56px; font-size: 22px; }
+
+/* Initials */
+.nx-workbench .avatar.initials {
+  background-color: var(--brand-background, #0f5eba);
+}
+.nx-workbench .avatar.initials.xsmall { font-size: 10px; }
+.nx-workbench .avatar.initials.small  { font-size: 13px; }
+.nx-workbench .avatar.initials.large  { font-size: 26px; }
+.nx-workbench .avatar.initials.xlarge { font-size: 40px; }
+
+/* Avatar label (name + description) */
+.nx-workbench .avatar-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nx-workbench .avatar-label .avatar-info {
+  display: flex;
+  flex-direction: column;
+}
+.nx-workbench .avatar-label .avatar-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary, #242424);
+}
+.nx-workbench .avatar-label .avatar-desc {
+  font-size: 12px;
+  color: var(--text-secondary, #616161);
+}

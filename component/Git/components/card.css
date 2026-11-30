@@ -1,0 +1,34 @@
+/* ============================================================
+   CARD — GitHub / Primer Style
+   ════════════════════════════════════════════════════════════
+   Flat, solid background — NO gradients.
+   Border-radius: 6px (GitHub card radius).
+   Subtle border + optional elevation shadow.
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench .card {
+  background-color: var(--neutral-background-1, #ffffff);
+  border: 1px solid var(--neutral-stroke-1, #d0d7de);
+  border-radius: var(--radius-md, 6px);
+  padding: 16px;
+}
+
+.nx-workbench .card.activatable:hover {
+  background-color: var(--neutral-background-2, #f6f8fa);
+  cursor: pointer;
+}
+
+.nx-workbench .boxed-list {
+  border: 1px solid var(--neutral-stroke-1, #d0d7de);
+  border-radius: var(--radius-md, 6px);
+  background-color: var(--neutral-background-1, #ffffff);
+}
+.nx-workbench .boxed-list > * + * {
+  border-top: 1px solid var(--neutral-stroke-1, #d0d7de);
+}
+.nx-workbench .boxed-list > *:first-child {
+  border-radius: var(--radius-md, 6px) var(--radius-md, 6px) 0 0;
+}
+.nx-workbench .boxed-list > *:last-child {
+  border-radius: 0 0 var(--radius-md, 6px) var(--radius-md, 6px);
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linked — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Linked (Segmented Buttons)</h2>
+
+  <h4>Basic Linked</h4>
+  <div class="linked" style="margin-bottom:16px">
+    <button class="button">Left</button>
+    <button class="button">Center</button>
+    <button class="button">Right</button>
+  </div>
+
+  <h4>Linked Primary</h4>
+  <div class="linked" style="margin-bottom:16px">
+    <button class="button suggested-action">Option A</button>
+    <button class="button">Option B</button>
+    <button class="button">Option C</button>
+  </div>
+
+  <h4>Linked with Icons</h4>
+  <div class="linked" style="margin-bottom:16px">
+    <button class="button">📋 List</button>
+    <button class="button">📊 Grid</button>
+    <button class="button">🗂 Cards</button>
+  </div>
+
+  <h4>Input + Button</h4>
+  <div class="linked" style="max-width:400px;margin-bottom:16px">
+    <input type="text" class="entry" placeholder="Enter value..." style="flex:1">
+    <button class="button">Go</button>
+  </div>
+
+  <h4>Select + Button</h4>
+  <div class="linked" style="max-width:400px;margin-bottom:16px">
+    <select class="select" style="flex:1">
+      <option>Option 1</option>
+      <option>Option 2</option>
+      <option>Option 3</option>
+    </select>
+    <button class="button">Apply</button>
+  </div>
+</div>
+</body>
+</html>

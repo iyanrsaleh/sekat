@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Bar — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:0;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2 style="padding:24px 24px 0">Top Bar</h2>
+
+  <div style="padding:24px">
+    <h4>Basic Top Bar</h4>
+    <div class="nx-top-bar" style="border:1px solid var(--border-color);border-radius:8px;margin-bottom:16px">
+      <div class="nx-window-controls">
+        <span class="nx-window-control close"></span>
+        <span class="nx-window-control minimize"></span>
+        <span class="nx-window-control maximize"></span>
+      </div>
+      <div class="nx-top-bar-menu">
+        <button class="nx-top-bar-menu-item">File</button>
+        <button class="nx-top-bar-menu-item active">Edit</button>
+        <button class="nx-top-bar-menu-item">View</button>
+        <button class="nx-top-bar-menu-item">Help</button>
+      </div>
+      <span class="nx-toolbar-spacer"></span>
+      <button class="nx-top-bar-btn">🔍</button>
+      <button class="nx-top-bar-btn">⚙</button>
+    </div>
+
+    <h4>Top Bar with Tabs</h4>
+    <div class="nx-top-bar" style="border:1px solid var(--border-color);border-radius:8px;margin-bottom:16px">
+      <div class="nx-window-controls">
+        <span class="nx-window-control close"></span>
+        <span class="nx-window-control minimize"></span>
+        <span class="nx-window-control maximize"></span>
+      </div>
+      <div class="nx-top-bar-tabs">
+        <button class="nx-top-bar-tab active">📄 index.html</button>
+        <button class="nx-top-bar-tab">📄 style.css</button>
+        <button class="nx-top-bar-tab">📄 app.js</button>
+      </div>
+      <button class="nx-top-bar-btn">＋</button>
+    </div>
+
+    <h4>Top Bar Centered</h4>
+    <div class="nx-top-bar" style="border:1px solid var(--border-color);border-radius:8px">
+      <button class="nx-top-bar-btn">←</button>
+      <button class="nx-top-bar-btn">→</button>
+      <div class="nx-top-bar-center">
+        <span style="font-size:12px">https://example.com</span>
+      </div>
+      <button class="nx-top-bar-btn">🔄</button>
+      <button class="nx-top-bar-btn">☰</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

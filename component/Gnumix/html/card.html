@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Gnumix Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Card</h2>
+  <h4>Basic Card</h4>
+  <div class="card" style="max-width:400px;margin-bottom:16px">
+    <h4 style="margin:0 0 8px 0">Card Title</h4>
+    <p style="margin:0;color:var(--window-fg-color);opacity:0.7">This is a basic card with content.</p>
+  </div>
+  <h4>Activatable Card</h4>
+  <div class="card activatable" style="max-width:400px;margin-bottom:16px">
+    <h4 style="margin:0 0 8px 0">Click Me</h4>
+    <p style="margin:0;color:var(--window-fg-color);opacity:0.7">Hover to see activatable effect.</p>
+  </div>
+  <h4>Boxed List</h4>
+  <div class="boxed-list" style="max-width:400px;margin-bottom:16px">
+    <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+      <span>Setting 1</span>
+      <label class="switch"><input type="checkbox" checked></label>
+    </div>
+    <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+      <span>Setting 2</span>
+      <label class="switch"><input type="checkbox"></label>
+    </div>
+  </div>
+</div>
+</body>
+</html>

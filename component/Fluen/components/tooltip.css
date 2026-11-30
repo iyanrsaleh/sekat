@@ -1,0 +1,33 @@
+/* ============================================================
+   TOOLTIP — Fluent 2 Style
+   ════════════════════════════════════════════════════════════ */
+
+.nx-tooltip {
+  position: fixed;
+  z-index: 99999;
+  padding: 6px 12px;
+  background: #242424;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.nx-tooltip.nx-tooltip-visible { opacity: 1; }
+
+.nx-tooltip-arrow {
+  position: fixed;
+  z-index: 99999;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.nx-tooltip-arrow.nx-tooltip-visible { opacity: 1; }

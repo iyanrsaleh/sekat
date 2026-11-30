@@ -1,0 +1,4 @@
+.nx-tooltip { position:fixed; z-index:99999; padding:5px 10px; background:rgba(30,30,30,0.9); color:#fff; font-size:12px; line-height:1.4; white-space:nowrap; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); pointer-events:none; opacity:0; transition:opacity 120ms ease; }
+.nx-tooltip.nx-tooltip-visible { opacity:1; }
+.nx-tooltip-arrow { position:fixed; z-index:99999; width:0; height:0; border:5px solid transparent; pointer-events:none; opacity:0; transition:opacity 120ms ease; }
+.nx-tooltip-arrow.nx-tooltip-visible { opacity:1; }

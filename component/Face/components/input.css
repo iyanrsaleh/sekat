@@ -1,0 +1,224 @@
+/* ============================================================
+   INPUT / ENTRY — Facebook / Meta Style
+   ════════════════════════════════════════════════════════════
+   Flat, solid — NO gradients.
+   Border-radius: 8px (Facebook control radius).
+   Focus: 2px solid accent ring, 2px offset.
+   ════════════════════════════════════════════════════════════ */
+
+/* ────────── Base input ────────── */
+.nx-workbench .entry,
+.nx-workbench .nx-entry {
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--neutral-stroke-1, #dadde1);
+  border-radius: var(--border-radius, 8px);
+  background-color: var(--neutral-background-2, #f0f2f5);
+  color: var(--text-primary, #050505);
+  font-size: 15px;
+  font-family: var(--nx-font-sans);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+  box-shadow: none;
+}
+
+.nx-workbench .entry::placeholder,
+.nx-workbench .nx-entry::placeholder {
+  color: var(--text-disabled, #a0a0a0);
+  font-weight: 400;
+}
+
+/* ────────── Hover ────────── */
+.nx-workbench .entry:hover,
+.nx-workbench .nx-entry:hover {
+  border-color: var(--neutral-foreground-2, #424242);
+}
+
+/* ────────── Focus ────────── */
+.nx-workbench .entry:focus,
+.nx-workbench .nx-entry:focus {
+  border-color: var(--brand-background, #1877F2);
+  outline: 2px solid var(--brand-background, #1877F2);
+  outline-offset: 0px;
+  background-color: var(--neutral-background-1, #ffffff);
+}
+
+/* ────────── Disabled ────────── */
+.nx-workbench .entry:disabled,
+.nx-workbench .nx-entry:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+  box-shadow: none;
+  background-color: var(--neutral-background-3, #f5f5f5);
+  border-color: var(--neutral-stroke-disabled, #e0e0e0);
+}
+
+/* ────────── Read-only ────────── */
+.nx-workbench .entry:read-only,
+.nx-workbench .nx-entry:read-only {
+  background-color: var(--neutral-background-3, #f5f5f5);
+  border-color: var(--neutral-stroke-2, #e0e0e0);
+  box-shadow: none;
+}
+
+/* ────────── Error / Warning state ────────── */
+.nx-workbench .entry.error,
+.nx-workbench .nx-entry.error {
+  border-color: var(--status-danger, #fa3e3e);
+}
+.nx-workbench .entry.error:focus,
+.nx-workbench .nx-entry.error:focus {
+  border-color: var(--status-danger, #fa3e3e);
+  outline-color: var(--status-danger, #fa3e3e);
+}
+.nx-workbench .entry.warning,
+.nx-workbench .nx-entry.warning {
+  border-color: var(--status-warning, #f7b928);
+}
+.nx-workbench .entry.warning:focus,
+.nx-workbench .nx-entry.warning:focus {
+  border-color: var(--status-warning, #f7b928);
+  outline-color: var(--status-warning, #f7b928);
+}
+
+/* ────────── Textarea ────────── */
+.nx-workbench textarea.entry,
+.nx-workbench textarea.nx-entry {
+  min-height: 60px;
+  padding: 8px 10px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: var(--nx-font-sans);
+}
+.nx-workbench .entry.monospace,
+.nx-workbench .entry.code,
+.nx-workbench .nx-entry.monospace,
+.nx-workbench .nx-entry.code {
+  font-family: var(--nx-font-mono);
+  font-size: 13px;
+}
+
+/* ────────── Sizes ────────── */
+.nx-workbench .entry.small,
+.nx-workbench .nx-entry.small {
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.nx-workbench .entry.large,
+.nx-workbench .nx-entry.large {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 16px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Date / Time — hide browser default picker indicator
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench input[type="date"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="time"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="month"]::-webkit-calendar-picker-indicator,
+.nx-workbench input[type="week"]::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Color & Range controls
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench input[type="color"] {
+  width: 56px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid var(--neutral-stroke-1, #d1d1d1);
+  border-radius: var(--border-radius, 4px);
+  background-color: var(--neutral-background-1, #ffffff);
+  cursor: pointer;
+  box-shadow: none;
+}
+.nx-workbench input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.nx-workbench input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 2px;
+}
+.nx-workbench input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: 2px;
+}
+.nx-workbench input[type="color"]:focus-visible {
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: 1px;
+}
+
+.nx-workbench input[type="range"].form-control {
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Toolbar Richtext — Format select dropdown
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .nexa-editor-format-select {
+  height: 28px;
+  padding: 0 24px 0 8px;
+  margin: 0 2px;
+  font-size: 13px;
+  font-family: var(--nx-font-sans);
+  line-height: 1;
+  color: var(--text-primary, #242424);
+  border: 1px solid var(--neutral-stroke-1, #d1d1d1);
+  border-radius: var(--border-radius, 4px);
+  background-color: var(--neutral-background-1, #ffffff);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23616161' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+  transition: border-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+}
+.nx-workbench .nexa-editor-format-select:hover {
+  border-color: var(--neutral-foreground-2, #424242);
+}
+.nx-workbench .nexa-editor-format-select:focus-visible {
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: 1px;
+  border-color: var(--brand-background, #0f5eba);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Form icon — neutral color
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .form-group .form-label-icon,
+.nx-workbench .form-group-header .form-label-icon {
+  color: var(--text-secondary, #616161);
+  margin-right: 4px;
+  vertical-align: baseline;
+  line-height: 1;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  transform: translateY(2px);
+}
+.nx-workbench .input-group-button .btn > [class*="icon-ic_fluent_"] {
+  color: var(--text-secondary, #616161);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Validation message — inline with label
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench .form-group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}

@@ -1,0 +1,45 @@
+/* ============================================================
+   ALERT — macOS / Apple HIG Style
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench .alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid transparent;
+  font-size: 13px;
+  line-height: 1.5;
+  font-family: var(--nx-font-sans);
+}
+
+.nx-workbench .alert.alert-info {
+  background-color: #e8f4fd;
+  border-color: #b3d9f2;
+  color: #004ba0;
+}
+.nx-workbench .alert.alert-success {
+  background-color: #e8f8ed;
+  border-color: #8ce8aa;
+  color: #1a6b30;
+}
+.nx-workbench .alert.alert-warning {
+  background-color: #fff8ec;
+  border-color: #f5d98a;
+  color: #6b4d00;
+}
+.nx-workbench .alert.alert-error {
+  background-color: #fef1f0;
+  border-color: #f2b8b5;
+  color: #8c2517;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench .alert.alert-info { background-color: rgba(0, 122, 255, 0.15); border-color: rgba(10, 132, 255, 0.3); color: #0A84FF; }
+[data-nx-components-theme="dark"] .nx-workbench .alert.alert-success { background-color: rgba(52, 199, 89, 0.15); border-color: rgba(48, 209, 88, 0.3); color: #30D158; }
+[data-nx-components-theme="dark"] .nx-workbench .alert.alert-warning { background-color: rgba(255, 149, 0, 0.15); border-color: rgba(255, 214, 10, 0.3); color: #FFD60A; }
+[data-nx-components-theme="dark"] .nx-workbench .alert.alert-error { background-color: rgba(255, 59, 48, 0.15); border-color: rgba(255, 69, 58, 0.3); color: #FF453A; }
+
+.nx-workbench .alert-icon { flex-shrink: 0; font-size: 18px; line-height: 1; margin-top: 1px; }
+.nx-workbench .alert-close { flex-shrink: 0; background: none; border: none; font-size: 16px; cursor: pointer; opacity: 0.6; padding: 0; color: inherit; margin-left: auto; }
+.nx-workbench .alert-close:hover { opacity: 1; }

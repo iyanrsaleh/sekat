@@ -1,0 +1,4 @@
+.nx-tooltip { position:fixed; z-index:99999; padding:6px 12px; background:#1b1f23; color:#fff; font-size:12px; line-height:1.5; white-space:nowrap; border-radius:6px; box-shadow:0 8px 24px rgba(140,149,159,0.2); pointer-events:none; opacity:0; transition:opacity 80ms ease; }
+.nx-tooltip.nx-tooltip-visible { opacity:1; }
+.nx-tooltip-arrow { position:fixed; z-index:99999; width:0; height:0; border:5px solid transparent; pointer-events:none; opacity:0; transition:opacity 80ms ease; }
+.nx-tooltip-arrow.nx-tooltip-visible { opacity:1; }

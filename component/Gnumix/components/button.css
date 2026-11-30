@@ -1,0 +1,738 @@
+/* ============================================================
+   BUTTON — Libadwaita / Yaru style classes
+   https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/style-classes.html
+   ════════════════════════════════════════════════════════════
+   Cocok untuk Ubuntu 24.04 — Yaru GTK theme (GNOME 46).
+   Semua style discope dalam .nx-workbench agar tidak
+   bentrok dengan CSS global.
+   ============================================================ */
+
+/* ────────── Base button — OPT-IN, bukan elemen telanjang ──────────
+   Reset dasar TIDAK menyasar elemen <button> telanjang. Selector lama
+   `.nx-workbench button` menimpa SEMUA button di dalam workbench,
+   termasuk fitur sinkronisasi Discovery (Office/Source Control/Chat) —
+   sumber bug berulang yang memaksa rantai :not() terus bertambah (lihat
+   README "CSS untuk Fitur Sinkronisasi"). Sekarang tombol internal HARUS
+   membawa salah satu class di bawah; konten sinkron (class berprefiks
+   nx-/nexa-/scm-/dgm-/…) tidak pernah memakai class ini, jadi tidak
+   tersentuh sama sekali tanpa perlu exclusion apa pun. */
+.nx-workbench button.button,
+.nx-workbench .nx-button,
+.nx-workbench .nx-btn,
+.nx-workbench button.suggested-action,
+.nx-workbench button.destructive-action,
+.nx-workbench button.orange-action,
+.nx-workbench button.flat,
+.nx-workbench button.raised,
+.nx-workbench button.pill,
+.nx-workbench button.circular,
+.nx-workbench button.icon-button,
+.nx-workbench button.small,
+.nx-workbench button.large,
+.nx-workbench button.nx-btn-size-small,
+.nx-workbench button.nx-btn-size-large,
+.nx-workbench button.nx-btn-primary,
+.nx-workbench button.nx-btn-secondary,
+.nx-workbench button.nx-btn-destructive,
+.nx-workbench .nx-btn-primary.button,
+.nx-workbench .nx-btn-secondary.button,
+.nx-workbench .nx-btn-destructive.button,
+.nx-workbench label.button,
+.nx-workbench label.suggested-action,
+.nx-workbench label.destructive-action,
+.nx-workbench label.orange-action {
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: linear-gradient(to bottom, #faf9f8, #f6f5f4);
+  background-color: #f6f5f4;
+  color: var(--view-fg-color);
+  font-size: 13px;
+  font-family: var(--nx-font-sans);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 80ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.05);
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+.nx-workbench button.button:focus-visible,
+.nx-workbench .nx-button:focus-visible,
+.nx-workbench .nx-btn:focus-visible,
+.nx-workbench button.suggested-action:focus-visible,
+.nx-workbench button.destructive-action:focus-visible,
+.nx-workbench button.orange-action:focus-visible,
+.nx-workbench button.flat:focus-visible,
+.nx-workbench button.raised:focus-visible,
+.nx-workbench button.pill:focus-visible,
+.nx-workbench button.circular:focus-visible,
+.nx-workbench button.icon-button:focus-visible,
+.nx-workbench button.small:focus-visible,
+.nx-workbench button.large:focus-visible,
+.nx-workbench button.nx-btn-size-small:focus-visible,
+.nx-workbench button.nx-btn-size-large:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px var(--ub-orange),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+  border-color: var(--ub-orange);
+}
+
+/* ────────── Hover ────────── */
+.nx-workbench button.button:hover,
+.nx-workbench .nx-button:hover,
+.nx-workbench .nx-btn:hover,
+.nx-workbench button.suggested-action:hover,
+.nx-workbench button.destructive-action:hover,
+.nx-workbench button.orange-action:hover,
+.nx-workbench button.flat:hover,
+.nx-workbench button.raised:hover,
+.nx-workbench button.pill:hover,
+.nx-workbench button.circular:hover,
+.nx-workbench button.icon-button:hover,
+.nx-workbench button.small:hover,
+.nx-workbench button.large:hover,
+.nx-workbench button.nx-btn-size-small:hover,
+.nx-workbench button.nx-btn-size-large:hover {
+  background: linear-gradient(to bottom, #ffffff, #fafaf9);
+  background-color: #fafaf9;
+  border-color: #bebebe;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06);
+}
+
+/* ────────── Active / Pressed ────────── */
+.nx-workbench button.button:active,
+.nx-workbench .nx-button:active,
+.nx-workbench .nx-btn:active,
+.nx-workbench button.suggested-action:active,
+.nx-workbench button.destructive-action:active,
+.nx-workbench button.orange-action:active,
+.nx-workbench button.flat:active,
+.nx-workbench button.raised:active,
+.nx-workbench button.pill:active,
+.nx-workbench button.circular:active,
+.nx-workbench button.icon-button:active,
+.nx-workbench button.small:active,
+.nx-workbench button.large:active,
+.nx-workbench button.nx-btn-size-small:active,
+.nx-workbench button.nx-btn-size-large:active {
+  background: linear-gradient(to bottom, #e5e4e3, #e0dfde);
+  background-color: #e0dfde;
+  border-color: #b0b0b0;
+  box-shadow:
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 0 rgba(0, 0, 0, 0.04);
+  transition-duration: 40ms;
+}
+
+/* ────────── Checked / Toggle state ────────── */
+.nx-workbench button.button:checked,
+.nx-workbench .nx-button:checked,
+.nx-workbench .nx-btn:checked {
+  background: linear-gradient(to bottom, #d5d4d3, #d0cfce);
+  background-color: #d0cfce;
+  border-color: #a0a0a0;
+  box-shadow:
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 0 rgba(0, 0, 0, 0.06);
+  color: var(--view-fg-color);
+}
+
+/* ────────── Disabled ────────── */
+.nx-workbench button.button:disabled,
+.nx-workbench .nx-button:disabled,
+.nx-workbench .nx-btn:disabled,
+.nx-workbench button.suggested-action:disabled,
+.nx-workbench button.destructive-action:disabled,
+.nx-workbench button.orange-action:disabled,
+.nx-workbench button.flat:disabled,
+.nx-workbench button.raised:disabled,
+.nx-workbench button.pill:disabled,
+.nx-workbench button.circular:disabled,
+.nx-workbench button.icon-button:disabled,
+.nx-workbench button.small:disabled,
+.nx-workbench button.large:disabled,
+.nx-workbench button.nx-btn-size-small:disabled,
+.nx-workbench button.nx-btn-size-large:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.5);
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ────────── Label sebagai button — hover/active via brightness ────────── */
+.nx-workbench label.button:hover,
+.nx-workbench label.suggested-action:hover,
+.nx-workbench label.destructive-action:hover,
+.nx-workbench label.orange-action:hover {
+  filter: brightness(1.06);
+  cursor: pointer;
+}
+.nx-workbench label.button:active,
+.nx-workbench label.suggested-action:active,
+.nx-workbench label.destructive-action:active,
+.nx-workbench label.orange-action:active {
+  filter: brightness(0.92);
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STYLE VARIANTS — Yaru / Libadwaita
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Opaque (default filled, alias .opaque dari Libadwaita) ─── */
+/* Sama dengan base button — sudah default, class ini hanya sebagai alias */
+
+/* ─── Suggested Action (biru aksen Yaru/GNOME) ─── */
+.nx-workbench .suggested-action,
+.nx-workbench button.suggested-action {
+  background: linear-gradient(to bottom, #4a90d9, #3584e4);
+  background-color: #3584e4;
+  border-color: #2a76c6;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .suggested-action:hover,
+.nx-workbench button.suggested-action:hover {
+  background: linear-gradient(to bottom, #5b9ee3, #4690df);
+  background-color: #4690df;
+  border-color: #2a76c6;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .suggested-action:active,
+.nx-workbench button.suggested-action:active {
+  background: linear-gradient(to bottom, #2a76c6, #2569b3);
+  background-color: #2569b3;
+  border-color: #1f5c9e;
+  box-shadow:
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .suggested-action:focus-visible,
+.nx-workbench button.suggested-action:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 0 0 4px var(--accent-bg-color);
+}
+
+/* ─── Destructive Action (merah Yaru) ─── */
+.nx-workbench .destructive-action,
+.nx-workbench button.destructive-action {
+  background: linear-gradient(to bottom, #e8454b, #e01b24);
+  background-color: #e01b24;
+  border-color: #c41820;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .destructive-action:hover,
+.nx-workbench button.destructive-action:hover {
+  background: linear-gradient(to bottom, #ed5e63, #e5333a);
+  background-color: #e5333a;
+  border-color: #c41820;
+}
+.nx-workbench .destructive-action:active,
+.nx-workbench button.destructive-action:active {
+  background: linear-gradient(to bottom, #c41820, #ab151c);
+  border-color: #931218;
+  box-shadow:
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.2);
+}
+.nx-workbench .destructive-action:focus-visible,
+.nx-workbench button.destructive-action:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 0 0 4px var(--error-bg-color);
+}
+
+/* ─── Orange Action (Ubuntu orange #E95420 — aksen khas Ubuntu) ─── */
+.nx-workbench .orange-action,
+.nx-workbench button.orange-action {
+  background: linear-gradient(to bottom, #ed6b3d, #e95420);
+  background-color: #e95420;
+  border-color: #d44a1a;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .orange-action:hover,
+.nx-workbench button.orange-action:hover {
+  background: linear-gradient(to bottom, #f27d55, #eb6130);
+  background-color: #eb6130;
+  border-color: #d44a1a;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .orange-action:active,
+.nx-workbench button.orange-action:active {
+  background: linear-gradient(to bottom, #d44a1a, #c24115);
+  background-color: #c24115;
+  border-color: #a83812;
+  box-shadow:
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.nx-workbench .orange-action:focus-visible,
+.nx-workbench button.orange-action:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 0 0 4px var(--ub-orange);
+}
+
+/* ─── Flat (transparan, seperti link/toolbar button) ───
+   HANYA button/label / nx-btn-* — jangan `.flat` telanjang (bisa
+   menimpa panel Settings / scroll shell). */
+.nx-workbench button.flat,
+.nx-workbench label.flat,
+.nx-workbench .nx-btn-primary.flat,
+.nx-workbench .nx-btn-secondary.flat,
+.nx-workbench .nx-btn-destructive.flat {
+  background: transparent;
+  border-color: transparent;
+  color: var(--view-fg-color);
+  box-shadow: none;
+}
+.nx-workbench button.flat:hover,
+.nx-workbench label.flat:hover,
+.nx-workbench .nx-btn-primary.flat:hover,
+.nx-workbench .nx-btn-secondary.flat:hover,
+.nx-workbench .nx-btn-destructive.flat:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nx-workbench button.flat:active,
+.nx-workbench label.flat:active,
+.nx-workbench .nx-btn-primary.flat:active,
+.nx-workbench .nx-btn-secondary.flat:active,
+.nx-workbench .nx-btn-destructive.flat:active {
+  background: rgba(0, 0, 0, 0.12);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nx-workbench button.flat:checked,
+.nx-workbench .nx-btn-primary.flat:checked,
+.nx-workbench .nx-btn-secondary.flat:checked,
+.nx-workbench .nx-btn-destructive.flat:checked {
+  background: rgba(0, 0, 0, 0.10);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nx-workbench button.flat:focus-visible,
+.nx-workbench .nx-btn-primary.flat:focus-visible,
+.nx-workbench .nx-btn-secondary.flat:focus-visible,
+.nx-workbench .nx-btn-destructive.flat:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ub-orange);
+}
+
+/* ─── Raised (kartu/panel, dengan bayangan) ─── */
+.nx-workbench button.raised,
+.nx-workbench label.raised,
+.nx-workbench .nx-btn-primary.raised,
+.nx-workbench .nx-btn-secondary.raised,
+.nx-workbench .nx-btn-destructive.raised {
+  background: linear-gradient(to bottom, #faf9f8, #f6f5f4);
+  background-color: #f6f5f4;
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+.nx-workbench button.raised:hover,
+.nx-workbench .nx-btn-primary.raised:hover,
+.nx-workbench .nx-btn-secondary.raised:hover,
+.nx-workbench .nx-btn-destructive.raised:hover {
+  box-shadow:
+    0 2px 6px 0 rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+.nx-workbench button.raised:active,
+.nx-workbench .nx-btn-primary.raised:active,
+.nx-workbench .nx-btn-secondary.raised:active,
+.nx-workbench .nx-btn-destructive.raised:active {
+  box-shadow:
+    0 1px 2px 0 rgba(0, 0, 0, 0.1),
+    inset 0 2px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* ─── Pill / Rounded (tombol rounded penuh) ─── */
+.nx-workbench button.pill,
+.nx-workbench label.pill,
+.nx-workbench .nx-btn-primary.pill,
+.nx-workbench .nx-btn-secondary.pill,
+.nx-workbench .nx-btn-destructive.pill {
+  border-radius: 999px;
+  padding: 4px 20px;
+}
+
+/* ─── Circular (icon melingkar) ─── */
+.nx-workbench .circular,
+.nx-workbench button.circular {
+  border-radius: 50%;
+  padding: 6px;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* ─── Icon Button (tombol khusus icon) ─── */
+.nx-workbench .icon-button,
+.nx-workbench button.icon-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+}
+.nx-workbench .icon-button.circular,
+.nx-workbench button.icon-button.circular {
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTON SIZES — jangan `.small`/`.large` telanjang (bentrok
+   tab/badge/avatar + bisa merusak layout shell).
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench button.small,
+.nx-workbench button.nx-btn-size-small,
+.nx-workbench .nx-btn-primary.nx-btn-size-small,
+.nx-workbench .nx-btn-secondary.nx-btn-size-small,
+.nx-workbench .nx-btn-destructive.nx-btn-size-small {
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+.nx-workbench button.large,
+.nx-workbench button.nx-btn-size-large,
+.nx-workbench .nx-btn-primary.nx-btn-size-large,
+.nx-workbench .nx-btn-secondary.nx-btn-size-large,
+.nx-workbench .nx-btn-destructive.nx-btn-size-large {
+  min-height: 40px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LINKED — Grup input/button menyatu (seperti segmented)
+   ─── Gunakan di container <div class="linked">
+   ─── Bisa campur: input + button, button + button, dll
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench .linked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+/* !important pada properti krusial — sebelumnya mengandalkan specificity
+   murni terhadap base opt-in (.button/.nx-button/button.<varian>), yang
+   ternyata tidak cukup andal untuk menyatukan segmented group (tombol
+   tampak terpisah, bukan menyatu). Properti non-krusial (position, z-index)
+   tetap tanpa !important karena tidak berpotensi ditimpa. */
+.nx-workbench .linked > * {
+  border-radius: 0 !important;
+  margin: 0 !important;
+  position: relative;
+  z-index: 0;
+}
+.nx-workbench .linked > *:first-child {
+  border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+}
+.nx-workbench .linked > *:last-child {
+  border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+}
+.nx-workbench .linked > *:only-child {
+  border-radius: var(--border-radius) !important;
+}
+.nx-workbench .linked > * + * {
+  border-left-width: 0 !important;
+  margin-left: 0 !important;
+}
+/* Saat input + button di linked, pastikan tinggi sama */
+.nx-workbench .linked input,
+.nx-workbench .linked select,
+.nx-workbench .linked textarea {
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Settings → Buttons — warna/varian via html[data-nx-btn-*]
+   (pola titlebar/spinner: dataset, bukan class flat/button di DOM).
+   Primary / secondary / destructive memakai aturan yang sama.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Suggested */
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive {
+  background: linear-gradient(to bottom, #4a90d9, #3584e4);
+  background-color: #3584e4;
+  border-color: #2a76c6;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive:hover {
+  background: linear-gradient(to bottom, #5b9ee3, #4690df);
+  background-color: #4690df;
+}
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary:active,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary:active,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive:active {
+  background: linear-gradient(to bottom, #2a76c6, #2569b3);
+  background-color: #2569b3;
+}
+
+/* Orange */
+html[data-nx-btn-primary='orange-action'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='orange-action'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='orange-action'] .nx-workbench button.nx-btn-destructive {
+  background: linear-gradient(to bottom, #ed6b3d, #e95420);
+  background-color: #e95420;
+  border-color: #d44a1a;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+html[data-nx-btn-primary='orange-action'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='orange-action'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='orange-action'] .nx-workbench button.nx-btn-destructive:hover {
+  background: linear-gradient(to bottom, #f27d55, #eb6130);
+  background-color: #eb6130;
+}
+
+/* Destructive */
+html[data-nx-btn-primary='destructive-action'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='destructive-action'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='destructive-action'] .nx-workbench button.nx-btn-destructive {
+  background: linear-gradient(to bottom, #e8454b, #e01b24);
+  background-color: #e01b24;
+  border-color: #c41820;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+}
+html[data-nx-btn-primary='destructive-action'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='destructive-action'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='destructive-action'] .nx-workbench button.nx-btn-destructive:hover {
+  background: linear-gradient(to bottom, #ed5e63, #e5333a);
+  background-color: #e5333a;
+}
+
+/* Flat */
+html[data-nx-btn-primary='flat'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='flat'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='flat'] .nx-workbench button.nx-btn-destructive {
+  background: transparent;
+  border-color: transparent;
+  color: var(--view-fg-color);
+  box-shadow: none;
+}
+html[data-nx-btn-primary='flat'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='flat'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='flat'] .nx-workbench button.nx-btn-destructive:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Raised */
+html[data-nx-btn-primary='raised'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='raised'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='raised'] .nx-workbench button.nx-btn-destructive {
+  background: linear-gradient(to bottom, #faf9f8, #f6f5f4);
+  background-color: #f6f5f4;
+  border: 1px solid var(--border-color);
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Pill (bentuk; warna ikut varian lain / default) */
+html[data-nx-btn-primary='pill'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='pill'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='pill'] .nx-workbench button.nx-btn-destructive {
+  border-radius: 999px;
+  padding: 4px 20px;
+}
+
+/* Ukuran global */
+html[data-nx-btn-size='small'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-size='small'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-size='small'] .nx-workbench button.nx-btn-destructive {
+  min-height: 24px;
+  padding: 2px 7px;
+  font-size: 11px;
+}
+html[data-nx-btn-size='large'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-size='large'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-size='large'] .nx-workbench button.nx-btn-destructive {
+  min-height: 40px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary .spinner,
+html[data-nx-btn-primary='orange-action'] .nx-workbench button.nx-btn-primary .spinner,
+html[data-nx-btn-primary='destructive-action'] .nx-workbench button.nx-btn-primary .spinner,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary .spinner,
+html[data-nx-btn-secondary='orange-action'] .nx-workbench button.nx-btn-secondary .spinner,
+html[data-nx-btn-secondary='destructive-action'] .nx-workbench button.nx-btn-secondary .spinner,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive .spinner,
+html[data-nx-btn-destructive='orange-action'] .nx-workbench button.nx-btn-destructive .spinner,
+html[data-nx-btn-destructive='destructive-action'] .nx-workbench button.nx-btn-destructive .spinner {
+  border-color: rgba(255, 255, 255, 0.5);
+  border-right-color: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COLOR VARIANTS — Untuk .flat & kasus spesifik
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench .success {
+  color: var(--success-bg-color);
+}
+.nx-workbench .warning {
+  color: var(--warning-bg-color);
+}
+.nx-workbench .error {
+  color: var(--error-bg-color);
+}
+.nx-workbench .orange {
+  color: var(--ub-orange);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SPINNER DALAM BUTTON (loading state)
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench .button .spinner,
+.nx-workbench .nx-button .spinner,
+.nx-workbench .nx-btn .spinner {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+  border-color: currentColor;
+  border-right-color: transparent;
+}
+.nx-workbench .suggested-action .spinner,
+.nx-workbench button.suggested-action .spinner,
+.nx-workbench .destructive-action .spinner,
+.nx-workbench button.destructive-action .spinner,
+.nx-workbench .orange-action .spinner,
+.nx-workbench button.orange-action .spinner {
+  border-color: rgba(255, 255, 255, 0.5);
+  border-right-color: transparent;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Jembatan: tombol form KERNEL → gaya tombol distro
+   ──────────────────────────────────────────────────────────────────────
+   NexaForm merender footer form dengan class standar kernel:
+
+     .btn             → tombol Batal   (NexaForm.js `cancelClass`)
+     .btn.btn-primary → tombol Simpan  (NexaForm.js `submitClass`)
+
+   Distro menata `.nx-btn-primary` / `.nx-btn-secondary`, jadi keduanya
+   TIDAK pernah cocok — tombol form tampil polos dan tidak ikut Settings →
+   Buttons.
+
+   Aturan di bawah menyambungkan keduanya. Nilai gayanya TIDAK ditulis
+   ulang: `.btn` mewarisi aturan `.nx-btn-secondary`, `.btn-primary`
+   mewarisi `.nx-btn-primary`, termasuk seluruh varian
+   html[data-nx-btn-*] di atas.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Dasar — samakan dengan tombol distro.
+   `:not(.input-group-button *)` TIDAK dipakai karena dukungan `:not()`
+   berargumen kompleks belum merata; dipakai selector induk eksplisit
+   di bawah untuk mengembalikan ukuran tombol ikon. */
+.nx-workbench button.btn,
+.nx-workbench .form-actions .btn {
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: linear-gradient(to bottom, #faf9f8, #f6f5f4);
+  background-color: #f6f5f4;
+  color: var(--view-fg-color);
+  font-family: var(--nx-font-sans);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+.nx-workbench button.btn:hover {
+  background: linear-gradient(to bottom, #ffffff, #f9f8f7);
+  background-color: #f9f8f7;
+}
+.nx-workbench button.btn:active {
+  background: #ebe9e7;
+}
+.nx-workbench button.btn:focus-visible {
+  outline: 2px solid var(--nx-control-accent);
+  outline-offset: 2px;
+}
+.nx-workbench button.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary — ikut warna dari Settings → Buttons → Tombol utama.
+   Memakai --nx-control-accent supaya SATU sumber dengan checkbox/switch/
+   slider/Select2, bukan warna tetap per-varian. */
+.nx-workbench button.btn.btn-primary,
+.nx-workbench .form-actions .btn.btn-primary {
+  background: var(--nx-control-accent);
+  background-color: var(--nx-control-accent);
+  border-color: var(--nx-control-accent);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+.nx-workbench button.btn.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.nx-workbench button.btn.btn-primary:active {
+  filter: brightness(0.94);
+}
+.nx-workbench button.btn.btn-primary:disabled {
+  opacity: 0.5;
+  filter: none;
+}
+
+/* Tombol IKON di dalam input-group (pemicu date/time picker, toggle
+   password) juga memakai class `.btn`, tapi bukan tombol aksi — ukurannya
+   harus tetap kecil dan menempel pada input. Aturan di sini mengembalikan
+   bentuknya setelah aturan dasar `.btn` di atas. */
+.nx-workbench .input-group-button .btn {
+  min-height: 0;
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 6px 6px 0;
+  border-left: 0;
+}
+.nx-workbench .input-group-button .btn:focus-visible {
+  outline-offset: -2px;
+}

@@ -1,0 +1,106 @@
+/* ============================================
+   Dock — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- Dock Container --- */
+.nx-dock {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--nx-bg-layer);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-md);
+    box-shadow: var(--nx-shadow-8);
+    overflow: hidden;
+}
+
+/* --- Dock Item --- */
+.nx-dock-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--nx-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 80ms ease;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+}
+
+.nx-dock-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+.nx-dock-item:active {
+    background-color: var(--nx-bg-subtle-pressed);
+}
+
+.nx-dock-item.active {
+    background-color: var(--nx-accent-bg);
+    color: var(--nx-accent);
+    font-weight: 500;
+}
+
+/* --- Dock Item Icon --- */
+.nx-dock-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* --- Dock Item Text --- */
+.nx-dock-item-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --- Dock Item Badge --- */
+.nx-dock-item-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: var(--nx-radius-full);
+    background-color: var(--nx-accent);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* --- Dock Divider --- */
+.nx-dock-divider {
+    height: 1px;
+    background-color: var(--nx-stroke-divider);
+    margin: 4px 8px;
+}
+
+/* --- Dock Group --- */
+.nx-dock-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 4px;
+}
+
+/* --- Dock Group Label --- */
+.nx-dock-group-label {
+    padding: 6px 12px 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nx-fg-on-neutral-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    user-select: none;
+}

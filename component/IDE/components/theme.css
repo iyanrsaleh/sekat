@@ -1,0 +1,293 @@
+/* ============================================================
+   Theme — CSS Variable Definitions
+   Switch via [data-theme="..."] on <html> or <body>.
+   All component tokens (neutral-*, nx-*, brand-*, etc.) are
+   redefined per theme — components that use these variables
+   will automatically adapt.
+   ============================================================ */
+
+/* ── Dark+ (Default — VSCode Dark) ── */
+[data-theme="dark"],
+:root {
+  /* Neutral palette */
+  --neutral-foreground-1: #ffffff;
+  --neutral-foreground-2: #d6d6d6;
+  --neutral-foreground-3: #adadad;
+  --neutral-foreground-disabled: #5a5a5a;
+
+  --neutral-background-1: #1c1c1c;
+  --neutral-background-2: #2d2d2d;
+  --neutral-background-3: #383838;
+  --neutral-background-4: #404040;
+
+  --neutral-stroke-1: #525252;
+  --neutral-stroke-2: #404040;
+  --neutral-stroke-3: #333333;
+  --neutral-stroke-disabled: #333333;
+
+  /* Brand / Accent — solid Fluent Blue (same as colors.css's own
+     original :root), not the lighter/pastel variant this block used
+     to redefine it to right after colors.css's own correct value
+     loaded — reported directly: "primary yag masih pastel hapsus
+     gunakan primary sali". */
+  --brand-background: #0f5eba;
+  --brand-background-hover: #115ea3;
+  --brand-background-pressed: #0c3b6e;
+  --brand-background-selected: #0c3b6e;
+  --brand-foreground: #0f5eba;
+  --brand-foreground-hover: #0c3b6e;
+  --brand-stroke: #0f5eba;
+
+  /* Semantic — --status-danger solid red, not pastel (same fix as
+     --brand-background above). */
+  --status-success: #6ccb5f;
+  --status-success-background: rgba(108, 203, 95, 0.15);
+  --status-warning: #fce100;
+  --status-warning-background: rgba(252, 225, 0, 0.15);
+  --status-danger: #e5484d;
+  --status-danger-background: rgba(229, 72, 77, 0.15);
+  --status-info: #0f5eba;
+
+  /* Text */
+  --text: #cccccc;
+  --text-primary: #ffffff;
+  --text-secondary: #d6d6d6;
+  --text-disabled: #5a5a5a;
+  --text-on-accent: #000000;
+  --text-light: #adadad;
+  --text-link: #4da3e2;
+  --text-link-hover: #60b0f0;
+
+  /* NexaUI component tokens */
+  --nx-bg-base: #1e1e1e;
+  --nx-bg-solid: #1c1c1c;
+  --nx-bg-layer: #252526;
+  --nx-bg-layer-alt: #2d2d2d;
+  --nx-bg-subtle-hover: #2a2d2e;
+  --nx-stroke-card: #404040;
+  --nx-stroke-divider: #404040;
+  --nx-stroke-control: #525252;
+  --nx-accent: #4da3e2;
+  --nx-accent-bg: rgba(77, 163, 226, 0.15);
+  --nx-accent-hover: #60b0f0;
+  --nx-accent-pressed: #3890d0;
+  --nx-fg-on-neutral: #cccccc;
+  --nx-fg-on-neutral-secondary: #969696;
+  --nx-fg-on-neutral-tertiary: #6e6e6e;
+  --nx-text-success: #6ccb5f;
+  --nx-text-warning: #fce100;
+  --nx-text-danger: #ff99a4;
+
+  /* Window / View (nx-workbench tokens) */
+  --window-bg-color: #202020;
+  --window-fg-color: #ffffff;
+  --view-bg-color: #1c1c1c;
+  --view-fg-color: #cccccc;
+  --border-color: #404040;
+  --border-radius: 4px;
+
+  /* Accent (nx-workbench) */
+  --accent-bg-color: #4da3e2;
+  --accent-fg-color: #000000;
+  --accent-color: #4da3e2;
+
+  /* Panel */
+  --panel-bg: #2d2d2d;
+  --panel-fg: #ffffff;
+
+  /* Scrollbar */
+  --scrollbar: #404040;
+  --scrollbar-hover: #525252;
+
+  /* Shadows */
+  --shadow-2: 0px 1px 2px rgba(0, 0, 0, 0.24), 0px 0px 2px rgba(0, 0, 0, 0.20);
+  --shadow-4: 0px 2px 4px rgba(0, 0, 0, 0.24), 0px 0px 2px rgba(0, 0, 0, 0.20);
+  --shadow-8: 0px 4px 8px rgba(0, 0, 0, 0.24), 0px 0px 2px rgba(0, 0, 0, 0.20);
+  --shadow-16: 0px 8px 16px rgba(0, 0, 0, 0.24), 0px 0px 2px rgba(0, 0, 0, 0.20);
+}
+
+/* ── Monokai ── */
+[data-theme="monokai"] {
+  /* Neutral palette */
+  --neutral-foreground-1: #f8f8f2;
+  --neutral-foreground-2: #cfcfc2;
+  --neutral-foreground-3: #90908a;
+  --neutral-foreground-disabled: #555550;
+
+  --neutral-background-1: #272822;
+  --neutral-background-2: #3e3d32;
+  --neutral-background-3: #49483e;
+  --neutral-background-4: #555550;
+
+  --neutral-stroke-1: #75715e;
+  --neutral-stroke-2: #555550;
+  --neutral-stroke-3: #3e3d32;
+  --neutral-stroke-disabled: #3e3d32;
+
+  /* Brand / Accent — Monokai Pink */
+  --brand-background: #f92672;
+  --brand-background-hover: #fd5c93;
+  --brand-background-pressed: #d41a58;
+  --brand-background-selected: #d41a58;
+  --brand-foreground: #f92672;
+  --brand-foreground-hover: #fd5c93;
+  --brand-stroke: #f92672;
+
+  /* Semantic */
+  --status-success: #a6e22e;
+  --status-success-background: rgba(166, 226, 46, 0.15);
+  --status-warning: #e6db74;
+  --status-warning-background: rgba(230, 219, 116, 0.15);
+  --status-danger: #f92672;
+  --status-danger-background: rgba(249, 38, 114, 0.15);
+  --status-info: #66d9ef;
+
+  /* Text */
+  --text: #f8f8f2;
+  --text-primary: #f8f8f2;
+  --text-secondary: #cfcfc2;
+  --text-disabled: #555550;
+  --text-on-accent: #272822;
+  --text-light: #90908a;
+  --text-link: #66d9ef;
+  --text-link-hover: #a6e22e;
+
+  /* NexaUI component tokens */
+  --nx-bg-base: #1e1f1a;
+  --nx-bg-solid: #272822;
+  --nx-bg-layer: #2d2e28;
+  --nx-bg-layer-alt: #3e3d32;
+  --nx-bg-subtle-hover: #3e3d32;
+  --nx-stroke-card: #555550;
+  --nx-stroke-divider: #555550;
+  --nx-stroke-control: #75715e;
+  --nx-accent: #f92672;
+  --nx-accent-bg: rgba(249, 38, 114, 0.15);
+  --nx-accent-hover: #fd5c93;
+  --nx-accent-pressed: #d41a58;
+  --nx-fg-on-neutral: #f8f8f2;
+  --nx-fg-on-neutral-secondary: #cfcfc2;
+  --nx-fg-on-neutral-tertiary: #90908a;
+  --nx-text-success: #a6e22e;
+  --nx-text-warning: #e6db74;
+  --nx-text-danger: #f92672;
+
+  /* Window / View */
+  --window-bg-color: #2d2e28;
+  --window-fg-color: #f8f8f2;
+  --view-bg-color: #272822;
+  --view-fg-color: #f8f8f2;
+  --border-color: #555550;
+
+  /* Accent (nx-workbench) */
+  --accent-bg-color: #f92672;
+  --accent-fg-color: #272822;
+  --accent-color: #f92672;
+
+  /* Panel */
+  --panel-bg: #3e3d32;
+  --panel-fg: #f8f8f2;
+
+  /* Scrollbar */
+  --scrollbar: #555550;
+  --scrollbar-hover: #75715e;
+
+  /* Shadows */
+  --shadow-2: 0px 1px 2px rgba(0, 0, 0, 0.30), 0px 0px 2px rgba(0, 0, 0, 0.24);
+  --shadow-4: 0px 2px 4px rgba(0, 0, 0, 0.30), 0px 0px 2px rgba(0, 0, 0, 0.24);
+  --shadow-8: 0px 4px 8px rgba(0, 0, 0, 0.30), 0px 0px 2px rgba(0, 0, 0, 0.24);
+  --shadow-16: 0px 8px 16px rgba(0, 0, 0, 0.30), 0px 0px 2px rgba(0, 0, 0, 0.24);
+}
+
+/* ── Solarized Dark ── */
+[data-theme="solarized"] {
+  /* Neutral palette — Solarized Dark */
+  --neutral-foreground-1: #839496;
+  --neutral-foreground-2: #93a1a1;
+  --neutral-foreground-3: #657b83;
+  --neutral-foreground-disabled: #073642;
+
+  --neutral-background-1: #002b36;
+  --neutral-background-2: #073642;
+  --neutral-background-3: #0a3f4e;
+  --neutral-background-4: #0d4a5a;
+
+  --neutral-stroke-1: #586e75;
+  --neutral-stroke-2: #0d4a5a;
+  --neutral-stroke-3: #073642;
+  --neutral-stroke-disabled: #073642;
+
+  /* Brand / Accent — Solarized Blue */
+  --brand-background: #268bd2;
+  --brand-background-hover: #3aa0e8;
+  --brand-background-pressed: #1a74b8;
+  --brand-background-selected: #1a74b8;
+  --brand-foreground: #268bd2;
+  --brand-foreground-hover: #3aa0e8;
+  --brand-stroke: #268bd2;
+
+  /* Semantic */
+  --status-success: #859900;
+  --status-success-background: rgba(133, 153, 0, 0.15);
+  --status-warning: #b58900;
+  --status-warning-background: rgba(181, 137, 0, 0.15);
+  --status-danger: #dc322f;
+  --status-danger-background: rgba(220, 50, 47, 0.15);
+  --status-info: #2aa198;
+
+  /* Text */
+  --text: #839496;
+  --text-primary: #93a1a1;
+  --text-secondary: #839496;
+  --text-disabled: #073642;
+  --text-on-accent: #fdf6e3;
+  --text-light: #657b83;
+  --text-link: #268bd2;
+  --text-link-hover: #2aa198;
+
+  /* NexaUI component tokens */
+  --nx-bg-base: #001e27;
+  --nx-bg-solid: #002b36;
+  --nx-bg-layer: #003541;
+  --nx-bg-layer-alt: #073642;
+  --nx-bg-subtle-hover: #0a3f4e;
+  --nx-stroke-card: #0d4a5a;
+  --nx-stroke-divider: #0d4a5a;
+  --nx-stroke-control: #586e75;
+  --nx-accent: #268bd2;
+  --nx-accent-bg: rgba(38, 139, 210, 0.15);
+  --nx-accent-hover: #3aa0e8;
+  --nx-accent-pressed: #1a74b8;
+  --nx-fg-on-neutral: #839496;
+  --nx-fg-on-neutral-secondary: #657b83;
+  --nx-fg-on-neutral-tertiary: #586e75;
+  --nx-text-success: #859900;
+  --nx-text-warning: #b58900;
+  --nx-text-danger: #dc322f;
+
+  /* Window / View */
+  --window-bg-color: #073642;
+  --window-fg-color: #93a1a1;
+  --view-bg-color: #002b36;
+  --view-fg-color: #839496;
+  --border-color: #0d4a5a;
+
+  /* Accent (nx-workbench) */
+  --accent-bg-color: #268bd2;
+  --accent-fg-color: #fdf6e3;
+  --accent-color: #268bd2;
+
+  /* Panel */
+  --panel-bg: #073642;
+  --panel-fg: #93a1a1;
+
+  /* Scrollbar */
+  --scrollbar: #0d4a5a;
+  --scrollbar-hover: #586e75;
+
+  /* Shadows */
+  --shadow-2: 0px 1px 2px rgba(0, 0, 0, 0.36), 0px 0px 2px rgba(0, 0, 0, 0.28);
+  --shadow-4: 0px 2px 4px rgba(0, 0, 0, 0.36), 0px 0px 2px rgba(0, 0, 0, 0.28);
+  --shadow-8: 0px 4px 8px rgba(0, 0, 0, 0.36), 0px 0px 2px rgba(0, 0, 0, 0.28);
+  --shadow-16: 0px 8px 16px rgba(0, 0, 0, 0.36), 0px 0px 2px rgba(0, 0, 0, 0.28);
+}

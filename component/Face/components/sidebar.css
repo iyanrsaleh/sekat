@@ -1,0 +1,31 @@
+/* ============================================================
+   SIDEBAR — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench .navigation-sidebar {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+}
+
+.nx-workbench .navigation-sidebar .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-primary, #242424);
+  border-radius: var(--border-radius, 4px);
+  transition: background-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+}
+
+.nx-workbench .navigation-sidebar .row:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+}
+
+.nx-workbench .navigation-sidebar .row.selected {
+  background-color: var(--neutral-background-3, #e8e8e8);
+  font-weight: 600;
+}

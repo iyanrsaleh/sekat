@@ -1,0 +1,608 @@
+/* ============================================================
+   BUTTON — macOS / Apple Style
+   https://developer.apple.com/design/human-interface-guidelines/
+   ════════════════════════════════════════════════════════════
+   Flat, solid colors — NO gradients.
+   Border-radius: 8px (Apple control radius).
+   Focus: 2px solid outline, 1px offset.
+   ════════════════════════════════════════════════════════════ */
+
+/* ────────── Base button ────────── */
+.nx-workbench button.button,
+.nx-workbench .nx-button,
+.nx-workbench .nx-btn,
+.nx-workbench button.suggested-action,
+.nx-workbench button.destructive-action,
+.nx-workbench button.orange-action,
+.nx-workbench button.flat,
+.nx-workbench button.raised,
+.nx-workbench button.pill,
+.nx-workbench button.circular,
+.nx-workbench button.icon-button,
+.nx-workbench button.small,
+.nx-workbench button.large,
+.nx-workbench button.nx-btn-size-small,
+.nx-workbench button.nx-btn-size-large,
+.nx-workbench button.nx-btn-primary,
+.nx-workbench button.nx-btn-secondary,
+.nx-workbench button.nx-btn-destructive,
+.nx-workbench .nx-btn-primary.button,
+.nx-workbench .nx-btn-secondary.button,
+.nx-workbench .nx-btn-destructive.button,
+.nx-workbench label.button,
+.nx-workbench label.suggested-action,
+.nx-workbench label.destructive-action,
+.nx-workbench label.orange-action {
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-color, #d2d2d7);
+  border-radius: var(--border-radius, 8px);
+  background-color: var(--neutral-background-1, #ffffff);
+  color: var(--text-primary, #1d1d1f);
+  font-size: 13px;
+  font-family: var(--nx-font-sans);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast, 120ms) var(--curve-easy, cubic-bezier(0.25, 0.1, 0.25, 1)),
+              border-color var(--duration-fast, 120ms) var(--curve-easy, cubic-bezier(0.25, 0.1, 0.25, 1)),
+              color var(--duration-fast, 120ms) var(--curve-easy, cubic-bezier(0.25, 0.1, 0.25, 1)),
+              box-shadow var(--duration-fast, 120ms) var(--curve-easy, cubic-bezier(0.25, 0.1, 0.25, 1));
+  outline: none;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1.2;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+/* ────────── Focus visible — Apple ring ────────── */
+.nx-workbench button.button:focus-visible,
+.nx-workbench .nx-button:focus-visible,
+.nx-workbench .nx-btn:focus-visible,
+.nx-workbench button.suggested-action:focus-visible,
+.nx-workbench button.destructive-action:focus-visible,
+.nx-workbench button.orange-action:focus-visible,
+.nx-workbench button.flat:focus-visible,
+.nx-workbench button.raised:focus-visible,
+.nx-workbench button.pill:focus-visible,
+.nx-workbench button.circular:focus-visible,
+.nx-workbench button.icon-button:focus-visible,
+.nx-workbench button.small:focus-visible,
+.nx-workbench button.large:focus-visible,
+.nx-workbench button.nx-btn-size-small:focus-visible,
+.nx-workbench button.nx-btn-size-large:focus-visible {
+  outline: 2px solid var(--brand-background, #007AFF);
+  outline-offset: 2px;
+}
+
+/* ────────── Hover ────────── */
+.nx-workbench button.button:hover,
+.nx-workbench .nx-button:hover,
+.nx-workbench .nx-btn:hover,
+.nx-workbench button.suggested-action:hover,
+.nx-workbench button.destructive-action:hover,
+.nx-workbench button.orange-action:hover,
+.nx-workbench button.flat:hover,
+.nx-workbench button.raised:hover,
+.nx-workbench button.pill:hover,
+.nx-workbench button.circular:hover,
+.nx-workbench button.icon-button:hover,
+.nx-workbench button.small:hover,
+.nx-workbench button.large:hover,
+.nx-workbench button.nx-btn-size-small:hover,
+.nx-workbench button.nx-btn-size-large:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+  border-color: var(--neutral-stroke-1, #d1d1d1);
+}
+
+/* ────────── Active / Pressed ────────── */
+.nx-workbench button.button:active,
+.nx-workbench .nx-button:active,
+.nx-workbench .nx-btn:active,
+.nx-workbench button.suggested-action:active,
+.nx-workbench button.destructive-action:active,
+.nx-workbench button.orange-action:active,
+.nx-workbench button.flat:active,
+.nx-workbench button.raised:active,
+.nx-workbench button.pill:active,
+.nx-workbench button.circular:active,
+.nx-workbench button.icon-button:active,
+.nx-workbench button.small:active,
+.nx-workbench button.large:active,
+.nx-workbench button.nx-btn-size-small:active,
+.nx-workbench button.nx-btn-size-large:active {
+  background-color: var(--neutral-background-3, #e8e8e8);
+  border-color: var(--neutral-stroke-1, #d1d1d1);
+}
+
+/* ────────── Checked / Toggle state ────────── */
+.nx-workbench button.button:checked,
+.nx-workbench .nx-button:checked,
+.nx-workbench .nx-btn:checked {
+  background-color: var(--neutral-background-4, #f0f0f0);
+  border-color: var(--neutral-stroke-1, #d1d1d1);
+  color: var(--text-primary, #242424);
+}
+
+/* ────────── Disabled ────────── */
+.nx-workbench button.button:disabled,
+.nx-workbench .nx-button:disabled,
+.nx-workbench .nx-btn:disabled,
+.nx-workbench button.suggested-action:disabled,
+.nx-workbench button.destructive-action:disabled,
+.nx-workbench button.orange-action:disabled,
+.nx-workbench button.flat:disabled,
+.nx-workbench button.raised:disabled,
+.nx-workbench button.pill:disabled,
+.nx-workbench button.circular:disabled,
+.nx-workbench button.icon-button:disabled,
+.nx-workbench button.small:disabled,
+.nx-workbench button.large:disabled,
+.nx-workbench button.nx-btn-size-small:disabled,
+.nx-workbench button.nx-btn-size-large:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ────────── Label sebagai button ────────── */
+.nx-workbench label.button:hover,
+.nx-workbench label.suggested-action:hover,
+.nx-workbench label.destructive-action:hover,
+.nx-workbench label.orange-action:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+  cursor: pointer;
+}
+.nx-workbench label.button:active,
+.nx-workbench label.suggested-action:active,
+.nx-workbench label.destructive-action:active,
+.nx-workbench label.orange-action:active {
+  background-color: var(--neutral-background-3, #e8e8e8);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STYLE VARIANTS — macOS / Apple
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Primary (accent / brand) ─── */
+.nx-workbench .suggested-action,
+.nx-workbench button.suggested-action {
+  background-color: var(--brand-background, #007AFF);
+  border-color: var(--brand-background, #007AFF);
+  color: var(--text-on-accent, #ffffff);
+}
+.nx-workbench .suggested-action:hover,
+.nx-workbench button.suggested-action:hover {
+  background-color: var(--brand-background-hover, #0063d1);
+  border-color: var(--brand-background-hover, #0063d1);
+}
+.nx-workbench .suggested-action:active,
+.nx-workbench button.suggested-action:active {
+  background-color: var(--brand-background-pressed, #004ba0);
+  border-color: var(--brand-background-pressed, #004ba0);
+}
+.nx-workbench .suggested-action:focus-visible,
+.nx-workbench button.suggested-action:focus-visible {
+  outline: 2px solid var(--brand-background, #007AFF);
+  outline-offset: 2px;
+}
+
+/* ─── Destructive (error / danger) ─── */
+.nx-workbench .destructive-action,
+.nx-workbench button.destructive-action {
+  background-color: var(--status-danger, #FF3B30);
+  border-color: var(--status-danger, #FF3B30);
+  color: var(--text-on-accent, #ffffff);
+}
+.nx-workbench .destructive-action:hover,
+.nx-workbench button.destructive-action:hover {
+  background-color: #E3342A;
+  border-color: #E3342A;
+}
+.nx-workbench .destructive-action:active,
+.nx-workbench button.destructive-action:active {
+  background-color: #CC2E25;
+  border-color: #CC2E25;
+}
+.nx-workbench .destructive-action:focus-visible,
+.nx-workbench button.destructive-action:focus-visible {
+  outline: 2px solid var(--status-danger, #FF3B30);
+  outline-offset: 2px;
+}
+
+/* ─── Orange Action — Apple Orange ─── */
+.nx-workbench .orange-action,
+.nx-workbench button.orange-action {
+  background-color: #FF9500;
+  border-color: #FF9500;
+  color: var(--text-on-accent, #ffffff);
+}
+.nx-workbench .orange-action:hover,
+.nx-workbench button.orange-action:hover {
+  background-color: #E68600;
+  border-color: #E68600;
+}
+.nx-workbench .orange-action:active,
+.nx-workbench button.orange-action:active {
+  background-color: #CC7700;
+  border-color: #CC7700;
+}
+.nx-workbench .orange-action:focus-visible,
+.nx-workbench button.orange-action:focus-visible {
+  outline: 2px solid #FF9500;
+  outline-offset: 2px;
+}
+
+/* ─── Flat (subtle, transparent) ─── */
+.nx-workbench button.flat,
+.nx-workbench label.flat,
+.nx-workbench .nx-btn-primary.flat,
+.nx-workbench .nx-btn-secondary.flat,
+.nx-workbench .nx-btn-destructive.flat {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-primary, #242424);
+  box-shadow: none;
+}
+.nx-workbench button.flat:hover,
+.nx-workbench label.flat:hover,
+.nx-workbench .nx-btn-primary.flat:hover,
+.nx-workbench .nx-btn-secondary.flat:hover,
+.nx-workbench .nx-btn-destructive.flat:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nx-workbench button.flat:active,
+.nx-workbench label.flat:active,
+.nx-workbench .nx-btn-primary.flat:active,
+.nx-workbench .nx-btn-secondary.flat:active,
+.nx-workbench .nx-btn-destructive.flat:active {
+  background-color: var(--neutral-background-3, #e8e8e8);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nx-workbench button.flat:checked,
+.nx-workbench .nx-btn-primary.flat:checked,
+.nx-workbench .nx-btn-secondary.flat:checked,
+.nx-workbench .nx-btn-destructive.flat:checked {
+  background-color: var(--neutral-background-3, #e8e8e8);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nx-workbench button.flat:focus-visible,
+.nx-workbench .nx-btn-primary.flat:focus-visible,
+.nx-workbench .nx-btn-secondary.flat:focus-visible,
+.nx-workbench .nx-btn-destructive.flat:focus-visible {
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: 1px;
+}
+
+/* ─── Raised (elevated card style) ─── */
+.nx-workbench button.raised,
+.nx-workbench label.raised,
+.nx-workbench .nx-btn-primary.raised,
+.nx-workbench .nx-btn-secondary.raised,
+.nx-workbench .nx-btn-destructive.raised {
+  background-color: var(--neutral-background-1, #ffffff);
+  border: 1px solid var(--border-color, #e0e0e0);
+  box-shadow: var(--shadow-4, 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12));
+}
+.nx-workbench button.raised:hover,
+.nx-workbench .nx-btn-primary.raised:hover,
+.nx-workbench .nx-btn-secondary.raised:hover,
+.nx-workbench .nx-btn-destructive.raised:hover {
+  box-shadow: var(--shadow-8, 0px 4px 8px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12));
+}
+.nx-workbench button.raised:active,
+.nx-workbench .nx-btn-primary.raised:active,
+.nx-workbench .nx-btn-secondary.raised:active,
+.nx-workbench .nx-btn-destructive.raised:active {
+  box-shadow: var(--shadow-2, 0px 1px 2px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12));
+}
+
+/* ─── Pill / Rounded ─── */
+.nx-workbench button.pill,
+.nx-workbench label.pill,
+.nx-workbench .nx-btn-primary.pill,
+.nx-workbench .nx-btn-secondary.pill,
+.nx-workbench .nx-btn-destructive.pill {
+  border-radius: var(--radius-round, 9999px);
+  padding: 5px 20px;
+}
+
+/* ─── Circular ─── */
+.nx-workbench .circular,
+.nx-workbench button.circular {
+  border-radius: 50%;
+  padding: 6px;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+/* ─── Icon Button ─── */
+.nx-workbench .icon-button,
+.nx-workbench button.icon-button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  border-radius: var(--border-radius, 4px);
+  font-size: 16px;
+}
+.nx-workbench .icon-button.circular,
+.nx-workbench button.icon-button.circular {
+  border-radius: 50%;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTON SIZES
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench button.small,
+.nx-workbench button.nx-btn-size-small,
+.nx-workbench .nx-btn-primary.nx-btn-size-small,
+.nx-workbench .nx-btn-secondary.nx-btn-size-small,
+.nx-workbench .nx-btn-destructive.nx-btn-size-small {
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.nx-workbench button.large,
+.nx-workbench button.nx-btn-size-large,
+.nx-workbench .nx-btn-primary.nx-btn-size-large,
+.nx-workbench .nx-btn-secondary.nx-btn-size-large,
+.nx-workbench .nx-btn-destructive.nx-btn-size-large {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LINKED — Segmented buttons
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench .linked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+.nx-workbench .linked > * {
+  border-radius: 0 !important;
+  margin: 0 !important;
+  position: relative;
+  z-index: 0;
+}
+.nx-workbench .linked > *:first-child {
+  border-radius: var(--border-radius, 4px) 0 0 var(--border-radius, 4px) !important;
+}
+.nx-workbench .linked > *:last-child {
+  border-radius: 0 var(--border-radius, 4px) var(--border-radius, 4px) 0 !important;
+}
+.nx-workbench .linked > *:only-child {
+  border-radius: var(--border-radius, 4px) !important;
+}
+.nx-workbench .linked > * + * {
+  border-left-width: 0 !important;
+  margin-left: 0 !important;
+}
+.nx-workbench .linked input,
+.nx-workbench .linked select,
+.nx-workbench .linked textarea {
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Settings → Buttons — via html[data-nx-btn-*]
+   ═══════════════════════════════════════════════════════════ */
+
+/* Suggested (primary accent) */
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive {
+  background-color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+  color: var(--text-on-accent, #ffffff);
+}
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive:hover {
+  background-color: var(--brand-background-hover, #115ea3);
+  border-color: var(--brand-background-hover, #115ea3);
+}
+html[data-nx-btn-primary='suggested-action'] .nx-workbench button.nx-btn-primary:active,
+html[data-nx-btn-secondary='suggested-action'] .nx-workbench button.nx-btn-secondary:active,
+html[data-nx-btn-destructive='suggested-action'] .nx-workbench button.nx-btn-destructive:active {
+  background-color: var(--brand-background-pressed, #0c3b6e);
+  border-color: var(--brand-background-pressed, #0c3b6e);
+}
+
+/* Orange (brand variant) */
+html[data-nx-btn-primary='orange-action'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='orange-action'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='orange-action'] .nx-workbench button.nx-btn-destructive {
+  background-color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+  color: var(--text-on-accent, #ffffff);
+}
+html[data-nx-btn-primary='orange-action'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='orange-action'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='orange-action'] .nx-workbench button.nx-btn-destructive:hover {
+  background-color: var(--brand-background-hover, #115ea3);
+  border-color: var(--brand-background-hover, #115ea3);
+}
+
+/* Destructive (error) */
+html[data-nx-btn-primary='destructive-action'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='destructive-action'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='destructive-action'] .nx-workbench button.nx-btn-destructive {
+  background-color: var(--status-danger, #c42b1c);
+  border-color: var(--status-danger, #c42b1c);
+  color: var(--text-on-accent, #ffffff);
+}
+html[data-nx-btn-primary='destructive-action'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='destructive-action'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='destructive-action'] .nx-workbench button.nx-btn-destructive:hover {
+  background-color: #b42618;
+  border-color: #b42618;
+}
+
+/* Flat */
+html[data-nx-btn-primary='flat'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='flat'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='flat'] .nx-workbench button.nx-btn-destructive {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-primary, #242424);
+  box-shadow: none;
+}
+html[data-nx-btn-primary='flat'] .nx-workbench button.nx-btn-primary:hover,
+html[data-nx-btn-secondary='flat'] .nx-workbench button.nx-btn-secondary:hover,
+html[data-nx-btn-destructive='flat'] .nx-workbench button.nx-btn-destructive:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Raised */
+html[data-nx-btn-primary='raised'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='raised'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='raised'] .nx-workbench button.nx-btn-destructive {
+  background-color: var(--neutral-background-1, #ffffff);
+  border: 1px solid var(--border-color, #e0e0e0);
+  box-shadow: var(--shadow-4, 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12));
+}
+
+/* Pill */
+html[data-nx-btn-primary='pill'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-secondary='pill'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-destructive='pill'] .nx-workbench button.nx-btn-destructive {
+  border-radius: var(--radius-round, 9999px);
+  padding: 5px 20px;
+}
+
+/* Ukuran global */
+html[data-nx-btn-size='small'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-size='small'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-size='small'] .nx-workbench button.nx-btn-destructive {
+  min-height: 24px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+html[data-nx-btn-size='large'] .nx-workbench button.nx-btn-primary,
+html[data-nx-btn-size='large'] .nx-workbench button.nx-btn-secondary,
+html[data-nx-btn-size='large'] .nx-workbench button.nx-btn-destructive {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SPINNER DALAM BUTTON
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench .button .spinner,
+.nx-workbench .nx-button .spinner,
+.nx-workbench .nx-btn .spinner {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+  border-color: currentColor;
+  border-right-color: transparent;
+}
+.nx-workbench .suggested-action .spinner,
+.nx-workbench button.suggested-action .spinner,
+.nx-workbench .destructive-action .spinner,
+.nx-workbench button.destructive-action .spinner,
+.nx-workbench .orange-action .spinner,
+.nx-workbench button.orange-action .spinner {
+  border-color: rgba(255, 255, 255, 0.5);
+  border-right-color: transparent;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COLOR VARIANTS
+   ═══════════════════════════════════════════════════════════ */
+.nx-workbench .success {
+  color: var(--status-success, #0f7b0f);
+}
+.nx-workbench .warning {
+  color: var(--status-warning, #9d5d00);
+}
+.nx-workbench .error {
+  color: var(--status-danger, #c42b1c);
+}
+.nx-workbench .orange {
+  color: var(--brand-background, #0f5eba);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Jembatan: tombol form KERNEL → gaya Fluent 2
+   ══════════════════════════════════════════════════════════════════════ */
+.nx-workbench button.btn,
+.nx-workbench .form-actions .btn {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: var(--border-radius, 4px);
+  background-color: var(--neutral-background-1, #ffffff);
+  color: var(--text-primary, #242424);
+  font-family: var(--nx-font-sans);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1)),
+              border-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+}
+.nx-workbench button.btn:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+  border-color: var(--neutral-stroke-1, #d1d1d1);
+}
+.nx-workbench button.btn:active {
+  background-color: var(--neutral-background-3, #e8e8e8);
+}
+.nx-workbench button.btn:focus-visible {
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: 1px;
+}
+.nx-workbench button.btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary btn */
+.nx-workbench button.btn.btn-primary,
+.nx-workbench .form-actions .btn.btn-primary {
+  background-color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+  color: var(--text-on-accent, #ffffff);
+}
+.nx-workbench button.btn.btn-primary:hover {
+  background-color: var(--brand-background-hover, #115ea3);
+  border-color: var(--brand-background-hover, #115ea3);
+}
+.nx-workbench button.btn.btn-primary:active {
+  background-color: var(--brand-background-pressed, #0c3b6e);
+  border-color: var(--brand-background-pressed, #0c3b6e);
+}
+.nx-workbench button.btn.btn-primary:disabled {
+  opacity: 0.38;
+  filter: none;
+}
+
+/* Tombol IKON di input-group */
+.nx-workbench .input-group-button .btn {
+  min-height: 0;
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 var(--border-radius, 4px) var(--border-radius, 4px) 0;
+  border-left: 0;
+}
+.nx-workbench .input-group-button .btn:focus-visible {
+  outline-offset: -2px;
+}

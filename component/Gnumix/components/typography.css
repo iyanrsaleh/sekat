@@ -1,0 +1,14 @@
+/* ============================================================
+   TYPOGRAPHY — Libadwaita style classes
+   ============================================================ */
+.nx-workbench .title-1 { font-weight: 300; font-size: 32px; }
+.nx-workbench .title-2 { font-weight: 550; font-size: 27px; }
+.nx-workbench .title-3 { font-weight: 550; font-size: 20px; }
+.nx-workbench .title-4 { font-weight: 500; font-size: 17px; }
+.nx-workbench .heading { font-weight: 500; font-size: 15px; }
+.nx-workbench .body { font-size: 14px; line-height: 1.5; }
+.nx-workbench .caption-heading { font-weight: 500; font-size: 12px; }
+.nx-workbench .caption { font-weight: 400; font-size: 12px; }
+.nx-workbench .monospace { font-family: var(--nx-font-mono); }
+.nx-workbench .document { font-size: 15px; line-height: 1.6; }
+.nx-workbench .numeric { font-variant-numeric: tabular-nums; }

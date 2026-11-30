@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>File Manager</h2>
+
+  <div style="display:flex;gap:16px;border:1px solid var(--neutral-stroke-2);border-radius:8px;overflow:hidden;max-width:700px">
+    <!-- Sidebar -->
+    <div class="navigation-sidebar" style="width:180px;border-right:1px solid var(--neutral-stroke-2);padding:8px">
+      <div class="row selected">📁 Home</div>
+      <div class="row">📁 Documents</div>
+      <div class="row">📁 Downloads</div>
+      <div class="row">📁 Pictures</div>
+      <div class="row">📁 Music</div>
+      <div class="row">📁 Videos</div>
+    </div>
+    <!-- Main content -->
+    <div style="flex:1;padding:12px">
+      <!-- Toolbar -->
+      <div class="nx-toolbar" style="border:none;padding:0 0 8px 0;border-bottom:1px solid var(--neutral-stroke-2)">
+        <button class="nx-toolbar-btn">←</button>
+        <button class="nx-toolbar-btn">→</button>
+        <button class="nx-toolbar-btn">↑</button>
+        <span class="nx-toolbar-separator"></span>
+        <div class="nx-toolbar-search" style="flex:1;max-width:200px">
+          <span>🔍</span>
+          <input type="text" placeholder="Search...">
+        </div>
+      </div>
+      <!-- File list -->
+      <div style="margin-top:8px">
+        <div style="display:flex;align-items:center;padding:6px 8px;border-radius:4px;gap:8px;cursor:pointer" onmouseover="this.style.background='var(--neutral-background-3)'" onmouseout="this.style.background='transparent'">
+          <span>📁</span><span style="flex:1;font-size:14px">Projects</span>
+          <span style="font-size:12px;color:var(--text-secondary)">Dec 15</span>
+        </div>
+        <div style="display:flex;align-items:center;padding:6px 8px;border-radius:4px;gap:8px;cursor:pointer" onmouseover="this.style.background='var(--neutral-background-3)'" onmouseout="this.style.background='transparent'">
+          <span>📁</span><span style="flex:1;font-size:14px">Documents</span>
+          <span style="font-size:12px;color:var(--text-secondary)">Dec 14</span>
+        </div>
+        <div style="display:flex;align-items:center;padding:6px 8px;border-radius:4px;gap:8px;cursor:pointer" onmouseover="this.style.background='var(--neutral-background-3)'" onmouseout="this.style.background='transparent'">
+          <span>📄</span><span style="flex:1;font-size:14px">readme.md</span>
+          <span style="font-size:12px;color:var(--text-secondary)">2 KB</span>
+        </div>
+        <div style="display:flex;align-items:center;padding:6px 8px;border-radius:4px;gap:8px;cursor:pointer" onmouseover="this.style.background='var(--neutral-background-3)'" onmouseout="this.style.background='transparent'">
+          <span>🖼</span><span style="flex:1;font-size:14px">screenshot.png</span>
+          <span style="font-size:12px;color:var(--text-secondary)">480 KB</span>
+        </div>
+        <div style="display:flex;align-items:center;padding:6px 8px;border-radius:4px;gap:8px;cursor:pointer" onmouseover="this.style.background='var(--neutral-background-3)'" onmouseout="this.style.background='transparent'">
+          <span>📦</span><span style="flex:1;font-size:14px">archive.zip</span>
+          <span style="font-size:12px;color:var(--text-secondary)">12 MB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

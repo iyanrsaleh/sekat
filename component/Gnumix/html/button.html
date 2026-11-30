@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Gnumix Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Button</h2>
+  <h4>Default</h4>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+    <button class="button">Default</button>
+    <button class="suggested-action">Primary</button>
+    <button class="destructive-action">Danger</button>
+    <button class="orange-action">Orange</button>
+    <button class="flat">Flat</button>
+    <button class="raised">Raised</button>
+  </div>
+  <h4>Sizes</h4>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px">
+    <button class="button small">Small</button>
+    <button class="button">Default</button>
+    <button class="button large">Large</button>
+  </div>
+  <h4>Pill</h4>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <button class="button pill">Pill Button</button>
+    <button class="suggested-action pill">Pill Primary</button>
+  </div>
+  <h4>Circular</h4>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px">
+    <button class="circular">＋</button>
+    <button class="circular">⚙</button>
+    <button class="icon-button">☰</button>
+  </div>
+  <h4>Linked (Segmented)</h4>
+  <div class="linked" style="margin-bottom:16px">
+    <button class="button">Left</button>
+    <button class="button">Center</button>
+    <button class="button">Right</button>
+  </div>
+  <h4>Disabled</h4>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+    <button class="button" disabled>Default</button>
+    <button class="suggested-action" disabled>Primary</button>
+    <button class="destructive-action" disabled>Danger</button>
+  </div>
+</div>
+</body>
+</html>

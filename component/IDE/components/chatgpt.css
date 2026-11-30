@@ -1,0 +1,192 @@
+/* ============================================
+   ChatGPT App — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- ChatGPT App Container --- */
+.nx-chatgpt-app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--nx-bg-base);
+}
+
+/* --- ChatGPT Sidebar --- */
+.nx-chatgpt-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    background-color: var(--nx-bg-layer-alt);
+    border-right: 1px solid var(--nx-stroke-divider);
+    overflow: hidden;
+}
+
+/* --- ChatGPT Sidebar Header --- */
+.nx-chatgpt-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--nx-stroke-divider);
+}
+
+/* --- ChatGPT New Chat Button --- */
+.nx-chatgpt-new-chat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 8px 12px;
+    margin: 8px 12px;
+    border-radius: var(--nx-radius-sm);
+    border: 1px solid var(--nx-stroke-card);
+    background: transparent;
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 120ms ease;
+    gap: 8px;
+    width: calc(100% - 24px);
+}
+
+.nx-chatgpt-new-chat:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+/* --- ChatGPT Conversation List --- */
+.nx-chatgpt-conversations {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 8px;
+}
+
+.nx-chatgpt-conversation-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: var(--nx-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 80ms ease;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+}
+
+.nx-chatgpt-conversation-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+.nx-chatgpt-conversation-item.active {
+    background-color: var(--nx-bg-subtle-hover);
+    font-weight: 500;
+}
+
+/* --- ChatGPT Main Area --- */
+.nx-chatgpt-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- ChatGPT Messages --- */
+.nx-chatgpt-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.nx-chatgpt-message {
+    max-width: 720px;
+    width: 100%;
+    padding: 16px 0;
+    display: flex;
+    gap: 12px;
+}
+
+.nx-chatgpt-message.user {
+    justify-content: flex-end;
+}
+
+/* --- ChatGPT Bubble --- */
+.nx-chatgpt-bubble {
+    padding: 12px 16px;
+    border-radius: var(--nx-radius-md);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--nx-fg-on-neutral);
+}
+
+.nx-chatgpt-message.user .nx-chatgpt-bubble {
+    background-color: var(--nx-bg-layer-alt);
+    border: 1px solid var(--nx-stroke-divider);
+}
+
+.nx-chatgpt-message.assistant .nx-chatgpt-bubble {
+    background: transparent;
+}
+
+/* --- ChatGPT Input Area --- */
+.nx-chatgpt-input-area {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+}
+
+.nx-chatgpt-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    max-width: 720px;
+    width: 100%;
+    background-color: var(--nx-bg-layer);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-md);
+    box-shadow: var(--nx-shadow-4);
+    padding: 8px 12px;
+    gap: 8px;
+    transition: border-color 120ms ease;
+}
+
+.nx-chatgpt-input-wrapper:focus-within {
+    border-color: var(--nx-accent);
+}
+
+.nx-chatgpt-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    min-height: 24px;
+    max-height: 120px;
+}
+
+.nx-chatgpt-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--nx-radius-full);
+    border: none;
+    background-color: var(--nx-accent);
+    color: #ffffff;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 120ms ease;
+}
+
+.nx-chatgpt-send:hover {
+    background-color: var(--nx-accent-hover);
+}

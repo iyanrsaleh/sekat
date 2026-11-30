@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Manager — Gnumix Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>File Manager</h2>
+  <div style="display:flex;gap:16px;border:1px solid var(--border-color);border-radius:6px;overflow:hidden;max-width:700px">
+    <div class="navigation-sidebar" style="width:180px;border-right:1px solid var(--border-color);padding:8px">
+      <div class="row selected">📁 Home</div>
+      <div class="row">📁 Documents</div>
+      <div class="row">📁 Downloads</div>
+      <div class="row">📁 Pictures</div>
+    </div>
+    <div style="flex:1;padding:12px">
+      <div style="display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--border-color);margin-bottom:8px">
+        <button class="button flat">←</button>
+        <button class="button flat">→</button>
+        <button class="button flat">↑</button>
+        <input type="search" class="search-input" placeholder="Search..." style="flex:1;max-width:200px">
+      </div>
+      <div style="padding:6px 8px;border-radius:4px;display:flex;align-items:center;gap:8px">📁 <span style="flex:1;font-size:14px">Projects</span></div>
+      <div style="padding:6px 8px;border-radius:4px;display:flex;align-items:center;gap:8px">📁 <span style="flex:1;font-size:14px">Documents</span></div>
+      <div style="padding:6px 8px;border-radius:4px;display:flex;align-items:center;gap:8px">📄 <span style="flex:1;font-size:14px">readme.md</span></div>
+      <div style="padding:6px 8px;border-radius:4px;display:flex;align-items:center;gap:8px">🖼 <span style="flex:1;font-size:14px">screenshot.png</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

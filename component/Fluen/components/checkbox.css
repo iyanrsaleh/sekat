@@ -1,0 +1,154 @@
+/* ============================================================
+   CHECKBOX / SWITCH / RADIO — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════
+   Flat, solid accent colors — NO gradients.
+   Border-radius: 3px checkbox, 12px switch.
+   Focus: 2px solid accent ring.
+   ════════════════════════════════════════════════════════════ */
+
+/* ────────── Checkbox ────────── */
+.nx-workbench .checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: var(--nx-font-sans);
+  color: var(--text-primary, #242424);
+  user-select: none;
+}
+
+.nx-workbench .checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--neutral-foreground-3, #616161);
+  border-radius: 3px;
+  background-color: var(--neutral-background-1, #ffffff);
+  cursor: pointer;
+  transition: all var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:hover {
+  border-color: var(--neutral-foreground-1, #242424);
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:active {
+  border-color: var(--neutral-foreground-2, #424242);
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:checked {
+  background-color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:indeterminate {
+  background-color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:indeterminate::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  width: 8px;
+  height: 0;
+  border-bottom: 2px solid #ffffff;
+  transform: none;
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: 1px;
+}
+
+.nx-workbench .checkbox input[type="checkbox"]:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+/* ────────── Switch / Toggle ────────── */
+.nx-workbench .switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: var(--nx-font-sans);
+  color: var(--text-primary, #242424);
+  user-select: none;
+}
+
+.nx-workbench .switch input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 40px;
+  height: 20px;
+  border: 1px solid var(--neutral-foreground-3, #616161);
+  border-radius: 12px;
+  background-color: var(--neutral-background-1, #ffffff);
+  cursor: pointer;
+  transition: all var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nx-workbench .switch input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--neutral-foreground-3, #616161);
+  transition: all var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+}
+
+.nx-workbench .switch input[type="checkbox"]:hover::after {
+  background-color: var(--neutral-foreground-1, #242424);
+}
+
+.nx-workbench .switch input[type="checkbox"]:active::after {
+  width: 18px;
+}
+
+.nx-workbench .switch input[type="checkbox"]:checked {
+  background-color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+}
+
+.nx-workbench .switch input[type="checkbox"]:checked::after {
+  left: 21px;
+  background-color: #ffffff;
+}
+
+.nx-workbench .switch input[type="checkbox"]:checked:active::after {
+  left: 17px;
+}
+
+.nx-workbench .switch input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--brand-background, #0f5eba);
+  outline-offset: 1px;
+}
+
+.nx-workbench .switch input[type="checkbox"]:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}

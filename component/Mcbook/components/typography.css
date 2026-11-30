@@ -1,0 +1,229 @@
+/* ============================================
+   Typography — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- Heading 1 --- */
+.nx-heading-1 {
+    font-family: var(--nx-font-family);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Heading 2 --- */
+.nx-heading-2 {
+    font-family: var(--nx-font-family);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Heading 3 --- */
+.nx-heading-3 {
+    font-family: var(--nx-font-family);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Heading 4 --- */
+.nx-heading-4 {
+    font-family: var(--nx-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+}
+
+/* --- Subtitle 1 --- */
+.nx-subtitle-1 {
+    font-family: var(--nx-font-family);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+}
+
+/* --- Subtitle 2 --- */
+.nx-subtitle-2 {
+    font-family: var(--nx-font-family);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--nx-fg-on-neutral-secondary);
+    margin: 0;
+}
+
+/* --- Body 1 --- */
+.nx-body-1 {
+    font-family: var(--nx-font-family);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+}
+
+/* --- Body 2 --- */
+.nx-body-2 {
+    font-family: var(--nx-font-family);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--nx-fg-on-neutral);
+    margin: 0;
+}
+
+/* --- Caption 1 --- */
+.nx-caption-1 {
+    font-family: var(--nx-font-family);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--nx-fg-on-neutral-secondary);
+    margin: 0;
+}
+
+/* --- Caption 2 --- */
+.nx-caption-2 {
+    font-family: var(--nx-font-family);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--nx-fg-on-neutral-tertiary);
+    margin: 0;
+}
+
+/* --- Code / Monospace --- */
+.nx-code {
+    font-family: var(--nx-font-family-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--nx-fg-on-neutral);
+    background-color: var(--nx-bg-subtle-hover);
+    padding: 2px 6px;
+    border-radius: var(--nx-radius-xs);
+}
+
+.nx-code-block {
+    font-family: var(--nx-font-family-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--nx-fg-on-neutral);
+    background-color: var(--nx-bg-layer-alt);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-sm);
+    padding: 12px 16px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* --- Link --- */
+.nx-link {
+    color: var(--nx-accent);
+    text-decoration: none;
+    font-family: var(--nx-font-family);
+    font-size: inherit;
+    cursor: pointer;
+    transition: color 80ms ease;
+}
+
+.nx-link:hover {
+    color: var(--nx-accent-hover);
+    text-decoration: underline;
+}
+
+.nx-link:active {
+    color: var(--nx-accent-pressed);
+}
+
+/* --- Text Utilities --- */
+.nx-text-primary {
+    color: var(--nx-fg-on-neutral);
+}
+
+.nx-text-secondary {
+    color: var(--nx-fg-on-neutral-secondary);
+}
+
+.nx-text-tertiary {
+    color: var(--nx-fg-on-neutral-tertiary);
+}
+
+.nx-text-accent {
+    color: var(--nx-accent);
+}
+
+.nx-text-success {
+    color: var(--nx-text-success);
+}
+
+.nx-text-warning {
+    color: var(--nx-text-warning);
+}
+
+.nx-text-danger {
+    color: var(--nx-text-danger);
+}
+
+.nx-text-info {
+    color: var(--nx-text-info);
+}
+
+.nx-text-disabled {
+    color: var(--nx-fg-on-neutral-tertiary);
+    opacity: 0.6;
+}
+
+.nx-text-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nx-text-truncate {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.nx-text-center {
+    text-align: center;
+}
+
+.nx-text-right {
+    text-align: right;
+}
+
+.nx-text-mono {
+    font-family: var(--nx-font-family-mono);
+}
+
+/* --- Keyboard Shortcut Display --- */
+.nx-kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    background-color: var(--nx-bg-layer-alt);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-xs);
+    font-family: var(--nx-font-family-mono);
+    font-size: 11px;
+    color: var(--nx-fg-on-neutral-secondary);
+    line-height: 1;
+}

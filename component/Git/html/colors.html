@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colors — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Colors / Design Tokens</h2>
+
+  <h4>Brand / Accent</h4>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--brand-background)" title="Brand Background"></div>
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--brand-background-hover)" title="Brand Hover"></div>
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--brand-background-pressed)" title="Brand Pressed"></div>
+  </div>
+
+  <h4>Neutral</h4>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-background-1);border:1px solid var(--neutral-stroke-1)" title="Background 1"></div>
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-background-2)" title="Background 2"></div>
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-background-3)" title="Background 3"></div>
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-background-4)" title="Background 4"></div>
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-foreground-1)" title="Foreground 1"></div>
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-foreground-2)" title="Foreground 2"></div>
+    <div style="width:40px;height:40px;border-radius:8px;background:var(--neutral-foreground-3)" title="Foreground 3"></div>
+  </div>
+
+  <h4>Semantic</h4>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--status-success)" title="Success"></div>
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--status-warning)" title="Warning"></div>
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--status-danger)" title="Danger"></div>
+    <div style="width:60px;height:60px;border-radius:8px;background:var(--status-info)" title="Info"></div>
+  </div>
+
+  <h4>Shadows</h4>
+  <div style="display:flex;gap:16px;margin-bottom:16px">
+    <div style="width:80px;height:80px;border-radius:8px;background:var(--neutral-background-1);box-shadow:var(--shadow-2)">2</div>
+    <div style="width:80px;height:80px;border-radius:8px;background:var(--neutral-background-1);box-shadow:var(--shadow-4)">4</div>
+    <div style="width:80px;height:80px;border-radius:8px;background:var(--neutral-background-1);box-shadow:var(--shadow-8)">8</div>
+    <div style="width:80px;height:80px;border-radius:8px;background:var(--neutral-background-1);box-shadow:var(--shadow-16)">16</div>
+  </div>
+
+  <h4>Border Radius</h4>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <div style="width:60px;height:60px;background:var(--brand-background);border-radius:var(--radius-none)">none</div>
+    <div style="width:60px;height:60px;background:var(--brand-background);border-radius:var(--radius-sm)">sm</div>
+    <div style="width:60px;height:60px;background:var(--brand-background);border-radius:var(--radius-md)">md</div>
+    <div style="width:60px;height:60px;background:var(--brand-background);border-radius:var(--radius-lg)">lg</div>
+    <div style="width:60px;height:60px;background:var(--brand-background);border-radius:var(--radius-xl)">xl</div>
+    <div style="width:60px;height:60px;background:var(--brand-background);border-radius:var(--radius-round)">round</div>
+  </div>
+</div>
+</body>
+</html>

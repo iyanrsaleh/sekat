@@ -1,0 +1,118 @@
+/* ============================================================
+   BADGE / TAG — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════ */
+
+.nx-workbench .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-round, 9999px);
+  font-size: 12px;
+  font-family: var(--nx-font-sans);
+  font-weight: 400;
+  line-height: 1.33;
+  background-color: var(--neutral-background-3, #f5f5f5);
+  color: var(--text-primary, #242424);
+  border: 1px solid var(--neutral-stroke-2, #e0e0e0);
+}
+
+.nx-workbench .badge.orange {
+  background-color: var(--brand-background, #0f5eba);
+  color: var(--text-on-accent, #ffffff);
+  border-color: var(--brand-background, #0f5eba);
+}
+.nx-workbench .badge.success {
+  background-color: var(--status-success-background, #dff6dd);
+  color: var(--status-success, #0f7b0f);
+  border-color: var(--status-success, #0f7b0f);
+}
+.nx-workbench .badge.warning {
+  background-color: var(--status-warning-background, #fff4ce);
+  color: var(--status-warning, #9d5d00);
+  border-color: var(--status-warning, #9d5d00);
+}
+.nx-workbench .badge.error {
+  background-color: var(--status-danger-background, #fdf3f1);
+  color: var(--status-danger, #c42b1c);
+  border-color: var(--status-danger, #c42b1c);
+}
+.nx-workbench .badge.info {
+  background-color: #e8f4fd;
+  color: var(--status-info, #0078d4);
+  border-color: var(--status-info, #0078d4);
+}
+
+/* Sizes */
+.nx-workbench .badge.small {
+  padding: 1px 6px;
+  font-size: 10px;
+}
+.nx-workbench .badge.large {
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+/* Outline */
+.nx-workbench .badge.outline {
+  background-color: transparent;
+}
+.nx-workbench .badge.outline.orange {
+  background-color: transparent;
+  color: var(--brand-background, #0f5eba);
+  border-color: var(--brand-background, #0f5eba);
+}
+.nx-workbench .badge.outline.success {
+  background-color: transparent;
+  color: var(--status-success, #0f7b0f);
+  border-color: var(--status-success, #0f7b0f);
+}
+.nx-workbench .badge.outline.warning {
+  background-color: transparent;
+  color: var(--status-warning, #9d5d00);
+  border-color: var(--status-warning, #9d5d00);
+}
+.nx-workbench .badge.outline.error {
+  background-color: transparent;
+  color: var(--status-danger, #c42b1c);
+  border-color: var(--status-danger, #c42b1c);
+}
+
+/* Badge dot */
+.nx-workbench .badge-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--text-secondary, #616161);
+}
+.nx-workbench .badge-dot.orange {
+  background-color: var(--brand-background, #0f5eba);
+}
+.nx-workbench .badge-dot.success {
+  background-color: var(--status-success, #0f7b0f);
+}
+.nx-workbench .badge-dot.warning {
+  background-color: var(--status-warning, #9d5d00);
+}
+.nx-workbench .badge-dot.error {
+  background-color: var(--status-danger, #c42b1c);
+}
+.nx-workbench .badge-dot.info {
+  background-color: var(--status-info, #0078d4);
+}
+
+/* Badge counter */
+.nx-workbench .badge-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-round, 9999px);
+  background-color: var(--status-danger, #c42b1c);
+  color: var(--text-on-accent, #ffffff);
+  font-size: 12px;
+  font-weight: 600;
+}

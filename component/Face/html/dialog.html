@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dialog — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Dialog / Toast / Progress / Spinner / Tooltip</h2>
+
+  <h4>Toast</h4>
+  <div class="toast" style="margin-bottom:16px">
+    <div>
+      <div class="toast-title">Changes saved</div>
+      <div class="toast-message">Your settings have been updated successfully.</div>
+    </div>
+  </div>
+
+  <h4>Progress</h4>
+  <div style="max-width:400px;margin-bottom:16px">
+    <div class="progress">
+      <div class="progress-bar" style="width:65%"></div>
+    </div>
+    <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">65% complete</div>
+  </div>
+
+  <h4>Spinner</h4>
+  <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+    <span class="spinner"></span>
+    <span>Loading...</span>
+  </div>
+
+  <h4>Tooltip</h4>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <button class="button" data-tooltip="This is a tooltip">Hover me</button>
+    <button class="suggested-action" data-tooltip="Save changes">Save</button>
+    <button class="icon-button" data-tooltip="Settings">⚙</button>
+  </div>
+
+  <h4>Dialog (Static Demo)</h4>
+  <div class="dialog-overlay" style="position:relative;width:500px;height:200px;background:rgba(0,0,0,0.3);border-radius:8px;display:flex;justify-content:center;align-items:center">
+    <div class="dialog">
+      <h3 style="margin:0 0 12px 0">Dialog Title</h3>
+      <p style="margin:0 0 16px 0;color:var(--text-secondary)">This is a dialog component demo. In a real app, this would be a modal overlay.</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="button">Cancel</button>
+        <button class="suggested-action">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../components/tooltip.js"></script>
+</body>
+</html>

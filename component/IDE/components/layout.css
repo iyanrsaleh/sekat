@@ -1,0 +1,263 @@
+/* ============================================
+   Layout — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* ============================================
+   SEARCH / STATUSBAR — VSCode Dark Theme
+   Markup: .search > icon + .search-input
+   ============================================ */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search .uicon,
+.search [class*="icon-ic_fluent_"] {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+  --uicon-size: 14px;
+  font-size: 14px;
+  color: var(--neutral-foreground-3, #888);
+}
+
+.search-icon {
+  display: none;
+}
+
+.search-input,
+.nx-search-input {
+  min-height: 28px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 8px 3px 28px !important;
+  border: 1px solid var(--neutral-stroke-1, #444);
+  border-radius: var(--radius-md, 4px);
+  background: var(--neutral-background-1, #1e1e1e);
+  color: var(--text, #cccccc);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 80ms ease;
+}
+
+.search-input::placeholder,
+.nx-search-input::placeholder {
+  color: var(--neutral-foreground-3, #888);
+  font-weight: 400;
+}
+
+.search-input:hover,
+.nx-search-input:hover {
+  border-color: var(--neutral-stroke-2, #555);
+}
+
+.search-input:focus,
+.nx-search-input:focus {
+  border-color: var(--brand-background, #0078d4);
+  background: var(--neutral-background-1, #1e1e1e);
+  box-shadow: 0 0 0 1px var(--brand-background, #0078d4);
+}
+
+.search-input::-webkit-search-cancel-button,
+.nx-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.nx-workbench .statusbar { display:flex; align-items:center; justify-content:space-between; padding:4px 12px; background:var(--window-bg-color); border-top:1px solid var(--border-color); font-size:12px; color:#5e5c64; min-height:24px; }
+
+/* --- Main App Layout --- */
+.nx-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--nx-bg-base);
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 14px;
+    overflow: hidden;
+}
+
+/* --- Activity Bar (Left Icon Bar) --- */
+.nx-activity-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 48px;
+    background-color: var(--nx-bg-layer-alt);
+    border-right: 1px solid var(--nx-stroke-divider);
+    padding: 4px 0;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+/* --- Activity Bar Item --- */
+.nx-activity-bar-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--nx-radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral-tertiary);
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+    position: relative;
+}
+
+.nx-activity-bar-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+    color: var(--nx-fg-on-neutral);
+}
+
+.nx-activity-bar-item.active {
+    color: var(--nx-accent);
+}
+
+.nx-activity-bar-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 2px 2px 0;
+    background-color: var(--nx-accent);
+}
+
+/* --- Panel Container --- */
+.nx-panel {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--nx-bg-layer);
+    border: 1px solid var(--nx-stroke-divider);
+    border-radius: var(--nx-radius-md);
+    overflow: hidden;
+}
+
+/* --- Panel Header --- */
+.nx-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background-color: var(--nx-bg-layer-alt);
+    border-bottom: 1px solid var(--nx-stroke-divider);
+    min-height: 36px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--nx-fg-on-neutral-secondary);
+}
+
+/* --- Panel Body --- */
+.nx-panel-body {
+    flex: 1;
+    overflow: auto;
+    padding: 12px;
+}
+
+/* --- Status Bar --- */
+.nx-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 22px;
+    padding: 0 10px;
+    background-color: var(--nx-accent);
+    color: #ffffff;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.nx-status-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    height: 100%;
+    cursor: pointer;
+    transition: background 80ms ease;
+}
+
+.nx-status-bar-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* --- Title Bar --- */
+.nx-title-bar {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    background-color: var(--nx-bg-layer);
+    border-bottom: 1px solid var(--nx-stroke-divider);
+    padding: 0 8px;
+    -webkit-app-region: drag;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.nx-title-bar-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--nx-fg-on-neutral);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --- Splitter --- */
+.nx-splitter {
+    flex-shrink: 0;
+    background-color: var(--nx-stroke-divider);
+    transition: background 120ms ease;
+}
+
+.nx-splitter:hover {
+    background-color: var(--nx-fg-on-neutral-tertiary);
+}
+
+.nx-splitter.horizontal {
+    width: 100%;
+    height: 1px;
+    cursor: row-resize;
+}
+
+.nx-splitter.vertical {
+    width: 1px;
+    height: 100%;
+    cursor: col-resize;
+}
+
+/* --- Resize Handle --- */
+.nx-resize-handle {
+    position: absolute;
+    z-index: 10;
+}
+
+.nx-resize-handle.east {
+    top: 0;
+    right: -3px;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+}
+
+.nx-resize-handle.south {
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    cursor: row-resize;
+}

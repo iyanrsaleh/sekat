@@ -1,0 +1,79 @@
+/* ============================================================
+   DIALOG / TOAST / TOOLTIP / PROGRESS / SPINNER — GitHub / Primer
+   ════════════════════════════════════════════════════════════ */
+
+/* ────────── Dialog Overlay ────────── */
+.nx-workbench .dialog-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(27, 31, 36, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5000;
+}
+
+/* ────────── Dialog ────────── */
+.nx-workbench .dialog {
+  background-color: var(--neutral-background-1, #ffffff);
+  color: var(--text-primary, #242424);
+  border-radius: var(--radius-md, 6px);
+  border: 1px solid var(--neutral-stroke-1, #d0d7de);
+  box-shadow: var(--shadow-16, 0 12px 28px rgba(140, 149, 159, 0.25));
+  min-width: 360px;
+  max-width: 500px;
+  padding: 24px;
+}
+
+/* ────────── Toast ────────── */
+.nx-workbench .toast {
+  background-color: var(--neutral-background-1, #ffffff);
+  color: var(--text-primary, #1f2328);
+  border: 1px solid var(--neutral-stroke-1, #d0d7de);
+  border-radius: var(--radius-md, 6px);
+  box-shadow: var(--shadow-8, 0 8px 24px rgba(140, 149, 159, 0.2));
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 400px;
+}
+.nx-workbench .toast-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.nx-workbench .toast-message {
+  font-size: 14px;
+  color: var(--text-secondary, #656d76);
+}
+
+/* Tooltip styles live in tooltip.css + tooltip.js (do not duplicate here) */
+
+/* ────────── Progress ────────── */
+.nx-workbench .progress {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  background-color: var(--neutral-background-3, #eaeef2);
+  border-radius: var(--radius-round, 9999px);
+  overflow: hidden;
+}
+.nx-workbench .progress-bar {
+  height: 100%;
+  background-color: var(--brand-background, #0969da);
+  border-radius: var(--radius-round, 9999px);
+  transition: width var(--duration-normal, 200ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+}
+
+/* ────────── Spinner ────────── */
+.nx-workbench .spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--neutral-background-3, #eaeef2);
+  border-top-color: var(--brand-background, #0969da);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}

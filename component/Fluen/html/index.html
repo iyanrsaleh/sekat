@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fluen — Component Library</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>
+    body { margin: 0; padding: 0; background: var(--window-bg-color); font-family: var(--nx-font-sans); }
+    .hero { padding: 48px 32px 32px; text-align: center; }
+    .hero h1 { margin: 0 0 8px; font-size: 32px; font-weight: 600; color: var(--text-primary); }
+    .hero p { margin: 0; font-size: 16px; color: var(--text-secondary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0 32px 48px; max-width: 1200px; margin: 0 auto; }
+    .grid a { display: flex; align-items: center; gap: 10px; padding: 12px 16px; text-decoration: none; color: var(--text-primary); background: var(--neutral-background-1); border: 1px solid var(--neutral-stroke-2); border-radius: var(--radius-lg, 8px); transition: all 150ms ease; }
+    .grid a:hover { background: var(--neutral-background-2); border-color: var(--brand-background); box-shadow: var(--shadow-4); }
+    .grid a .icon { font-size: 20px; width: 24px; text-align: center; }
+    .grid a .label { font-size: 14px; font-weight: 500; }
+    .section { padding: 0 32px 16px; max-width: 1200px; margin: 0 auto; }
+    .section h2 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 4px; }
+    .section p { font-size: 13px; color: var(--text-secondary); margin: 0; }
+  </style>
+</head>
+<body>
+<div class="nx-workbench">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Fluen 11</h1>
+    <p>Fluent 2 / Windows 11 Style Component Library</p>
+  </div>
+
+  <!-- Navigation Menu -->
+  <div class="nx-toolbar" style="max-width:1200px;margin:0 auto 24px;border:1px solid var(--neutral-stroke-2);border-radius:8px;justify-content:center;flex-wrap:wrap">
+    <a href="#form" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Form</a>
+    <a href="#data" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Data</a>
+    <a href="#navigation" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Navigation</a>
+    <a href="#overlay" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Overlay</a>
+    <a href="#layout" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Layout</a>
+    <a href="#app" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">App-Specific</a>
+    <a href="#feedback" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Feedback</a>
+    <a href="#design" style="text-decoration:none;color:var(--text-primary);padding:6px 12px;border-radius:4px;font-size:13px">Design Tokens</a>
+  </div>
+
+  <!-- Form Controls -->
+  <div class="section" id="form">
+    <h2>Form Controls</h2>
+    <p>Input, Select, Checkbox, Slider, Button</p>
+  </div>
+  <div class="grid">
+    <a href="input.html"><span class="icon">⌨</span><span class="label">Input / Entry</span></a>
+    <a href="select.html"><span class="icon">▾</span><span class="label">Select</span></a>
+    <a href="checkbox.html"><span class="icon">☑</span><span class="label">Checkbox / Switch</span></a>
+    <a href="slider.html"><span class="icon">—●</span><span class="label">Slider</span></a>
+    <a href="button.html"><span class="icon">🔘</span><span class="label">Button</span></a>
+    <a href="linked.html"><span class="icon">⊞</span><span class="label">Linked / Segmented</span></a>
+  </div>
+
+  <!-- Data Display -->
+  <div class="section" id="data">
+    <h2>Data Display</h2>
+    <p>Card, Table, Badge, Avatar</p>
+  </div>
+  <div class="grid">
+    <a href="card.html"><span class="icon">🃏</span><span class="label">Card</span></a>
+    <a href="table.html"><span class="icon">📊</span><span class="label">Table</span></a>
+    <a href="badge.html"><span class="icon">🏷</span><span class="label">Badge / Tag</span></a>
+    <a href="avatar.html"><span class="icon">👤</span><span class="label">Avatar</span></a>
+  </div>
+
+  <!-- Navigation -->
+  <div class="section" id="navigation">
+    <h2>Navigation</h2>
+    <p>Tabs, Menu, Context Menu, Sidebar, Dock</p>
+  </div>
+  <div class="grid">
+    <a href="tabs.html"><span class="icon">📑</span><span class="label">Tabs / Accordion</span></a>
+    <a href="menu.html"><span class="icon">☰</span><span class="label">Menu</span></a>
+    <a href="context-menu.html"><span class="icon">📋</span><span class="label">Context Menu</span></a>
+    <a href="sidebar.html"><span class="icon">📁</span><span class="label">Sidebar</span></a>
+    <a href="dock.html"><span class="icon">🔲</span><span class="label">Dock</span></a>
+  </div>
+
+  <!-- Overlay -->
+  <div class="section" id="overlay">
+    <h2>Overlay</h2>
+    <p>Dialog, Toast, Tooltip, Progress, Spinner</p>
+  </div>
+  <div class="grid">
+    <a href="dialog.html"><span class="icon">💬</span><span class="label">Dialog / Toast / Spinner</span></a>
+  </div>
+
+  <!-- Layout -->
+  <div class="section" id="layout">
+    <h2>Layout</h2>
+    <p>Search, Statusbar, Toolbar, Top Bar</p>
+  </div>
+  <div class="grid">
+    <a href="layout.html"><span class="icon">🔎</span><span class="label">Search / Statusbar</span></a>
+    <a href="toolbar.html"><span class="icon">🛠</span><span class="label">Toolbar</span></a>
+    <a href="top-bar.html"><span class="icon">📌</span><span class="label">Top Bar</span></a>
+  </div>
+
+  <!-- App-Specific -->
+  <div class="section" id="app">
+    <h2>App-Specific</h2>
+    <p>Chat, ChatGPT, File Manager, Source Control</p>
+  </div>
+  <div class="grid">
+    <a href="chat.html"><span class="icon">💬</span><span class="label">Chat</span></a>
+    <a href="chatgpt.html"><span class="icon">✦</span><span class="label">ChatGPT Style</span></a>
+    <a href="file-manager.html"><span class="icon">🗂</span><span class="label">File Manager</span></a>
+    <a href="sourceControl.html"><span class="icon">🔀</span><span class="label">Source Control</span></a>
+  </div>
+
+  <!-- Feedback -->
+  <div class="section" id="feedback">
+    <h2>Feedback</h2>
+    <p>Alert, Tooltip, Progress</p>
+  </div>
+  <div class="grid">
+    <a href="alert.html"><span class="icon">🔔</span><span class="label">Alert</span></a>
+    <a href="tooltip.html"><span class="icon">💬</span><span class="label">Tooltip</span></a>
+    <a href="progress.html"><span class="icon">⏳</span><span class="label">Progress</span></a>
+  </div>
+
+  <!-- Design Tokens -->
+  <div class="section" id="design">
+    <h2>Design Tokens</h2>
+    <p>Colors, Typography, Scrollbar</p>
+  </div>
+  <div class="grid">
+    <a href="colors.html"><span class="icon">🎨</span><span class="label">Colors / Tokens</span></a>
+    <a href="typography.html"><span class="icon">🔤</span><span class="label">Typography</span></a>
+    <a href="scrollbar.html"><span class="icon">↕</span><span class="label">Scrollbar</span></a>
+  </div>
+
+  <!-- Footer -->
+  <div style="text-align:center;padding:32px;color:var(--text-secondary);font-size:13px">
+    Fluen Component Library · Fluent 2 / Windows 11 Style
+  </div>
+
+</div>
+</body>
+</html>

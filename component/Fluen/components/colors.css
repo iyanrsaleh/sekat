@@ -1,0 +1,320 @@
+/* ============================================================
+   Fluent 2 Design Tokens — Windows 11 Style
+   https://fluent2.microsoft.design/design-tokens
+   ============================================================ */
+
+/* ── Global Tokens ── */
+:root {
+  /* Neutral palette — Fluent 2 */
+  --neutral-foreground-1: #242424;
+  --neutral-foreground-2: #424242;
+  --neutral-foreground-3: #616161;
+  --neutral-foreground-disabled: #a0a0a0;
+
+  --neutral-background-1: #ffffff;
+  --neutral-background-2: #fafafa;
+  --neutral-background-3: #f5f5f5;
+  --neutral-background-4: #f0f0f0;
+
+  --neutral-stroke-1: #d1d1d1;
+  --neutral-stroke-2: #e0e0e0;
+  --neutral-stroke-3: #ebebeb;
+  --neutral-stroke-disabled: #e0e0e0;
+
+  /* Brand / Accent — Fluent Blue */
+  --brand-background: #0f5eba;
+  --brand-background-hover: #115ea3;
+  --brand-background-pressed: #0c3b6e;
+  --brand-background-selected: #0c3b6e;
+  --brand-foreground: #0f5eba;
+  --brand-foreground-hover: #0c3b6e;
+  --brand-stroke: #0f5eba;
+
+  /* Semantic colors */
+  --status-success: #0f7b0f;
+  --status-success-background: #dff6dd;
+  --status-warning: #9d5d00;
+  --status-warning-background: #fff4ce;
+  --status-danger: #c42b1c;
+  --status-danger-background: #fdf3f1;
+  --status-info: #0078d4;
+
+  /* Text colors */
+  --text-primary: #242424;
+  --text-secondary: #616161;
+  --text-disabled: #a0a0a0;
+  --text-on-accent: #ffffff;
+  --text-link: #0f5eba;
+  --text-link-hover: #0c3b6e;
+
+  /* Elevation shadows — Fluent 2 */
+  --shadow-2: 0px 1px 2px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-4: 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-8: 0px 4px 8px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-16: 0px 8px 16px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-28: 0px 14px 28px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  --shadow-64: 0px 32px 64px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+
+  /* Border radius — Fluent 2 */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-round: 9999px;
+
+  /* Typography — Fluent 2 */
+  --font-family-base: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-family-mono: "Cascadia Code", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --font-size-100: 10px;
+  --font-size-200: 12px;
+  --font-size-300: 14px;
+  --font-size-400: 16px;
+  --font-size-500: 20px;
+  --font-size-600: 24px;
+  --line-height-100: 14px;
+  --line-height-200: 16px;
+  --line-height-300: 20px;
+  --line-height-400: 24px;
+  --line-height-500: 28px;
+  --line-height-600: 32px;
+
+  /* Animation — Fluent 2 */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --curve-decelerate: cubic-bezier(0, 0, 0, 1);
+  --curve-accelerate: cubic-bezier(1, 0, 1, 1);
+  --curve-easy: cubic-bezier(0.33, 0, 0.67, 1);
+
+  /* Spacing */
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 24px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   .nx-workbench — Component-level tokens
+   ══════════════════════════════════════════════════════════════ */
+.nx-workbench {
+  /* Light theme — Fluent 2 */
+  --window-bg-color: #f5f5f5;
+  --window-fg-color: #242424;
+  --view-bg-color: #ffffff;
+  --view-fg-color: #242424;
+  --border-color: #e0e0e0;
+  --border-radius: 4px;
+
+  /* Accent — Fluent Blue (default) */
+  --accent-bg-color: #0f5eba;
+  --accent-fg-color: #ffffff;
+  --accent-color: #0f5eba;
+
+  /* Typography */
+  --nx-font-sans: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --nx-font-mono: "Cascadia Code", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  font-family: var(--nx-font-sans);
+
+  /* Aksen kontrol — Fluent Blue */
+  --nx-control-accent: var(--brand-background);
+
+  /* Semantic */
+  --success-bg-color: #0f7b0f;
+  --success-fg-color: #ffffff;
+  --warning-bg-color: #9d5d00;
+  --warning-fg-color: #ffffff;
+  --error-bg-color: #c42b1c;
+  --error-fg-color: #ffffff;
+
+  /* Panel */
+  --panel-bg: #f5f5f5;
+  --panel-fg: #242424;
+}
+
+/* Map Tombol utama → aksen kontrol */
+html[data-nx-btn-primary='suggested-action'] {
+  --nx-control-accent: #0f5eba;
+}
+html[data-nx-btn-primary='orange-action'] {
+  --nx-control-accent: #0f5eba;
+}
+html[data-nx-btn-primary='destructive-action'] {
+  --nx-control-accent: #c42b1c;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Dark Theme — Fluent 2 Dark
+   ══════════════════════════════════════════════════════════════ */
+[data-nx-components-theme="dark"] .nx-workbench,
+.nx-app-window--theme-dark .nx-workbench,
+.nx-workbench.nx-components-theme-dark {
+  color-scheme: dark;
+  --window-bg-color: #202020;
+  --window-fg-color: #ffffff;
+  --view-bg-color: #1c1c1c;
+  --view-fg-color: #ffffff;
+  --border-color: #404040;
+  --accent-bg-color: #4da3e2;
+  --accent-fg-color: #000000;
+  --accent-color: #4da3e2;
+  --success-bg-color: #6ccb5f;
+  --success-fg-color: #000000;
+  --warning-bg-color: #fce100;
+  --warning-fg-color: #000000;
+  --error-bg-color: #ff99a4;
+  --error-fg-color: #000000;
+  --panel-bg: #2d2d2d;
+  --panel-fg: #ffffff;
+
+  --neutral-foreground-1: #ffffff;
+  --neutral-foreground-2: #d6d6d6;
+  --neutral-foreground-3: #adadad;
+  --neutral-foreground-disabled: #5a5a5a;
+
+  --neutral-background-1: #1c1c1c;
+  --neutral-background-2: #2d2d2d;
+  --neutral-background-3: #383838;
+  --neutral-background-4: #404040;
+
+  --neutral-stroke-1: #525252;
+  --neutral-stroke-2: #404040;
+  --neutral-stroke-3: #333333;
+  --neutral-stroke-disabled: #333333;
+
+  --brand-background: #4da3e2;
+  --brand-background-hover: #60b0f0;
+  --brand-background-pressed: #3890d0;
+  --brand-foreground: #4da3e2;
+  --brand-foreground-hover: #60b0f0;
+
+  --text-primary: #ffffff;
+  --text-secondary: #d6d6d6;
+  --text-disabled: #5a5a5a;
+  --text-on-accent: #000000;
+  --text-link: #4da3e2;
+  --text-link-hover: #60b0f0;
+
+  color: var(--window-fg-color);
+  background-color: var(--window-bg-color);
+}
+
+/* Dark theme — tombol & kontrol */
+[data-nx-components-theme="dark"] .nx-workbench button.button,
+[data-nx-components-theme="dark"] .nx-workbench .nx-button,
+[data-nx-components-theme="dark"] .nx-workbench .nx-btn,
+[data-nx-components-theme="dark"] .nx-workbench button.suggested-action,
+[data-nx-components-theme="dark"] .nx-workbench button.destructive-action,
+[data-nx-components-theme="dark"] .nx-workbench button.orange-action,
+[data-nx-components-theme="dark"] .nx-workbench button.flat,
+[data-nx-components-theme="dark"] .nx-workbench button.raised,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-primary,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-secondary,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-destructive,
+[data-nx-components-theme="dark"] .nx-workbench label.button,
+[data-nx-components-theme="dark"] .nx-workbench label.suggested-action,
+[data-nx-components-theme="dark"] .nx-workbench label.destructive-action,
+[data-nx-components-theme="dark"] .nx-workbench label.orange-action,
+.nx-app-window--theme-dark .nx-workbench button.button,
+.nx-app-window--theme-dark .nx-workbench .nx-button,
+.nx-app-window--theme-dark .nx-workbench .nx-btn,
+.nx-app-window--theme-dark .nx-workbench button.suggested-action,
+.nx-app-window--theme-dark .nx-workbench button.destructive-action,
+.nx-app-window--theme-dark .nx-workbench button.orange-action,
+.nx-app-window--theme-dark .nx-workbench button.flat,
+.nx-app-window--theme-dark .nx-workbench button.raised,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-primary,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-secondary,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-destructive,
+.nx-app-window--theme-dark .nx-workbench label.button,
+.nx-app-window--theme-dark .nx-workbench label.suggested-action,
+.nx-app-window--theme-dark .nx-workbench label.destructive-action,
+.nx-app-window--theme-dark .nx-workbench label.orange-action {
+  background: #3d3d3d;
+  color: #ffffff;
+  border-color: #525252;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench button.button:hover,
+[data-nx-components-theme="dark"] .nx-workbench .nx-button:hover,
+[data-nx-components-theme="dark"] .nx-workbench .nx-btn:hover,
+.nx-app-window--theme-dark .nx-workbench button.button:hover,
+.nx-app-window--theme-dark .nx-workbench .nx-button:hover,
+.nx-app-window--theme-dark .nx-workbench .nx-btn:hover {
+  background: #454545;
+}
+
+/* Dark — input */
+[data-nx-components-theme="dark"] .nx-workbench .entry,
+[data-nx-components-theme="dark"] .nx-workbench .nx-entry,
+[data-nx-components-theme="dark"] .nx-workbench select.select,
+[data-nx-components-theme="dark"] .nx-workbench select.nx-select,
+.nx-app-window--theme-dark .nx-workbench .entry,
+.nx-app-window--theme-dark .nx-workbench .nx-entry,
+.nx-app-window--theme-dark .nx-workbench select.select,
+.nx-app-window--theme-dark .nx-workbench select.nx-select {
+  background: #1c1c1c;
+  color: #ffffff;
+  border-color: #525252;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench .entry::placeholder,
+[data-nx-components-theme="dark"] .nx-workbench .nx-entry::placeholder,
+.nx-app-window--theme-dark .nx-workbench .entry::placeholder,
+.nx-app-window--theme-dark .nx-workbench .nx-entry::placeholder {
+  color: #adadad;
+}
+
+/* Dark — card */
+[data-nx-components-theme="dark"] .nx-workbench .card.activatable:hover,
+.nx-app-window--theme-dark .nx-workbench .card.activatable:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Dark — caption/statusbar */
+[data-nx-components-theme="dark"] .nx-workbench .caption,
+[data-nx-components-theme="dark"] .nx-workbench .statusbar,
+.nx-app-window--theme-dark .nx-workbench .caption,
+.nx-app-window--theme-dark .nx-workbench .statusbar {
+  color: #adadad;
+}
+
+/* Dark — nav */
+[data-nx-components-theme="dark"] .nx-workbench .nx-app-shell__nav a,
+.nx-app-window--theme-dark .nx-workbench .nx-app-shell__nav a,
+.nx-app-window--theme-dark .nx-app-shell__nav a {
+  color: #4da3e2;
+}
+
+/* Dark — window theme mock */
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark {
+  color: #ffffff;
+}
+
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__title,
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__body,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__title,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__body {
+  color: #ffffff;
+}
+
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-preview__option,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-preview__option {
+  background: var(--view-bg-color);
+  border-color: var(--border-color);
+  color: var(--view-fg-color);
+}
+
+/* Checkbox / Switch / Radio / Slider — aksen */
+html[data-nx-btn-primary='suggested-action'] .nx-workbench {
+  --nx-control-accent: var(--accent-bg-color);
+}
+html[data-nx-btn-primary='orange-action'] .nx-workbench {
+  --nx-control-accent: var(--brand-background);
+}
+html[data-nx-btn-primary='destructive-action'] .nx-workbench {
+  --nx-control-accent: var(--error-bg-color);
+}

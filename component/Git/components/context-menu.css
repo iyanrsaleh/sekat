@@ -1,0 +1,112 @@
+/* ============================================
+   Context Menu — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- Context Menu --- */
+.nx-context-menu {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--nx-bg-layer);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-md);
+    box-shadow: var(--nx-shadow-16);
+    padding: 4px;
+    min-width: 180px;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: var(--nx-z-index-menu);
+}
+
+/* --- Context Menu Item --- */
+.nx-context-menu-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: var(--nx-radius-xs);
+    border: none;
+    background: transparent;
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background 80ms ease;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+}
+
+.nx-context-menu-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+.nx-context-menu-item:active {
+    background-color: var(--nx-bg-subtle-pressed);
+}
+
+.nx-context-menu-item:focus-visible {
+    outline: 2px solid var(--nx-accent);
+    outline-offset: -2px;
+}
+
+/* --- Context Menu Item Icon --- */
+.nx-context-menu-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--nx-fg-on-neutral-secondary);
+    flex-shrink: 0;
+}
+
+/* --- Context Menu Item Text --- */
+.nx-context-menu-item-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --- Context Menu Item Shortcut --- */
+.nx-context-menu-item-shortcut {
+    font-size: 12px;
+    color: var(--nx-fg-on-neutral-tertiary);
+    margin-left: 20px;
+    flex-shrink: 0;
+}
+
+/* --- Submenu Arrow --- */
+.nx-context-menu-item-submenu::after {
+    content: '›';
+    font-size: 14px;
+    color: var(--nx-fg-on-neutral-tertiary);
+    margin-left: 8px;
+}
+
+/* --- Divider --- */
+.nx-context-menu-divider {
+    height: 1px;
+    background-color: var(--nx-stroke-divider);
+    margin: 4px 10px;
+}
+
+/* --- Disabled --- */
+.nx-context-menu-item.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* --- Nested Submenu --- */
+.nx-context-menu .nx-context-menu {
+    position: absolute;
+    top: -4px;
+    left: 100%;
+    margin-left: 4px;
+}
+
+/* --- Keyboard Navigation --- */
+.nx-context-menu-item.keyboard-focus {
+    background-color: var(--nx-bg-subtle-hover);
+}

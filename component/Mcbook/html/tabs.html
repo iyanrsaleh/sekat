@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Tabs / Accordion / Breadcrumb</h2>
+
+  <h4>Horizontal Tabs</h4>
+  <div class="tabs" style="margin-bottom:16px">
+    <div class="tab selected">Overview</div>
+    <div class="tab">Details</div>
+    <div class="tab">Settings</div>
+    <div class="tab disabled">Disabled</div>
+  </div>
+
+  <h4>Vertical Tabs</h4>
+  <div class="tabs-vertical" style="height:120px;margin-bottom:16px">
+    <div class="tab selected">General</div>
+    <div class="tab">Advanced</div>
+    <div class="tab">Security</div>
+  </div>
+
+  <h4>Accordion</h4>
+  <div class="accordion" style="max-width:500px;margin-bottom:16px">
+    <div class="accordion-section expanded">
+      <div class="accordion-header" onclick="this.parentElement.classList.toggle('expanded')">Section 1</div>
+      <div class="accordion-body">Content for section 1 goes here.</div>
+    </div>
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="this.parentElement.classList.toggle('expanded')">Section 2</div>
+      <div class="accordion-body">Content for section 2 goes here.</div>
+    </div>
+    <div class="accordion-section">
+      <div class="accordion-header" onclick="this.parentElement.classList.toggle('expanded')">Section 3</div>
+      <div class="accordion-body">Content for section 3 goes here.</div>
+    </div>
+  </div>
+
+  <h4>Breadcrumb</h4>
+  <div class="breadcrumb" style="margin-bottom:16px">
+    <span class="breadcrumb-item">Home</span>
+    <span class="breadcrumb-separator">›</span>
+    <span class="breadcrumb-item">Documents</span>
+    <span class="breadcrumb-separator">›</span>
+    <span class="breadcrumb-item selected">Project</span>
+  </div>
+</div>
+</body>
+</html>

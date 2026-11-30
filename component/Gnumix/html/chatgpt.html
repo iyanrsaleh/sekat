@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT — Gnumix Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>ChatGPT-style Chat</h2>
+  <div class="card" style="max-width:600px">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;gap:12px;align-items:flex-start;justify-content:flex-end">
+        <div style="text-align:right">
+          <div style="background:var(--accent-bg-color);color:#fff;padding:10px 14px;border-radius:6px;font-size:14px;max-width:80%">Write a haiku about coding</div>
+        </div>
+        <span class="avatar small initials" style="background:var(--border-color)">U</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span class="avatar small initials" style="background:var(--success-bg-color);color:#fff">✦</span>
+        <div style="background:var(--view-bg-color);padding:10px 14px;border-radius:6px;font-size:14px;line-height:1.6">
+          <p style="margin:0 0 8px 0">Here's a haiku about coding:</p>
+          <p style="margin:0;font-style:italic;opacity:0.7">Lines of code flow soft<br>Bugs appear at midnight's glow<br>Coffee saves the day</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;border-top:1px solid var(--border-color);padding-top:12px">
+        <input type="text" class="entry" placeholder="Message..." style="flex:1">
+        <button class="suggested-action">↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

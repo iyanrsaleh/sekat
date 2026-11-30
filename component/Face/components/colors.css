@@ -1,0 +1,320 @@
+/* ============================================================
+   Facebook / Meta Design Tokens
+   https://developers.facebook.com/docs/facebook-design/
+   ============================================================ */
+
+/* ── Global Tokens ── */
+:root {
+  /* Neutral palette — Facebook Gray */
+  --neutral-foreground-1: #050505;
+  --neutral-foreground-2: #65676b;
+  --neutral-foreground-3: #8a8d91;
+  --neutral-foreground-disabled: #bec3c9;
+
+  --neutral-background-1: #ffffff;
+  --neutral-background-2: #f0f2f5;
+  --neutral-background-3: #e4e6eb;
+  --neutral-background-4: #d8dadf;
+
+  --neutral-stroke-1: #dadde1;
+  --neutral-stroke-2: #e4e6eb;
+  --neutral-stroke-3: #f0f2f5;
+  --neutral-stroke-disabled: #e4e6eb;
+
+  /* Brand / Accent — Facebook Blue */
+  --brand-background: #1877F2;
+  --brand-background-hover: #166fe5;
+  --brand-background-pressed: #1565d8;
+  --brand-background-selected: #1565d8;
+  --brand-foreground: #1877F2;
+  --brand-foreground-hover: #166fe5;
+  --brand-stroke: #1877F2;
+
+  /* Semantic — Facebook Colors */
+  --status-success: #42b72a;
+  --status-success-background: #e3f9e0;
+  --status-warning: #f7b928;
+  --status-warning-background: #fef5d4;
+  --status-danger: #fa3e3e;
+  --status-danger-background: #fde8e8;
+  --status-info: #1877F2;
+
+  /* Text colors */
+  --text-primary: #050505;
+  --text-secondary: #65676b;
+  --text-disabled: #bec3c9;
+  --text-on-accent: #ffffff;
+  --text-link: #1877F2;
+  --text-link-hover: #166fe5;
+
+  /* Elevation shadows — Facebook style */
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-4: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-8: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-16: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-28: 0 14px 28px rgba(0, 0, 0, 0.18);
+  --shadow-64: 0 32px 64px rgba(0, 0, 0, 0.2);
+
+  /* Border radius — Facebook style */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-round: 9999px;
+
+  /* Typography — Facebook Font Stack */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-family-mono: "Courier New", Courier, ui-monospace, monospace;
+  --font-size-100: 11px;
+  --font-size-200: 13px;
+  --font-size-300: 15px;
+  --font-size-400: 17px;
+  --font-size-500: 20px;
+  --font-size-600: 24px;
+  --line-height-100: 16px;
+  --line-height-200: 18px;
+  --line-height-300: 22px;
+  --line-height-400: 24px;
+  --line-height-500: 28px;
+  --line-height-600: 32px;
+
+  /* Animation — Facebook ease */
+  --duration-fast: 100ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --curve-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --curve-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --curve-easy: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Spacing */
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 24px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   .nx-workbench — Component-level tokens
+   ══════════════════════════════════════════════════════════════ */
+.nx-workbench {
+  /* Light theme — Facebook */
+  --window-bg-color: #f0f2f5;
+  --window-fg-color: #050505;
+  --view-bg-color: #ffffff;
+  --view-fg-color: #050505;
+  --border-color: #dadde1;
+  --border-radius: 8px;
+
+  /* Accent — Facebook Blue */
+  --accent-bg-color: #1877F2;
+  --accent-fg-color: #ffffff;
+  --accent-color: #1877F2;
+
+  /* Typography — Facebook */
+  --nx-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --nx-font-mono: "Courier New", Courier, ui-monospace, monospace;
+  font-family: var(--nx-font-sans);
+
+  /* Aksen kontrol — Facebook Blue */
+  --nx-control-accent: var(--brand-background);
+
+  /* Semantic */
+  --success-bg-color: #42b72a;
+  --success-fg-color: #ffffff;
+  --warning-bg-color: #f7b928;
+  --warning-fg-color: #ffffff;
+  --error-bg-color: #fa3e3e;
+  --error-fg-color: #ffffff;
+
+  /* Panel */
+  --panel-bg: #f0f2f5;
+  --panel-fg: #050505;
+}
+
+/* Map Tombol utama → aksen kontrol */
+html[data-nx-btn-primary='suggested-action'] {
+  --nx-control-accent: #1877F2;
+}
+html[data-nx-btn-primary='orange-action'] {
+  --nx-control-accent: #f7b928;
+}
+html[data-nx-btn-primary='destructive-action'] {
+  --nx-control-accent: #fa3e3e;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Dark Theme — Facebook Dark Mode
+   ══════════════════════════════════════════════════════════════ */
+[data-nx-components-theme="dark"] .nx-workbench,
+.nx-app-window--theme-dark .nx-workbench,
+.nx-workbench.nx-components-theme-dark {
+  color-scheme: dark;
+  --window-bg-color: #18191a;
+  --window-fg-color: #e4e6eb;
+  --view-bg-color: #242526;
+  --view-fg-color: #e4e6eb;
+  --border-color: #3e4042;
+  --accent-bg-color: #2d88ff;
+  --accent-fg-color: #ffffff;
+  --accent-color: #2d88ff;
+  --success-bg-color: #42b72a;
+  --success-fg-color: #ffffff;
+  --warning-bg-color: #f7b928;
+  --warning-fg-color: #050505;
+  --error-bg-color: #f44336;
+  --error-fg-color: #ffffff;
+  --panel-bg: #242526;
+  --panel-fg: #e4e6eb;
+
+  --neutral-foreground-1: #e4e6eb;
+  --neutral-foreground-2: #b0b3b8;
+  --neutral-foreground-3: #8a8d91;
+  --neutral-foreground-disabled: #4e4f52;
+
+  --neutral-background-1: #242526;
+  --neutral-background-2: #3a3b3c;
+  --neutral-background-3: #4e4f52;
+  --neutral-background-4: #606266;
+
+  --neutral-stroke-1: #3e4042;
+  --neutral-stroke-2: #4e4f52;
+  --neutral-stroke-3: #3a3b3c;
+  --neutral-stroke-disabled: #3a3b3c;
+
+  --brand-background: #2d88ff;
+  --brand-background-hover: #4c9aff;
+  --brand-background-pressed: #1a6be0;
+  --brand-foreground: #2d88ff;
+  --brand-foreground-hover: #4c9aff;
+
+  --text-primary: #e4e6eb;
+  --text-secondary: #b0b3b8;
+  --text-disabled: #4e4f52;
+  --text-on-accent: #ffffff;
+  --text-link: #2d88ff;
+  --text-link-hover: #4c9aff;
+
+  color: var(--window-fg-color);
+  background-color: var(--window-bg-color);
+}
+
+/* Dark theme — tombol & kontrol */
+[data-nx-components-theme="dark"] .nx-workbench button.button,
+[data-nx-components-theme="dark"] .nx-workbench .nx-button,
+[data-nx-components-theme="dark"] .nx-workbench .nx-btn,
+[data-nx-components-theme="dark"] .nx-workbench button.suggested-action,
+[data-nx-components-theme="dark"] .nx-workbench button.destructive-action,
+[data-nx-components-theme="dark"] .nx-workbench button.orange-action,
+[data-nx-components-theme="dark"] .nx-workbench button.flat,
+[data-nx-components-theme="dark"] .nx-workbench button.raised,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-primary,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-secondary,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-destructive,
+[data-nx-components-theme="dark"] .nx-workbench label.button,
+[data-nx-components-theme="dark"] .nx-workbench label.suggested-action,
+[data-nx-components-theme="dark"] .nx-workbench label.destructive-action,
+[data-nx-components-theme="dark"] .nx-workbench label.orange-action,
+.nx-app-window--theme-dark .nx-workbench button.button,
+.nx-app-window--theme-dark .nx-workbench .nx-button,
+.nx-app-window--theme-dark .nx-workbench .nx-btn,
+.nx-app-window--theme-dark .nx-workbench button.suggested-action,
+.nx-app-window--theme-dark .nx-workbench button.destructive-action,
+.nx-app-window--theme-dark .nx-workbench button.orange-action,
+.nx-app-window--theme-dark .nx-workbench button.flat,
+.nx-app-window--theme-dark .nx-workbench button.raised,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-primary,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-secondary,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-destructive,
+.nx-app-window--theme-dark .nx-workbench label.button,
+.nx-app-window--theme-dark .nx-workbench label.suggested-action,
+.nx-app-window--theme-dark .nx-workbench label.destructive-action,
+.nx-app-window--theme-dark .nx-workbench label.orange-action {
+  background: #3a3b3c;
+  color: #e4e6eb;
+  border-color: #4e4f52;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench button.button:hover,
+[data-nx-components-theme="dark"] .nx-workbench .nx-button:hover,
+[data-nx-components-theme="dark"] .nx-workbench .nx-btn:hover,
+.nx-app-window--theme-dark .nx-workbench button.button:hover,
+.nx-app-window--theme-dark .nx-workbench .nx-button:hover,
+.nx-app-window--theme-dark .nx-workbench .nx-btn:hover {
+  background: #4e4f52;
+}
+
+/* Dark — input */
+[data-nx-components-theme="dark"] .nx-workbench .entry,
+[data-nx-components-theme="dark"] .nx-workbench .nx-entry,
+[data-nx-components-theme="dark"] .nx-workbench select.select,
+[data-nx-components-theme="dark"] .nx-workbench select.nx-select,
+.nx-app-window--theme-dark .nx-workbench .entry,
+.nx-app-window--theme-dark .nx-workbench .nx-entry,
+.nx-app-window--theme-dark .nx-workbench select.select,
+.nx-app-window--theme-dark .nx-workbench select.nx-select {
+  background: #3a3b3c;
+  color: #e4e6eb;
+  border-color: #4e4f52;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench .entry::placeholder,
+[data-nx-components-theme="dark"] .nx-workbench .nx-entry::placeholder,
+.nx-app-window--theme-dark .nx-workbench .entry::placeholder,
+.nx-app-window--theme-dark .nx-workbench .nx-entry::placeholder {
+  color: #8a8d91;
+}
+
+/* Dark — card */
+[data-nx-components-theme="dark"] .nx-workbench .card.activatable:hover,
+.nx-app-window--theme-dark .nx-workbench .card.activatable:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Dark — caption/statusbar */
+[data-nx-components-theme="dark"] .nx-workbench .caption,
+[data-nx-components-theme="dark"] .nx-workbench .statusbar,
+.nx-app-window--theme-dark .nx-workbench .caption,
+.nx-app-window--theme-dark .nx-workbench .statusbar {
+  color: #8a8d91;
+}
+
+/* Dark — nav */
+[data-nx-components-theme="dark"] .nx-workbench .nx-app-shell__nav a,
+.nx-app-window--theme-dark .nx-workbench .nx-app-shell__nav a,
+.nx-app-window--theme-dark .nx-app-shell__nav a {
+  color: #2d88ff;
+}
+
+/* Dark — window theme mock */
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark {
+  color: #e4e6eb;
+}
+
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__title,
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__body,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__title,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__body {
+  color: #e4e6eb;
+}
+
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-preview__option,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-preview__option {
+  background: var(--view-bg-color);
+  border-color: var(--border-color);
+  color: var(--view-fg-color);
+}
+
+/* Checkbox / Switch / Radio / Slider — aksen */
+html[data-nx-btn-primary='suggested-action'] .nx-workbench {
+  --nx-control-accent: var(--accent-bg-color);
+}
+html[data-nx-btn-primary='orange-action'] .nx-workbench {
+  --nx-control-accent: var(--brand-background);
+}
+html[data-nx-btn-primary='destructive-action'] .nx-workbench {
+  --nx-control-accent: var(--error-bg-color);
+}

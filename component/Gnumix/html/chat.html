@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat — Gnumix Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Chat</h2>
+  <div class="card" style="max-width:500px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="avatar small initials">U</span>
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:2px">You</div>
+          <div style="background:var(--border-color);padding:8px 12px;border-radius:6px;font-size:14px">How do I create a button?</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span class="avatar small initials" style="background:var(--success-bg-color);color:#fff">AI</span>
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:2px">Assistant</div>
+          <div style="background:var(--view-bg-color);padding:8px 12px;border-radius:6px;font-size:14px;line-height:1.5">
+            Use the <code style="background:var(--border-color);padding:2px 4px;border-radius:4px">.button</code> class from the component library.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

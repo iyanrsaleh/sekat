@@ -1,0 +1,320 @@
+/* ============================================================
+   macOS / Apple Design Tokens — Big Sur / Ventura Style
+   https://developer.apple.com/design/human-interface-guidelines/
+   ============================================================ */
+
+/* ── Global Tokens ── */
+:root {
+  /* Neutral palette — Apple Gray */
+  --neutral-foreground-1: #1d1d1f;
+  --neutral-foreground-2: #424245;
+  --neutral-foreground-3: #6e6e73;
+  --neutral-foreground-disabled: #aeaeb2;
+
+  --neutral-background-1: #ffffff;
+  --neutral-background-2: #f5f5f7;
+  --neutral-background-3: #e8e8ed;
+  --neutral-background-4: #d2d2d7;
+
+  --neutral-stroke-1: #d2d2d7;
+  --neutral-stroke-2: #e8e8ed;
+  --neutral-stroke-3: #f5f5f7;
+  --neutral-stroke-disabled: #d2d2d7;
+
+  /* Brand / Accent — Apple Blue */
+  --brand-background: #007AFF;
+  --brand-background-hover: #0063d1;
+  --brand-background-pressed: #004ba0;
+  --brand-background-selected: #004ba0;
+  --brand-foreground: #007AFF;
+  --brand-foreground-hover: #0063d1;
+  --brand-stroke: #007AFF;
+
+  /* Semantic — Apple System Colors */
+  --status-success: #34C759;
+  --status-success-background: #e8f8ed;
+  --status-warning: #FF9500;
+  --status-warning-background: #fff8ec;
+  --status-danger: #FF3B30;
+  --status-danger-background: #fef1f0;
+  --status-info: #007AFF;
+
+  /* Text colors */
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-disabled: #aeaeb2;
+  --text-on-accent: #ffffff;
+  --text-link: #007AFF;
+  --text-link-hover: #0063d1;
+
+  /* Elevation shadows — Apple style (soft, layered) */
+  --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-4: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-8: 0 4px 14px rgba(0, 0, 0, 0.1);
+  --shadow-16: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-28: 0 14px 42px rgba(0, 0, 0, 0.14);
+  --shadow-64: 0 32px 64px rgba(0, 0, 0, 0.18);
+
+  /* Border radius — Apple style (rounded) */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-round: 9999px;
+
+  /* Typography — SF Pro */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-family-mono: "SF Mono", "Menlo", "Monaco", "Consolas", ui-monospace, monospace;
+  --font-size-100: 11px;
+  --font-size-200: 13px;
+  --font-size-300: 15px;
+  --font-size-400: 17px;
+  --font-size-500: 20px;
+  --font-size-600: 24px;
+  --line-height-100: 16px;
+  --line-height-200: 18px;
+  --line-height-300: 22px;
+  --line-height-400: 24px;
+  --line-height-500: 28px;
+  --line-height-600: 32px;
+
+  /* Animation — Apple ease */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 350ms;
+  --curve-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --curve-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --curve-easy: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Spacing */
+  --spacing-xs: 2px;
+  --spacing-sm: 4px;
+  --spacing-md: 8px;
+  --spacing-lg: 12px;
+  --spacing-xl: 16px;
+  --spacing-xxl: 24px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   .nx-workbench — Component-level tokens
+   ══════════════════════════════════════════════════════════════ */
+.nx-workbench {
+  /* Light theme — macOS */
+  --window-bg-color: #f5f5f7;
+  --window-fg-color: #1d1d1f;
+  --view-bg-color: #ffffff;
+  --view-fg-color: #1d1d1f;
+  --border-color: #d2d2d7;
+  --border-radius: 8px;
+
+  /* Accent — Apple Blue */
+  --accent-bg-color: #007AFF;
+  --accent-fg-color: #ffffff;
+  --accent-color: #007AFF;
+
+  /* Typography — SF Pro */
+  --nx-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --nx-font-mono: "SF Mono", "Menlo", "Monaco", "Consolas", ui-monospace, monospace;
+  font-family: var(--nx-font-sans);
+
+  /* Aksen kontrol — Apple Blue */
+  --nx-control-accent: var(--brand-background);
+
+  /* Semantic */
+  --success-bg-color: #34C759;
+  --success-fg-color: #ffffff;
+  --warning-bg-color: #FF9500;
+  --warning-fg-color: #ffffff;
+  --error-bg-color: #FF3B30;
+  --error-fg-color: #ffffff;
+
+  /* Panel */
+  --panel-bg: #f5f5f7;
+  --panel-fg: #1d1d1f;
+}
+
+/* Map Tombol utama → aksen kontrol */
+html[data-nx-btn-primary='suggested-action'] {
+  --nx-control-accent: #007AFF;
+}
+html[data-nx-btn-primary='orange-action'] {
+  --nx-control-accent: #FF9500;
+}
+html[data-nx-btn-primary='destructive-action'] {
+  --nx-control-accent: #FF3B30;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Dark Theme — macOS Dark Mode
+   ══════════════════════════════════════════════════════════════ */
+[data-nx-components-theme="dark"] .nx-workbench,
+.nx-app-window--theme-dark .nx-workbench,
+.nx-workbench.nx-components-theme-dark {
+  color-scheme: dark;
+  --window-bg-color: #1e1e1e;
+  --window-fg-color: #f5f5f7;
+  --view-bg-color: #2d2d2d;
+  --view-fg-color: #f5f5f7;
+  --border-color: #424245;
+  --accent-bg-color: #0A84FF;
+  --accent-fg-color: #ffffff;
+  --accent-color: #0A84FF;
+  --success-bg-color: #30D158;
+  --success-fg-color: #ffffff;
+  --warning-bg-color: #FFD60A;
+  --warning-fg-color: #1d1d1f;
+  --error-bg-color: #FF453A;
+  --error-fg-color: #ffffff;
+  --panel-bg: #2d2d2d;
+  --panel-fg: #f5f5f7;
+
+  --neutral-foreground-1: #f5f5f7;
+  --neutral-foreground-2: #d2d2d7;
+  --neutral-foreground-3: #aeaeb2;
+  --neutral-foreground-disabled: #636366;
+
+  --neutral-background-1: #2d2d2d;
+  --neutral-background-2: #3a3a3c;
+  --neutral-background-3: #48484a;
+  --neutral-background-4: #636366;
+
+  --neutral-stroke-1: #48484a;
+  --neutral-stroke-2: #3a3a3c;
+  --neutral-stroke-3: #2d2d2d;
+  --neutral-stroke-disabled: #3a3a3c;
+
+  --brand-background: #0A84FF;
+  --brand-background-hover: #409CFF;
+  --brand-background-pressed: #0060CC;
+  --brand-foreground: #0A84FF;
+  --brand-foreground-hover: #409CFF;
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #d2d2d7;
+  --text-disabled: #636366;
+  --text-on-accent: #ffffff;
+  --text-link: #0A84FF;
+  --text-link-hover: #409CFF;
+
+  color: var(--window-fg-color);
+  background-color: var(--window-bg-color);
+}
+
+/* Dark theme — tombol & kontrol */
+[data-nx-components-theme="dark"] .nx-workbench button.button,
+[data-nx-components-theme="dark"] .nx-workbench .nx-button,
+[data-nx-components-theme="dark"] .nx-workbench .nx-btn,
+[data-nx-components-theme="dark"] .nx-workbench button.suggested-action,
+[data-nx-components-theme="dark"] .nx-workbench button.destructive-action,
+[data-nx-components-theme="dark"] .nx-workbench button.orange-action,
+[data-nx-components-theme="dark"] .nx-workbench button.flat,
+[data-nx-components-theme="dark"] .nx-workbench button.raised,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-primary,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-secondary,
+[data-nx-components-theme="dark"] .nx-workbench button.nx-btn-destructive,
+[data-nx-components-theme="dark"] .nx-workbench label.button,
+[data-nx-components-theme="dark"] .nx-workbench label.suggested-action,
+[data-nx-components-theme="dark"] .nx-workbench label.destructive-action,
+[data-nx-components-theme="dark"] .nx-workbench label.orange-action,
+.nx-app-window--theme-dark .nx-workbench button.button,
+.nx-app-window--theme-dark .nx-workbench .nx-button,
+.nx-app-window--theme-dark .nx-workbench .nx-btn,
+.nx-app-window--theme-dark .nx-workbench button.suggested-action,
+.nx-app-window--theme-dark .nx-workbench button.destructive-action,
+.nx-app-window--theme-dark .nx-workbench button.orange-action,
+.nx-app-window--theme-dark .nx-workbench button.flat,
+.nx-app-window--theme-dark .nx-workbench button.raised,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-primary,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-secondary,
+.nx-app-window--theme-dark .nx-workbench button.nx-btn-destructive,
+.nx-app-window--theme-dark .nx-workbench label.button,
+.nx-app-window--theme-dark .nx-workbench label.suggested-action,
+.nx-app-window--theme-dark .nx-workbench label.destructive-action,
+.nx-app-window--theme-dark .nx-workbench label.orange-action {
+  background: #3a3a3c;
+  color: #f5f5f7;
+  border-color: #48484a;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench button.button:hover,
+[data-nx-components-theme="dark"] .nx-workbench .nx-button:hover,
+[data-nx-components-theme="dark"] .nx-workbench .nx-btn:hover,
+.nx-app-window--theme-dark .nx-workbench button.button:hover,
+.nx-app-window--theme-dark .nx-workbench .nx-button:hover,
+.nx-app-window--theme-dark .nx-workbench .nx-btn:hover {
+  background: #48484a;
+}
+
+/* Dark — input */
+[data-nx-components-theme="dark"] .nx-workbench .entry,
+[data-nx-components-theme="dark"] .nx-workbench .nx-entry,
+[data-nx-components-theme="dark"] .nx-workbench select.select,
+[data-nx-components-theme="dark"] .nx-workbench select.nx-select,
+.nx-app-window--theme-dark .nx-workbench .entry,
+.nx-app-window--theme-dark .nx-workbench .nx-entry,
+.nx-app-window--theme-dark .nx-workbench select.select,
+.nx-app-window--theme-dark .nx-workbench select.nx-select {
+  background: #1c1c1e;
+  color: #f5f5f7;
+  border-color: #48484a;
+}
+
+[data-nx-components-theme="dark"] .nx-workbench .entry::placeholder,
+[data-nx-components-theme="dark"] .nx-workbench .nx-entry::placeholder,
+.nx-app-window--theme-dark .nx-workbench .entry::placeholder,
+.nx-app-window--theme-dark .nx-workbench .nx-entry::placeholder {
+  color: #636366;
+}
+
+/* Dark — card */
+[data-nx-components-theme="dark"] .nx-workbench .card.activatable:hover,
+.nx-app-window--theme-dark .nx-workbench .card.activatable:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Dark — caption/statusbar */
+[data-nx-components-theme="dark"] .nx-workbench .caption,
+[data-nx-components-theme="dark"] .nx-workbench .statusbar,
+.nx-app-window--theme-dark .nx-workbench .caption,
+.nx-app-window--theme-dark .nx-workbench .statusbar {
+  color: #aeaeb2;
+}
+
+/* Dark — nav */
+[data-nx-components-theme="dark"] .nx-workbench .nx-app-shell__nav a,
+.nx-app-window--theme-dark .nx-workbench .nx-app-shell__nav a,
+.nx-app-window--theme-dark .nx-app-shell__nav a {
+  color: #0A84FF;
+}
+
+/* Dark — window theme mock */
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark {
+  color: #f5f5f7;
+}
+
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__title,
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__body,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__title,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-mock--dark .nx-window-theme-mock__body {
+  color: #f5f5f7;
+}
+
+[data-nx-components-theme='dark'] .nx-workbench .nx-window-theme-preview__option,
+.nx-app-window--theme-dark .nx-workbench .nx-window-theme-preview__option {
+  background: var(--view-bg-color);
+  border-color: var(--border-color);
+  color: var(--view-fg-color);
+}
+
+/* Checkbox / Switch / Radio / Slider — aksen */
+html[data-nx-btn-primary='suggested-action'] .nx-workbench {
+  --nx-control-accent: var(--accent-bg-color);
+}
+html[data-nx-btn-primary='orange-action'] .nx-workbench {
+  --nx-control-accent: var(--brand-background);
+}
+html[data-nx-btn-primary='destructive-action'] .nx-workbench {
+  --nx-control-accent: var(--error-bg-color);
+}

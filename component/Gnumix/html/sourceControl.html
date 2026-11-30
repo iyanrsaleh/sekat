@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Source Control — Gnumix Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Source Control</h2>
+  <div style="max-width:500px">
+    <div style="margin-bottom:12px">
+      <input type="text" class="entry" placeholder="Commit message..." style="margin-bottom:8px">
+      <div style="display:flex;gap:8px">
+        <button class="suggested-action" style="flex:1">Commit</button>
+        <button class="button">Push</button>
+      </div>
+    </div>
+    <div class="boxed-list">
+      <div style="padding:8px 12px;display:flex;align-items:center;gap:8px">
+        <span class="badge success" style="font-size:10px">M</span>
+        <span style="flex:1;font-size:14px">src/index.js</span>
+        <button class="button small flat">Discard</button>
+      </div>
+      <div style="padding:8px 12px;display:flex;align-items:center;gap:8px">
+        <span class="badge warning" style="font-size:10px">A</span>
+        <span style="flex:1;font-size:14px">src/utils.js</span>
+        <button class="button small flat">Discard</button>
+      </div>
+      <div style="padding:8px 12px;display:flex;align-items:center;gap:8px">
+        <span class="badge error" style="font-size:10px">D</span>
+        <span style="flex:1;font-size:14px">src/old-file.js</span>
+        <button class="button small flat">Restore</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* ============================================================
+   TABLE / LIST — Fluent 2 / Windows 11 Style
+   ════════════════════════════════════════════════════════════ */
+
+/* ────────── Table ────────── */
+.nx-workbench .table,
+.nx-workbench .nx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--text-primary, #242424);
+}
+.nx-workbench .table th,
+.nx-workbench .nx-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--neutral-stroke-1, #d1d1d1);
+  color: var(--text-secondary, #616161);
+  font-size: 13px;
+}
+.nx-workbench .table td,
+.nx-workbench .nx-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--neutral-stroke-2, #e0e0e0);
+}
+.nx-workbench .table tr:hover td,
+.nx-workbench .nx-table tr:hover td {
+  background-color: var(--neutral-background-2, #fafafa);
+}
+
+/* ────────── List ────────── */
+.nx-workbench .list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.nx-workbench .list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: var(--border-radius, 4px);
+  transition: background-color var(--duration-fast, 150ms) var(--curve-easy, cubic-bezier(0.33, 0, 0.67, 1));
+}
+.nx-workbench .list-item:hover {
+  background-color: var(--neutral-background-4, #f0f0f0);
+}
+.nx-workbench .list-item.selected {
+  background-color: var(--neutral-background-3, #e8e8e8);
+  font-weight: 600;
+}

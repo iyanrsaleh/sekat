@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input — Fluen Component Demo</title>
+  <link rel="stylesheet" href="../components/index.css">
+  <style>body{margin:0;padding:24px;background:var(--window-bg-color);}</style>
+</head>
+<body>
+<div class="nx-workbench">
+  <h2>Input / Entry</h2>
+
+  <h4>Basic</h4>
+  <div style="max-width:400px;margin-bottom:16px">
+    <input type="text" class="entry" placeholder="Type something...">
+  </div>
+
+  <h4>Sizes</h4>
+  <div style="max-width:400px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+    <input type="text" class="entry small" placeholder="Small input">
+    <input type="text" class="entry" placeholder="Default input">
+    <input type="text" class="entry large" placeholder="Large input">
+  </div>
+
+  <h4>States</h4>
+  <div style="max-width:400px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+    <input type="text" class="entry" value="Normal">
+    <input type="text" class="entry error" value="Error state">
+    <input type="text" class="entry warning" value="Warning state">
+    <input type="text" class="entry" value="Disabled" disabled>
+    <input type="text" class="entry" value="Read-only" readonly>
+  </div>
+
+  <h4>Textarea</h4>
+  <div style="max-width:400px;margin-bottom:16px">
+    <textarea class="entry" placeholder="Write a message..." rows="4"></textarea>
+  </div>
+
+  <h4>Monospace</h4>
+  <div style="max-width:400px;margin-bottom:16px">
+    <input type="text" class="entry monospace" value="console.log('Hello');" placeholder="Code input">
+  </div>
+
+  <h4>Color Picker</h4>
+  <div style="max-width:400px;margin-bottom:16px">
+    <input type="color" value="#0f5eba">
+  </div>
+</div>
+</body>
+</html>

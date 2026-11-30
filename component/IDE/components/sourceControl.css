@@ -1,0 +1,184 @@
+/* ============================================
+   Source Control — Fluent UI Windows 11 Style
+   ============================================ */
+
+/* --- SCM App Container --- */
+.nx-scm-app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--nx-bg-base);
+}
+
+/* --- SCM Sidebar --- */
+.nx-scm-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 260px;
+    background-color: var(--nx-bg-layer-alt);
+    border-right: 1px solid var(--nx-stroke-divider);
+    overflow: hidden;
+}
+
+/* --- SCM Header --- */
+.nx-scm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--nx-stroke-divider);
+}
+
+.nx-scm-header-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nx-fg-on-neutral-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- SCM Input --- */
+.nx-scm-input-area {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--nx-stroke-divider);
+}
+
+.nx-scm-input {
+    width: 100%;
+    padding: 8px 10px;
+    background-color: var(--nx-bg-solid);
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-sm);
+    color: var(--nx-fg-on-neutral);
+    font-family: var(--nx-font-family);
+    font-size: 13px;
+    outline: none;
+    resize: vertical;
+    min-height: 60px;
+    transition: border-color 120ms ease;
+}
+
+.nx-scm-input:focus {
+    border-color: var(--nx-accent);
+}
+
+/* --- SCM Actions --- */
+.nx-scm-actions {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+}
+
+/* --- SCM File List --- */
+.nx-scm-file-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+/* --- SCM Section --- */
+.nx-scm-section {
+    border-bottom: 1px solid var(--nx-stroke-divider);
+}
+
+.nx-scm-section-header {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nx-fg-on-neutral-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    gap: 6px;
+}
+
+.nx-scm-section-header:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+/* --- SCM File Item --- */
+.nx-scm-file-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 12px 4px 24px;
+    font-size: 13px;
+    color: var(--nx-fg-on-neutral);
+    cursor: pointer;
+    transition: background 80ms ease;
+    gap: 8px;
+}
+
+.nx-scm-file-item:hover {
+    background-color: var(--nx-bg-subtle-hover);
+}
+
+.nx-scm-file-item.selected {
+    background-color: var(--nx-accent-bg);
+}
+
+/* --- SCM File Status --- */
+.nx-scm-file-status {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: var(--nx-radius-xs);
+    text-transform: uppercase;
+}
+
+.nx-scm-file-status.modified {
+    background-color: #fce100;
+    color: #000000;
+}
+
+.nx-scm-file-status.added {
+    background-color: #2dd36f;
+    color: #000000;
+}
+
+.nx-scm-file-status.deleted {
+    background-color: #eb4d4b;
+    color: #ffffff;
+}
+
+.nx-scm-file-status.untracked {
+    background-color: var(--nx-stroke-card);
+    color: var(--nx-fg-on-neutral-secondary);
+}
+
+/* --- SCM Main Content --- */
+.nx-scm-main {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+}
+
+/* --- SCM Diff View --- */
+.nx-scm-diff {
+    font-family: var(--nx-font-family-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    border: 1px solid var(--nx-stroke-card);
+    border-radius: var(--nx-radius-sm);
+    overflow: hidden;
+}
+
+.nx-scm-diff-line {
+    padding: 1px 12px;
+    white-space: pre;
+}
+
+.nx-scm-diff-line.added {
+    background-color: rgba(45, 211, 111, 0.1);
+    color: #2dd36f;
+}
+
+.nx-scm-diff-line.removed {
+    background-color: rgba(235, 77, 75, 0.1);
+    color: #eb4d4b;
+}
+
+.nx-scm-diff-line.context {
+    color: var(--nx-fg-on-neutral-tertiary);
+}

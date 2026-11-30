@@ -1,0 +1,496 @@
+/* ============================================
+   NexaUI Component Library — Fluent UI Windows 11 Style
+   Master Entry: Import all component CSS files
+   ============================================ */
+
+/* --- Design Tokens --- */
+@import './colors.css';
+
+/* --- Base Typography --- */
+@import './typography.css';
+
+/* --- Form Controls --- */
+@import './input.css';
+@import './select.css';
+@import './checkbox.css';
+@import './slider.css';
+
+/* --- Buttons --- */
+@import './button.css';
+
+/* --- Data Display --- */
+@import './card.css';
+@import './table.css';
+@import './badge.css';
+@import './avatar.css';
+
+/* --- Navigation --- */
+@import './tabs.css';
+@import './menu.css';
+@import './context-menu.css';
+@import './sidebar.css';
+@import './dock.css';
+
+/* --- Overlay --- */
+@import './dialog.css';
+
+/* --- Code & Scrollbar --- */
+@import './scrollbar.css';
+
+/* --- Layout --- */
+@import './layout.css';
+@import './toolbar.css';
+@import './top-bar.css';
+
+/* --- App-Specific --- */
+@import './chat.css';
+@import './chatgpt.css';
+@import './file-manager.css';
+@import './sourceControl.css';
+@import './linked.css';
+
+/* ──── Alert / Tooltip / Progress ──── */
+@import './alert.css';
+@import './tooltip.css';
+@import './progress.css';
+
+/* ============================================
+   Legacy / Backward-Compat Form Classes
+   (merged from old index.css — kept for compatibility)
+   ============================================ */
+
+/* --- Form Group --- */
+.form-group,
+.form-nexa-group,
+.nx-form-group,
+.nx-form-nexa-group {
+  margin: 3px 0;
+  position: relative;
+}
+
+/* --- Form Control --- */
+.form-control,
+.form-nexa-control,
+.nx-form-control,
+.nx-form-nexa-control {
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--nx-fg-on-neutral, #1a1a1a);
+  vertical-align: middle;
+  background-color: var(--nx-bg-solid, #ffffff);
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  border: 1px solid var(--nx-stroke-card, #e0e0e0);
+  border-radius: var(--nx-radius-sm, 4px);
+  box-shadow: none;
+  transition: border-color 120ms ease;
+}
+
+.form-control:focus,
+.form-nexa-control:focus,
+.nx-form-control:focus,
+.nx-form-nexa-control:focus {
+  border-color: var(--nx-accent, #0f5eba);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--nx-accent, #0f5eba);
+}
+
+.form-control[disabled],
+.form-select[disabled],
+.nx-form-control[disabled],
+.nx-form-select[disabled] {
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+  background-color: var(--nx-bg-subtle-hover, #f5f5f5);
+  border-color: var(--nx-stroke-card, #e0e0e0);
+  opacity: 1;
+}
+
+/* --- Input Sizes --- */
+.input-sm,
+.form-nexa-control-sm,
+.nx-input-sm,
+.nx-form-nexa-control-sm {
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.input-lg,
+.nx-input-lg {
+  font-size: 16px;
+}
+
+.input-block,
+.nx-input-block {
+  display: block;
+  width: 100%;
+}
+
+/* --- Form Select --- */
+.form-select,
+.nx-form-select {
+  display: inline-block;
+  max-width: 100%;
+  height: 32px;
+  padding-right: 32px;
+  background-color: var(--nx-bg-solid, #ffffff);
+  appearance: none;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0iIzU4NjA2OSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNC40MjcgOS40MjdsMy4zOTYgMy4zOTZhLjI1MS4yNTEgMCAwMC4zNTQgMGwzLjM5Ni0zLjM5NkEuMjUuMjUgMCAwMDExLjM5NiA5SDQuNjA0YS4yNS4yNSAwIDAwLS4xNzcuNDI3ek00LjQyMyA2LjQ3TDcuODIgMy4wNzJhLjI1LjI1IDAgMDEuMzU0IDBMMTEuNTcgNi40N2EuMjUuMjUgMCAwMS0uMTc3LjQyN0g0LjZhLjI1LjI1IDAgMDEtLjE3Ny0uNDI3eiIgLz48L3N2Zz4=");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  border: 1px solid var(--nx-stroke-card, #e0e0e0);
+  border-radius: var(--nx-radius-sm, 4px);
+  font-size: 14px;
+  color: var(--nx-fg-on-neutral, #1a1a1a);
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.form-select:focus,
+.nx-form-select:focus {
+  border-color: var(--nx-accent, #0f5eba);
+  outline: none;
+}
+
+/* --- Form Checkbox / Radio --- */
+.form-checkbox,
+.form-nexa-check,
+.nx-form-checkbox,
+.nx-form-nexa-check {
+  padding-left: 20px;
+  margin: 15px 0;
+  vertical-align: middle;
+}
+
+.form-checkbox input[type=checkbox],
+.form-checkbox input[type=radio],
+.nx-form-checkbox input[type=checkbox],
+.nx-form-checkbox input[type=radio] {
+  float: left;
+  margin: 5px 0 0 -20px;
+  vertical-align: middle;
+  accent-color: var(--nx-accent, #0f5eba);
+}
+
+/* --- Form Radio --- */
+.form-radio,
+.nx-form-radio {
+  padding-left: 20px;
+  margin: 15px 0;
+  vertical-align: middle;
+}
+
+.form-radio input[type="radio"],
+.nx-form-radio input[type="radio"] {
+  float: left;
+  margin: 5px 0 0 -20px;
+  vertical-align: middle;
+  accent-color: var(--nx-accent, #0f5eba);
+}
+
+/* --- Form Warning --- */
+.form-warning,
+.nx-form-warning {
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--nx-text-warning, #fce100);
+  background: var(--nx-bg-subtle-hover, #f5f5f5);
+  border: 1px solid var(--nx-stroke-card, #e0e0e0);
+  border-radius: var(--nx-radius-sm, 4px);
+}
+
+/* --- Note --- */
+.note,
+.nx-note {
+  min-height: 17px;
+  margin: 4px 0 2px;
+  font-size: 12px;
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+}
+
+/* --- Form Actions --- */
+.form-actions,
+.nx-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* --- Legacy Button Classes (backward compat) --- */
+.btn,
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-family: var(--nx-font-family, 'Segoe UI', system-ui, sans-serif);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--nx-fg-on-neutral, #1a1a1a);
+  background-color: var(--nx-bg-layer, #fafafa);
+  border: 1px solid var(--nx-stroke-card, #e0e0e0);
+  border-radius: var(--nx-radius-sm, 4px);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  box-sizing: border-box;
+  vertical-align: middle;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover,
+.nx-btn:hover {
+  background-color: var(--nx-bg-subtle-hover, #f0f0f0);
+  border-color: var(--nx-stroke-control, #c8c8c8);
+}
+
+.btn:focus-visible,
+.nx-btn:focus-visible {
+  outline: 2px solid var(--nx-accent, #0f5eba);
+  outline-offset: -2px;
+}
+
+.btn:disabled,
+.nx-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm,
+.nx-btn-sm {
+  min-height: 28px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.btn-lg,
+.nx-btn-lg {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 16px;
+}
+
+.btn-primary,
+.nx-btn-primary {
+  color: #ffffff;
+  background-color: var(--nx-accent, #0f5eba);
+  border-color: var(--nx-accent, #0f5eba);
+}
+
+.btn-primary:hover,
+.nx-btn-primary:hover {
+  background-color: var(--nx-accent-hover, #0d4fa3);
+  border-color: var(--nx-accent-hover, #0d4fa3);
+}
+
+.btn-danger,
+.nx-btn-danger {
+  color: #ffffff;
+  background-color: var(--nx-text-danger, #c4314b);
+  border-color: var(--nx-text-danger, #c4314b);
+}
+
+.btn-danger:hover,
+.nx-btn-danger:hover {
+  background-color: #a8283f;
+  border-color: #a8283f;
+}
+
+/* --- Input Group --- */
+.input-group,
+.nx-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.input-group .form-control,
+.input-group .nx-form-control,
+.nx-input-group .nx-form-control {
+  border-radius: 0;
+  flex: 1;
+}
+
+.input-group .form-control:first-child,
+.nx-input-group .nx-form-control:first-child {
+  border-radius: var(--nx-radius-sm, 4px) 0 0 var(--nx-radius-sm, 4px);
+}
+
+.input-group .form-control:last-child,
+.nx-input-group .nx-form-control:last-child {
+  border-radius: 0 var(--nx-radius-sm, 4px) var(--nx-radius-sm, 4px) 0;
+}
+
+.input-group-button,
+.nx-input-group-button {
+  display: flex;
+}
+
+.input-group-button .btn,
+.nx-input-group-button .nx-btn {
+  border-radius: 0;
+}
+
+.input-group-button:last-child .btn,
+.nx-input-group-button:last-child .nx-btn {
+  border-radius: 0 var(--nx-radius-sm, 4px) var(--nx-radius-sm, 4px) 0;
+}
+
+.input-group-button:first-child .btn,
+.nx-input-group-button:first-child .nx-btn {
+  border-radius: var(--nx-radius-sm, 4px) 0 0 var(--nx-radius-sm, 4px);
+}
+
+/* --- Radio Group --- */
+.radio-group,
+.nx-radio-group {
+  display: flex;
+  gap: 0;
+}
+
+.radio-label,
+.nx-radio-label {
+  padding: 6px 16px 6px 36px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--nx-fg-on-neutral, #1a1a1a);
+  cursor: pointer;
+  border: 1px solid var(--nx-stroke-control, #c8c8c8);
+  transition: background 80ms ease;
+}
+
+.radio-label:first-of-type,
+.nx-radio-label:first-of-type {
+  border-radius: var(--nx-radius-sm, 4px) 0 0 var(--nx-radius-sm, 4px);
+}
+
+.radio-label:last-of-type,
+.nx-radio-label:last-of-type {
+  border-radius: 0 var(--nx-radius-sm, 4px) var(--nx-radius-sm, 4px) 0;
+}
+
+.radio-label:hover,
+.nx-radio-label:hover {
+  background-color: var(--nx-bg-subtle-hover, #f0f0f0);
+}
+
+:checked + .radio-label,
+:checked + .nx-radio-label {
+  z-index: 1;
+  border-color: var(--nx-accent, #0f5eba);
+}
+
+.radio-input,
+.nx-radio-input {
+  z-index: 3;
+  float: left;
+  margin: 10px -32px 0 16px;
+}
+
+.radio-input:disabled + .radio-label,
+.nx-radio-input:disabled + .nx-radio-label {
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+  cursor: default;
+  background-color: var(--nx-bg-subtle-hover, #f5f5f5);
+}
+
+/* --- File Upload Area --- */
+.file-upload-area,
+.nx-file-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 24px 16px;
+  border: 2px dashed var(--nx-stroke-card, #e0e0e0);
+  border-radius: var(--nx-radius-sm, 4px);
+  background-color: var(--nx-bg-subtle-hover, #f5f5f5);
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 120ms ease, background-color 120ms ease;
+  box-sizing: border-box;
+}
+
+.file-upload-area:hover,
+.nx-file-upload-area:hover {
+  border-color: var(--nx-accent, #0f5eba);
+  background-color: var(--nx-accent-bg, #e8f0fe);
+}
+
+.file-upload-area.is-dragover,
+.nx-file-upload-area.nx-is-dragover {
+  border-color: var(--nx-accent, #0f5eba);
+  background-color: var(--nx-accent-bg, #e8f0fe);
+}
+
+.file-upload-area.has-file,
+.nx-file-upload-area.nx-has-file {
+  border-style: solid;
+  border-color: var(--nx-text-success, #0f7b0f);
+  background-color: rgba(15, 123, 15, 0.05);
+}
+
+.file-upload-area--disabled,
+.nx-file-upload-area--disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.file-upload-icon,
+.nx-file-upload-icon {
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+  line-height: 1;
+}
+
+.file-upload-text,
+.nx-file-upload-text {
+  font-size: 13px;
+  color: var(--nx-fg-on-neutral, #1a1a1a);
+}
+
+.file-upload-hint,
+.nx-file-upload-hint {
+  font-size: 12px;
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+}
+
+/* --- Form Group Label Icons --- */
+.form-label-icon,
+.nx-form-label-icon {
+  margin-right: 6px;
+  color: inherit;
+  vertical-align: text-bottom;
+  flex: 0 0 auto;
+}
+
+/* --- Form Floating --- */
+.form-floating,
+.nx-form-floating {
+  position: relative;
+}
+
+/* --- Form Switch --- */
+.form-switch,
+.nx-form-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- Form Note --- */
+.form-note,
+.nx-form-note {
+  font-size: 12px;
+  color: var(--nx-fg-on-neutral-tertiary, #a0a0a0);
+  margin-top: 4px;
+}

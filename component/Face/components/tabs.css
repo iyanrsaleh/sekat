@@ -1,0 +1,260 @@
+/* ============================================================
+   TABS / ACCORDION / BREADCRUMB — Facebook / Meta Style
+   ════════════════════════════════════════════════════════════
+   Flat, solid colors — NO gradients. Border-radius: 8px.
+   ════════════════════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════════════════════
+   TABS — Horizontal
+   ════════════════════════════════════════════════════════════ */
+.nx-workbench .tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  gap: 0;
+  background: transparent;
+}
+
+.nx-workbench .tab {
+  padding: 8px 16px;
+  font-size: 15px;
+  font-family: var(--nx-font-sans);
+  color: var(--text-secondary, #65676b);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  transition: background var(--duration-fast, 100ms) var(--curve-easy, ease),
+              color var(--duration-fast, 100ms) var(--curve-easy, ease),
+              border-color var(--duration-fast, 100ms) var(--curve-easy, ease);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  user-select: none;
+  position: relative;
+  font-weight: 400;
+}
+.nx-workbench .tab:hover {
+  background: var(--neutral-background-3, #f5f5f5);
+}
+.nx-workbench .tab:active {
+  background: var(--neutral-background-4, #f0f0f0);
+}
+
+/* ── Selected tab ── */
+.nx-workbench .tab.selected {
+  color: var(--accent-color, #1877F2);
+  border-bottom-color: var(--accent-color, #1877F2);
+  font-weight: 700;
+}
+
+/* ── Disabled tab ── */
+.nx-workbench .tab.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── Close button in tab ── */
+.nx-workbench .tab .tab-close {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--border-radius, 4px);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #616161);
+  font-size: 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+  transition: background var(--duration-fast, 150ms) ease;
+  opacity: 0;
+  min-height: auto;
+  min-width: auto;
+}
+.nx-workbench .tab:hover .tab-close,
+.nx-workbench .tab.selected .tab-close {
+  opacity: 0.7;
+}
+.nx-workbench .tab .tab-close:hover {
+  opacity: 1;
+  background: var(--neutral-background-4, #f0f0f0);
+  color: var(--error-bg-color, #c42b1c);
+}
+
+/* ── Tab sizes ── */
+.nx-workbench .tab.small {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.nx-workbench .tab.large {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+/* ── Tab with icon only ── */
+.nx-workbench .tab.icon-only {
+  padding: 8px 12px;
+  justify-content: center;
+}
+
+/* ════════════════════════════════════════════════════════════
+   TABS — Vertical
+   ─── Gunakan .tabs.vertical atau .tabs-vertical
+   ════════════════════════════════════════════════════════════ */
+.nx-workbench .tabs.vertical,
+.nx-workbench .tabs-vertical {
+  flex-direction: column;
+  border-bottom: none;
+  border-right: 1px solid var(--border-color);
+  gap: 2px;
+  padding: 4px 0;
+}
+.nx-workbench .tabs.vertical .tab,
+.nx-workbench .tabs-vertical .tab {
+  border-bottom: none;
+  border-right: 2px solid transparent;
+  margin-bottom: 0;
+  margin-right: -1px;
+  border-radius: 0;
+  padding: 6px 12px;
+}
+.nx-workbench .tabs.vertical .tab:hover,
+.nx-workbench .tabs-vertical .tab:hover {
+  background: var(--neutral-background-3, #f5f5f5);
+}
+.nx-workbench .tabs.vertical .tab.selected,
+.nx-workbench .tabs-vertical .tab.selected {
+  border-right-color: var(--accent-color);
+  border-bottom-color: transparent;
+  background: var(--neutral-background-4, #f0f0f0);
+}
+
+/* ════════════════════════════════════════════════════════════
+   TAB BAR — Container with content area
+   ─── <div class="tab-bar"><div class="tabs">...</div><div class="tab-content">...</div>
+   ════════════════════════════════════════════════════════════ */
+.nx-workbench .tab-bar {
+  display: flex;
+  flex-direction: column;
+}
+.nx-workbench .tab-bar .tab-content {
+  padding: 12px;
+  font-size: 14px;
+  color: var(--view-fg-color);
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   ACCORDION — Fluent 2 style
+   ════════════════════════════════════════════════════════════ */
+.nx-workbench .accordion {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius, 8px);
+  overflow: hidden;
+  background: var(--view-bg-color);
+}
+.nx-workbench .accordion-section {
+  border-bottom: 1px solid var(--border-color);
+}
+.nx-workbench .accordion-section:last-child {
+  border-bottom: none;
+}
+.nx-workbench .accordion-header {
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: var(--nx-font-sans);
+  font-weight: 600;
+  color: var(--window-fg-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--view-bg-color);
+  transition: background var(--duration-fast, 100ms) ease;
+  user-select: none;
+}
+.nx-workbench .accordion-header::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-secondary, #65676b);
+  border-bottom: 2px solid var(--text-secondary, #65676b);
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast, 100ms) ease;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+.nx-workbench .accordion-header:hover {
+  background: var(--neutral-background-3, #f5f5f5);
+}
+.nx-workbench .accordion-header:active {
+  background: var(--neutral-background-4, #f0f0f0);
+}
+.nx-workbench .accordion-section.expanded .accordion-header::after {
+  transform: rotate(45deg);
+  margin-top: 2px;
+}
+.nx-workbench .accordion-body {
+  display: none;
+  padding: 10px 15px;
+  font-size: 15px;
+  font-family: var(--nx-font-sans);
+  color: var(--text-secondary, #65676b);
+  line-height: 1.5;
+  border-top: 1px solid var(--border-color);
+}
+.nx-workbench .accordion-section.expanded .accordion-body {
+  display: block;
+  animation: accordionOpen 0.2s ease;
+}
+
+@keyframes accordionOpen {
+  from { opacity: 0; margin-top: -8px; }
+  to   { opacity: 1; margin-top: 0; }
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   BREADCRUMB — Fluent 2 style
+   ════════════════════════════════════════════════════════════ */
+.nx-workbench .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-family: var(--nx-font-sans);
+  color: var(--text-secondary, #65676b);
+  flex-wrap: wrap;
+}
+.nx-workbench .breadcrumb-item {
+  color: var(--text-secondary, #65676b);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--border-radius, 8px);
+  transition: background var(--duration-fast, 100ms) ease, color var(--duration-fast, 100ms) ease;
+}
+.nx-workbench .breadcrumb-item:hover {
+  color: var(--accent-color);
+  background: var(--neutral-background-3, #f5f5f5);
+}
+.nx-workbench .breadcrumb-item:active {
+  background: var(--neutral-background-4, #f0f0f0);
+}
+.nx-workbench .breadcrumb-item.selected {
+  color: var(--window-fg-color);
+  font-weight: 600;
+  cursor: default;
+}
+.nx-workbench .breadcrumb-item.selected:hover {
+  color: var(--window-fg-color);
+  background: transparent;
+}
+.nx-workbench .breadcrumb-separator {
+  color: var(--text-secondary, #616161);
+  padding: 0 2px;
+  user-select: none;
+}
