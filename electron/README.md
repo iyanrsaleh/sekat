@@ -37,6 +37,11 @@ dihapus total dari `app/`, bukan cuma dibiarkan gagal diam-diam:
 — itu konten dokumentasi umum tentang sekatjs, bukan kode yang dieksekusi di app ini, jadi
 dibiarkan apa adanya kecuali diminta diubah.)
 
+Konsekuensinya: toggle dev/produksi `setupPwa(app, enabled)` (`true`/`false`/otomatis lewat
+`isLocalDev()`) yang didokumentasikan di `README.md` proyek `sekatjs` **tidak berlaku di sini**
+— bukan karena dimatikan lewat argumen, tapi karena seluruh `setupPwa`/`pwa.js`/SW memang tidak
+ada sama sekali di `app/`. Tidak ada yang perlu dikembalikan atau disetel sebelum packaging.
+
 ## `sw.js` sengaja TIDAK disalin
 
 Karena dimuat lewat `http://127.0.0.1` (bukan `file://`), `location.protocol` jadi `http:` —

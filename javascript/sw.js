@@ -1,5 +1,5 @@
 /* Sekat UI — service worker (network-first + cache fallback) */
-const CACHE = 'sekat-ui-v17';
+const CACHE = 'sekat-ui-v24';
 
 const SHELL = [
   './',
@@ -25,20 +25,6 @@ const SHELL = [
   './public/pages/task.js',
   './public/pages/not-found.js',
   './public/api.js',
-  './public/docs/index.js',
-  './public/docs/registry.js',
-  './public/docs/helpers.js',
-  './public/docs/mulai-cepat.js',
-  './public/docs/struktur-proyek.js',
-  './public/docs/routing.js',
-  './public/docs/navigasi.js',
-  './public/docs/state-event.js',
-  './public/docs/http-client.js',
-  './public/docs/resource-api.js',
-  './public/docs/dialog.js',
-  './public/docs/pwa.js',
-  './public/docs/deployment.js',
-  './public/docs/utilitas.js',
   './src/index.js',
   './src/app.js',
   './src/events.js',

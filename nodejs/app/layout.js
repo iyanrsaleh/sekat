@@ -20,7 +20,11 @@ export function layout(routeName, canonicalUrl, { html, title, description, noin
   <meta property="og:title" content="${safeTitle}" />
   <meta property="og:description" content="${safeDescription}" />
   <meta property="og:url" content="${safeUrl}" />
-  <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- rel="manifest" SENGAJA tidak statis di sini — disuntikkan oleh
+       sw-register.js hanya saat PWA benar-benar aktif (lihat README.md
+       §"SW mati otomatis saat dev"). Kalau statis, browser sudah melihatnya
+       saat parsing awal, jadi ikon "Install app" bisa kadung muncul walau
+       SW-nya sendiri dimatikan di dev. -->
   <meta name="theme-color" content="#2563eb" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css" />
 </head>

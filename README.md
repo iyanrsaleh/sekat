@@ -9,7 +9,7 @@ lintas-repo. Aturan lintas-proyek: [`AGENTS.md`](AGENTS.md).
 
 | Proyek | Lokasi | Peran |
 |---|---|---|
-| **Sekat8** | `Sekat8/` | Runtime JavaScript (server + desktop). Perintah global: `sekat8`. |
+| **Sekat8** | `Sekat8/` | Runtime JavaScript (server + desktop). Perintah global: `sekat8`. Rilis: [iyanrsaleh/sekat8](https://github.com/iyanrsaleh/sekat8) — lihat [`Sekat8/RELEASE.md`](Sekat8/RELEASE.md). |
 | **CLI** | `CLI/` | Pemasang & pembuat proyek. Perintah global: `sekat`. Rincian: [`CLI/README.md`](CLI/README.md). |
 | **Landing** | `Landing/` | Halaman landing (aset lokal; tidak selalu ikut remote). |
 

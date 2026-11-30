@@ -88,7 +88,6 @@ public/routes.js       → daftar rute, impor render function dari pages/
 public/api.js          → satu tempat pendaftaran resource API demo (pakai createResource dari src/)
 public/pages/index.js  → barrel halaman: re-export utilitas kernel + resource API
 public/pages/*.js      → satu file per halaman, export default function render(ctx)
-public/docs/           → satu file + satu rute per bagian (#/docs/<slug>)
 public/pwa.js, theme.js, base.js → satu file per potongan perilaku/konfigurasi mandiri
 src/                   → kernel Sekat JS sendiri — flat, satu file per kemampuan, tanpa CSS
 assets/css/style.css   → CSS demo ini sendiri (bukan bawaan framework)
@@ -160,6 +159,32 @@ Demo ini pakai mode router `hash` secara default (`#/...`) — nol konfigurasi s
 static host paling sederhana sekalipun. Mode `history` (URL asli, SEO-friendly, tapi butuh
 rewrite rule server) tersedia sebagai upgrade opsional — lihat [README-1.md](README-1.md)
 untuk langkah lengkapnya (termasuk kenapa itu bukan default).
+
+## PWA — SW mati otomatis saat dev
+
+`sw.js` network-first bikin perubahan file di dev lokal terasa basi kalau SW selalu aktif
+(butuh naikkan versi `CACHE` manual tiap kali). Supaya ini tidak terjadi, `src/pwa.js`
+menyediakan `isLocalDev()` — mendeteksi host dev (`localhost`/`127.0.0.1`/`[::1]`/`0.0.0.0`/
+`*.localhost`) — dan `public/pwa.js` memakainya lewat argumen kedua opsional `setupPwa(app,
+enabled)` yang dipanggil dari `public/main.js`:
+
+| `enabled` | Perilaku |
+|---|---|
+| `true` | Paksa nyala — SW register di mana pun dibuka, termasuk `localhost`. |
+| `false` | Paksa mati — SW tidak pernah register, termasuk nanti di domain produksi. |
+| *(dikosongkan)* | Otomatis — ikut `isLocalDev()`: mati di `localhost`, nyala di produksi. |
+
+Saat mati (baik otomatis maupun dipaksa `false`), `unregisterServiceWorkers()` juga dipanggil
+untuk melepas registrasi SW lama + menghapus Cache API kalau ada sisa dari sesi sebelumnya, dan
+`<link rel="manifest">` **tidak** disuntik ke `<head>` — `index.html` sengaja tidak
+menaruhnya statis, supaya ikon "Install app" di address bar browser tidak kadung muncul padahal
+SW-nya mati (ikon itu dipicu manifest-nya sendiri, bukan cuma status SW).
+
+**Penting sebelum rilis:** kalau `public/main.js` memanggil `setupPwa(app, false)` secara
+eksplisit (biasa dipakai sementara saat dev), SW akan **tetap mati di produksi juga** — beda
+dari argumen dikosongkan yang otomatis nyala begitu dibuka dari domain selain `localhost`.
+Pastikan baris itu dikembalikan ke `setupPwa(app)` (tanpa argumen kedua) sebelum deploy, kalau
+memang PWA-nya mau aktif untuk pengguna sungguhan.
 
 ## Status implementasi
 

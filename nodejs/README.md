@@ -131,12 +131,28 @@ Minimal — manifest + service worker + satu script registrasi, **bukan hydratio
 |---|---|
 | `manifest.webmanifest` | Nama/ikon/`theme_color`, bikin app "installable". Ikon disalin dari `javascript/assets/icons/`. |
 | `sw.js` | Service worker. **Network-first untuk HTML** (selalu fetch dulu, supaya konten SSR — mis. judul berita — tidak pernah basi), **cache-first untuk aset statis** (manifest + ikon). Beda dari `sw.js` di `javascript/` yang cache seluruh app shell — di sini tidak ada app shell untuk dicache karena setiap halaman digenerate server per request. |
-| `sw-register.js` | **Satu-satunya JS yang dikirim ke browser di proyek ini.** Isinya cuma `navigator.serviceWorker.register('/sw.js')` — bukan hydration, tidak membuat tombol data-action jadi responsif. |
+| `sw-register.js` | **Satu-satunya JS yang dikirim ke browser di proyek ini.** Isinya `navigator.serviceWorker.register('/sw.js')` — bukan hydration, tidak membuat tombol data-action jadi responsif. Otomatis **dilewati** di host dev lokal (lihat di bawah). |
 | `app/static.js` | Serve 3 file di atas + `assets/icons/*` lewat `node:http` biasa (bukan dependency baru). Path traversal dicek dua lapis: 3 nama file tetap di-resolve langsung (tanpa `join()` dari input), `/assets/*` dibatasi harus tetap di dalam folder `assets/` itu sendiri (bukan cuma "di dalam root proyek"). |
 
 `app/layout.js` menambahkan `<link rel="manifest">` dan `<script src="/sw-register.js" defer>`
 di setiap halaman. Tidak mengubah apa pun soal hydration — lihat "Langkah lanjutan" di bawah
 untuk itu, yang tetap berupa pekerjaan terpisah dan lebih besar.
+
+### SW mati otomatis saat dev — jangan heran kalau perubahan "tidak nyambung"
+
+`sw.js` network-first bikin perubahan file di `node server.js` lokal terasa basi kalau SW
+selalu aktif (butuh naikkan versi cache manual tiap kali). Supaya ini tidak terjadi, bagian
+atas `sw-register.js` mendeteksi host dev (`localhost`/`127.0.0.1`/`[::1]`/`0.0.0.0`/`*.localhost`)
+dan melewati registrasi sepenuhnya di situ — sekaligus melepas registrasi SW lama + menghapus
+Cache API kalau ada sisa dari sesi sebelumnya, dan melepas `<link rel="manifest">` supaya ikon
+"Install app" di address bar browser ikut hilang (ikon itu dipicu manifest-nya sendiri, bukan
+cuma status SW). Begitu disajikan dari host lain (produksi), SW aktif seperti biasa.
+
+Kontrol manual ada di baris atas `sw-register.js` itu sendiri, kalau perlu memaksa:
+
+```js
+const FORCE_DISABLE_SW = null; // null = otomatis, true = paksa mati, false = paksa nyala
+```
 
 ## Langkah lanjutan (belum dikerjakan di sini)
 

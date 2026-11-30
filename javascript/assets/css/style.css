@@ -18,6 +18,13 @@
   box-shadow: 0 0 0 2px #2563eb;
 }
 
+/* router.js memanggil page.focus() tiap pindah rute (aksesibilitas — screen
+   reader/fokus keyboard ikut pindah ke konten baru). Elemen ini bukan target
+   klik interaktif, jadi outline fokus bawaan browser (tebal, di semua sisi)
+   cuma bikin noise visual tiap navigasi — dimatikan khusus di sini, bukan
+   global (tombol/link lain tetap dapat outline fokus seperti biasa). */
+[data-page]:focus { outline: none; }
+
 /* Spinner saat pindah rute yang perlu waktu (mis. fetch API di halaman News).
    Disisipkan/dilepas dari public/loading.js langsung ke dalam [data-sekat-view]. */
 .spinner {
@@ -93,35 +100,3 @@ dialog [data-sekat-dialog-input] {
 [data-sekat-view] { min-height: 60vh; }
 [data-page] { opacity: 0; transition: opacity 180ms; }
 [data-page][data-sekat-active] { opacity: 1; }
-
-/* Halaman dokumentasi (public/docs) — kosmetik demo, bukan bagian kernel. */
-.docs-toc { padding: 1rem; }
-.docs-toc .menu-list li + li { margin-top: 0.25rem; }
-.docs-toc-link {
-  display: block;
-  padding: 0.4rem 0.6rem;
-  border-radius: 4px;
-  color: inherit;
-  font-size: 0.85rem;
-  text-decoration: none;
-  white-space: normal;
-}
-.docs-toc-link:hover {
-  background: rgba(37, 99, 235, 0.06);
-  color: #2563eb;
-}
-.docs-toc-link.is-active {
-  background: rgba(37, 99, 235, 0.1);
-  color: #2563eb;
-  font-weight: 600;
-}
-.docs-section { scroll-margin-top: 1rem; }
-.docs-section .demo-code { margin-bottom: 1rem; }
-@media (min-width: 769px) {
-  .docs-toc {
-    position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
-    overflow-y: auto;
-  }
-}

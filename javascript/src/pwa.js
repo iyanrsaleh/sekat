@@ -4,6 +4,30 @@
  * tanpa dukungan PWA (mengembalikan status `supported: false`).
  */
 
+const DEV_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]', '0.0.0.0']);
+
+/**
+ * true saat dijalankan di host pengembangan lokal. Dipakai pemanggil untuk
+ * melewati registerServiceWorker() sepenuhnya di dev — tanpa ini, cache
+ * network-first SW bikin perubahan file terasa "tidak nyambung" sampai
+ * versi cache dinaikkan manual tiap kali.
+ */
+export function isLocalDev(hostname = typeof location !== 'undefined' ? location.hostname : '') {
+  return DEV_HOSTNAMES.has(hostname) || hostname.endsWith('.localhost');
+}
+
+/** Lepas semua registrasi SW + hapus semua cache Cache API — buat dibersihkan saat dev. */
+export async function unregisterServiceWorkers() {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+  const registrations = await navigator.serviceWorker.getRegistrations();
+  await Promise.all(registrations.map((registration) => registration.unregister()));
+  if (typeof caches !== 'undefined') {
+    const keys = await caches.keys();
+    await Promise.all(keys.map((key) => caches.delete(key)));
+  }
+}
+
+
 export function registerServiceWorker({ url = './sw.js', scope = './', onUpdate = null, onError = null } = {}) {
   const supported = typeof navigator !== 'undefined' && 'serviceWorker' in navigator;
   const handle = { supported, registration: null, updateReady: false };
