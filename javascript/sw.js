@@ -1,5 +1,5 @@
 /* Sekat UI — service worker (network-first + cache fallback) */
-const CACHE = 'sekat-ui-v24';
+const CACHE = 'sekat-ui-v25';
 
 const SHELL = [
   './',
@@ -38,7 +38,10 @@ const SHELL = [
   './src/slug.js',
   './src/actions.js',
   './src/resource.js',
-  './src/pwa.js'
+  './src/pwa.js',
+  './index.js',
+  './public/index.html',
+  './src/index.html'
 ];
 
 self.addEventListener('install', (event) => {

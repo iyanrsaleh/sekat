@@ -1,0 +1,8 @@
+<!-- Sengaja kosong — cegah directory listing di host yang mengaktifkan
+     autoindex (Apache mod_autoindex, Nginx autoindex, dsb.) kalau folder ini
+     diakses langsung tanpa nama file. Electron sendiri (main.js) sudah aman
+     tanpa file ini (404 kalau index.html tidak ada, bukan listing) — ini
+     cuma jaga-jaga kalau app/ ini suatu saat ikut dihost di server statis
+     biasa, konsisten dengan aturan "disalin apa adanya" dari javascript/. -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body></body></html>

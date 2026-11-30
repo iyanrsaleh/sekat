@@ -1,3 +1,9 @@
+# Lapis kedua (defense-in-depth) terhadap directory listing — lapis utamanya
+# index.html kosong di public/ dan src/ (jalan di server apa pun, bukan cuma
+# Apache). Options ini cuma jaga-jaga kalau ada subfolder baru yang lupa
+# dapat index.html-nya sendiri.
+Options -Indexes -MultiViews
+
 # Fallback SPA untuk mode router "history": URL asli (bukan /#/...) bisa
 # di-refresh/dibuka langsung tanpa 404. Butuh AllowOverride All (sudah aktif
 # di Apache Nxserver default, DocumentRoot C:\Nxserver\www).
